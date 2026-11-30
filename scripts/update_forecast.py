@@ -21,7 +21,8 @@ import os
 import shutil
 import time
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -107,24 +108,50 @@ def js_round(x):
     return int((x + 0.5) // 1)
 
 
+# A "night" runs from 6 pm to 10 am Florida time and is named by its evening's date. The forecast
+# is the coldest hour of the next two nights, counting only hours that haven't happened yet, so an
+# afternoon run never reports a low that already happened that morning.
+NIGHT_START, NIGHT_END = 18, 10
+FL_TZ = ZoneInfo("America/New_York")
+HOURLY = "&hourly=temperature_2m&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=3"
+
+
+def night_lows(times, temps, now_local):
+    """[{date, min}] for the next two nights from Open-Meteo hourly data (local times)."""
+    now_s = now_local.strftime("%Y-%m-%dT%H:00")
+    nights = {}
+    for t, v in zip(times, temps):
+        if v is None or t < now_s:
+            continue
+        d, h = date.fromisoformat(t[:10]), int(t[11:13])
+        if h >= NIGHT_START:
+            key = d
+        elif h < NIGHT_END:
+            key = d - timedelta(days=1)
+        else:
+            continue
+        nights.setdefault(key, []).append(v)
+    return [{"date": k.isoformat(), "min": round(min(nights[k]), 1)} for k in sorted(nights)[:2]]
+
+
 def fetch_forecast():
     url = (
         "https://api.open-meteo.com/v1/forecast"
         f"?latitude={','.join(str(c[1]) for c in CITIES)}"
         f"&longitude={','.join(str(c[2]) for c in CITIES)}"
-        "&daily=temperature_2m_min&temperature_unit=fahrenheit"
-        "&timezone=America%2FNew_York&forecast_days=2"
+        + HOURLY
     )
     data = get_json(url, tries=4)
+    now_local = datetime.now(FL_TZ)
     cities = []
     for (name, lat, lon), loc in zip(CITIES, data):
-        lows = loc["daily"]["temperature_2m_min"]
+        nights = night_lows(loc["hourly"]["time"], loc["hourly"]["temperature_2m"], now_local)
         cities.append({
             "n": name,
             "lat": lat,
             "lon": lon,
-            "days": [{"date": d, "min": t} for d, t in zip(loc["daily"]["time"], lows)],
-            "min": min(lows),
+            "days": nights,   # one entry per night, dated by its evening
+            "min": min(n["min"] for n in nights),
         })
     return cities
 
@@ -138,14 +165,15 @@ def fetch_grid():
             "https://api.open-meteo.com/v1/forecast"
             f"?latitude={','.join(str(p[0]) for p in chunk)}"
             f"&longitude={','.join(str(p[1]) for p in chunk)}"
-            "&daily=temperature_2m_min&temperature_unit=fahrenheit"
-            "&timezone=America%2FNew_York&forecast_days=2"
+            + HOURLY
         )
         data = get_json(url, tries=3)
         if isinstance(data, dict):
             data = [data]
+        now_local = datetime.now(FL_TZ)
         for (lat, lon), loc in zip(chunk, data):
-            out.append({"lat": lat, "lon": lon, "min": round(min(loc["daily"]["temperature_2m_min"]), 1)})
+            nights = night_lows(loc["hourly"]["time"], loc["hourly"]["temperature_2m"], now_local)
+            out.append({"lat": lat, "lon": lon, "min": min(n["min"] for n in nights)})
     return out
 
 

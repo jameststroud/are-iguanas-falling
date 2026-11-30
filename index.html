@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://www.areiguanasfallinginflorida.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261130b">
+<link rel="stylesheet" href="assets/site.css?v=20261130c">
 <style>
 /* VOICE: a goofy roadside sign with a real scientist behind it
    IDEA: a Florida weather board crossed with the Publix sub sign: one huge YES/NO
@@ -480,8 +480,8 @@ header.top .wrap.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
   <button type="button" class="iyclose" id="iykykClose" data-i18n-aria="iykyk_close" aria-label="Close the retro animation">×</button>
   <iframe id="iykykFrame" data-i18n-aria="iykyk_title" aria-label="Retro falling-iguana animation"></iframe>
 </dialog>
-<script src="assets/i18n.js?v=20261130b"></script>
-<script src="assets/analytics.js?v=20261130b"></script>
+<script src="assets/i18n.js?v=20261130c"></script>
+<script src="assets/analytics.js?v=20261130c"></script>
 <script>
 {
 const FALL=44, CHILLY=60; /* 44 and below: falling. 45 to 60: chilly, no sunglasses. Above 60: sunglasses. */
@@ -617,8 +617,8 @@ let zipFromGrid=true;
 async function lowAt(lat,lon){
   const fresh=grid&&grid.length&&liveNote==="map_live";zipFromGrid=!!fresh;
   if(fresh){const[x,y]=P(lon,lat);return idw(grid.map(p=>{const[px,py]=P(p.lon,p.lat);return{x:px,y:py,t:p.min};}),x,y);}
-  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_min&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=2`);
-    if(!r.ok)throw 0;const j=await r.json();return Math.min(...j.daily.temperature_2m_min);}
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}${OM_HOURLY}`);
+    if(!r.ok)throw 0;return nightLow(await r.json());}
   catch(e){if(!live)throw e;const[x,y]=P(lon,lat);return idw(live.map(c=>{const[px,py]=P(c.lon,c.lat);return{x:px,y:py,t:c.min};}),x,y);}
 }
 async function lookupZip(z){
@@ -762,6 +762,20 @@ async function loadFalls(){
     words();drawFalls();return true;
   }catch(e){return false;}
 }
+/* Same rule as scripts/update_forecast.py: a night runs 6 pm to 10 am Florida time; the forecast is
+   the coldest hour of the next two nights, ignoring hours that have already passed. */
+const OM_HOURLY="&hourly=temperature_2m&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=3";
+function nightLow(loc){
+  const nowFL=new Date(Date.now()+loc.utc_offset_seconds*1000).toISOString().slice(0,13)+":00"; /* Florida clock time */
+  const nights={};
+  loc.hourly.time.forEach((t,i)=>{const v=loc.hourly.temperature_2m[i];if(v==null||t<nowFL)return;
+    const h=+t.slice(11,13);let d=t.slice(0,10);
+    if(h<10){const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()-1);d=x.toISOString().slice(0,10);}
+    else if(h<18)return;
+    (nights[d]=nights[d]||[]).push(v);});
+  const keys=Object.keys(nights).sort().slice(0,2);
+  return Math.min(...keys.map(k=>Math.min(...nights[k])));
+}
 /* status.json is written once a day; older than this (a missed daily run) counts as stale,
    and the page fetches the forecast directly instead */
 const STALE_MS=26*60*60*1000;
@@ -775,9 +789,9 @@ async function load(){
     if(!(age<STALE_MS)){stale=rows;throw 0;}
     if(Array.isArray(j.grid))grid=j.grid.filter(p=>isFinite(p.lat)&&isFinite(p.lon)&&isFinite(p.min));
     show(rows,"map_live");return}catch(e){}
-  try{const q=`https://api.open-meteo.com/v1/forecast?latitude=${CITIES.map(c=>c.lat)}&longitude=${CITIES.map(c=>c.lon)}&daily=temperature_2m_min&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=2`;
+  try{const q=`https://api.open-meteo.com/v1/forecast?latitude=${CITIES.map(c=>c.lat)}&longitude=${CITIES.map(c=>c.lon)}${OM_HOURLY}`;
     const r=await fetch(q);if(!r.ok)throw 0;const j=await r.json();
-    show(CITIES.map((c,i)=>({...c,min:Math.min(...j[i].daily.temperature_2m_min)})),"map_plain");return}catch(e){}
+    show(CITIES.map((c,i)=>({...c,min:nightLow(j[i])})),"map_plain");return}catch(e){}
   if(stale){show(stale,"map_stale");return}
   show(CITIES.map((c,i)=>({...c,min:SAMPLE[i]})),"map_sample");
 }
