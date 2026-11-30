@@ -46,7 +46,9 @@ body.cold .big{color:var(--ice)}
 .mapbox svg{display:block;width:100%;height:auto}
 .mapwrap{position:relative}
 .mapdate{position:absolute;top:8px;right:10px;font:700 14px Archivo,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--card) 82%,transparent);border-radius:8px;padding:2px 8px;pointer-events:none}
-.scale{display:grid;grid-template-columns:16px 92px;gap:7px;padding:4px 0 6px}
+.scale{display:grid;grid-template-columns:44px 16px 92px;gap:7px;padding:4px 0 6px}
+.scale .moods{position:relative}
+.scale .moods svg{position:absolute;left:0;width:44px;height:21px;transform:translateY(-50%)}
 .scale .bar{border-radius:6px;border:1px solid var(--line)}
 .scale .lab{position:relative;font:600 12px/1.15 Archivo,sans-serif;color:var(--soft)}
 .scale .lab>span{position:absolute;left:0;right:0;transform:translateY(-50%)}
@@ -84,7 +86,7 @@ body.cold .big{color:var(--ice)}
 .legend .dash{flex:none;width:24px;height:0;border-top:3px dashed var(--ink)}
 .legend .dot,.legend .dia,.legend .legig{flex:none}
 .legend .legig{width:34px;height:16px}
-@media(max-width:600px){.mapdate{font-size:11px;top:4px;right:4px;padding:1px 6px}.mapzip{top:26px}.mapbox{gap:6px;padding:10px 10px 4px}.scale{grid-template-columns:10px 64px;gap:5px}.scale .lab{font-size:10.5px}.scale .lab .fz{font-size:10px;padding:3px 4px}.scale .lab .tim{display:none}}
+@media(max-width:600px){.mapdate{font-size:11px;top:4px;right:4px;padding:1px 6px}.mapzip{top:26px}.mapbox{gap:6px;padding:10px 10px 4px}.scale{grid-template-columns:30px 10px 64px;gap:5px}.scale .moods svg{width:30px;height:15px}.scale .lab{font-size:10.5px}.scale .lab .fz{font-size:10px;padding:3px 4px}.scale .lab .tim{display:none}}
 .legend .dia{width:10px;height:10px;background:var(--ink);transform:rotate(45deg);margin:0 1px}
 .hidnote{font-size:13px;color:var(--soft);padding:0 16px 14px;margin:0}
 .cap{font-size:14px;color:var(--soft);padding:0 16px 14px;margin:0}
@@ -387,7 +389,7 @@ header.top .wrap.hero>#scenePanel{grid-column:2;grid-row:1 / span 9;align-self:c
           <a id="popA" href="#" data-i18n="fall_view">See it on iNaturalist</a>
         </div>
       </div>
-      <div class="scale" role="img" data-i18n-aria="scale_aria" aria-label="Color scale for the overnight low"><div class="bar" id="scaleBar"></div><div class="lab" id="scaleLab"></div></div>
+      <div class="scale" role="img" data-i18n-aria="scale_aria" aria-label="Color scale for the overnight low"><div class="moods" id="scaleMoods" aria-hidden="true"></div><div class="bar" id="scaleBar"></div><div class="lab" id="scaleLab"></div></div>
       </div>
       <div class="cities"><label for="citySel" data-i18n="city_pick">Pick a city:</label><select id="citySel"></select></div>
       <ul class="legend" id="legend">
@@ -542,6 +544,10 @@ function drawScale(){
   const lo=30,hi=80,pct=t=>((hi-t)/(hi-lo)*100).toFixed(2)+"%",st=[];
   for(let t=hi;t>=lo;t-=1){const c=tcol(t===45?45:t);st.push(`rgb(${c}) ${pct(t+0.5)} ${pct(t-0.5)}`);}
   $("scaleBar").style.background=`linear-gradient(to bottom,${st.join(",")})`;
+  /* the cartoon iguana for each band, level with the middle of its temperatures:
+     warm above 60°F, chilly (scarf) 45-60°F, cold (belly-up) 44°F and below */
+  $("scaleMoods").innerHTML=[["warm",(CHILLY+1+hi)/2],["chilly",(FALL+1+CHILLY)/2],["cold",(lo+FALL)/2]]
+    .map(([m,t])=>`<svg viewBox="-17 -9 34 18" style="top:${pct(t)}">${miniIguana(0,0,m,false)}</svg>`).join("");
   const row=(t,z)=>`<span style="top:${pct(t)}"><b>${t}°</b>${z?` <span class="z">${window.t(z)}</span>`:""}</span>`;
   $("scaleLab").innerHTML=`<span style="top:0;transform:none"><b>${window.t("scale_unit")}</b></span>`+
     row(72,"zone_bask")+row(60)+row(50,"zone_slug")+
