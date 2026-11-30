@@ -356,7 +356,11 @@ window.I18N = {
     ss_count: "{n} of {total}",
     ss_enlarge: "Enlarge this photo",
     ss_close: "Close",
-    ss_thumbs: "All photos"
+    ss_thumbs: "All photos",
+
+    /* Who page: photo of James */
+    who_photo_cap: "<b>Dr. James T. Stroud</b>, Assistant Professor at Georgia Tech, studies the thermal biology of lizards.",
+    who_photo_alt: "James Stroud smiling and holding a large green iguana"
   },
 
   es: {
@@ -712,7 +716,11 @@ window.I18N = {
     ss_count: "{n} de {total}",
     ss_enlarge: "Ampliar esta foto",
     ss_close: "Cerrar",
-    ss_thumbs: "Todas las fotos"
+    ss_thumbs: "Todas las fotos",
+
+    /* Who page: photo of James */
+    who_photo_cap: "<b>El Dr. James T. Stroud</b>, profesor asistente en Georgia Tech, estudia la biología térmica de los lagartos.",
+    who_photo_alt: "James Stroud sonriendo mientras sostiene una iguana verde grande"
   }
 };
 
@@ -735,6 +743,7 @@ window.I18N = {
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function (el) { el.innerHTML = window.t(el.getAttribute("data-i18n")); });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", window.t(el.getAttribute("data-i18n-aria"))); });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) { el.setAttribute("alt", window.t(el.getAttribute("data-i18n-alt"))); });
     listeners.forEach(function (fn) { fn(lang); });
   }
   window.applyI18n = apply;
