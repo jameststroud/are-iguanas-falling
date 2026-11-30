@@ -8,7 +8,7 @@
    <script data-goatcounter="https://MYCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
    Events use window.goatcounter.count({path, title, event: true})
    (https://www.goatcounter.com/help/events). */
-var GOATCOUNTER_CODE = "GOATCOUNTER_CODE"; // TODO(James): replace with your GoatCounter code
+var GOATCOUNTER_CODE = "iguanas"; // TODO(James): replace with your GoatCounter code
 
 (function () {
   var queue = [];
