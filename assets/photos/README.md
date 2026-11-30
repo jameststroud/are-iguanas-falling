@@ -1,15 +1,23 @@
-# Iguana photos for the home page
+# Iguana photos for the home page slideshow
 
-Upload photos to this folder with these names. The "Real iguanas" section on the home page appears as soon as there is at least one photo, and stays hidden until then.
+The slideshow sits beside "Why do iguanas fall out of trees?" on the home page.
 
-| What | File names |
-|---|---|
-| Happy, warm iguanas | `warm-1.jpg`, `warm-2.jpg`, `warm-3.jpg` ... (up to `warm-12.jpg`) |
-| Cold-stunned iguanas | `cold-1.jpg`, `cold-2.jpg`, `cold-3.jpg` ... (up to `cold-12.jpg`) |
-| The fallen iguana with an internal body temperature of 6°C (43°F) | `cold-stunned-6C.jpg` (shown large, first in the cold-stunned row, with its temperature) |
+## Edit captions, order, or credits
 
-Numbers must run without gaps: the page stops at the first missing number (if there is no `warm-3.jpg`, then `warm-4.jpg` is not shown).
+Open **`slides.js`** in this folder (on GitHub: click it, then the pencil icon).
+Each photo has a block with its file name, an English caption (`en`), a Spanish
+caption (`es`) and a short description for screen readers (`alt_en`, `alt_es`).
+Every photo shows "Photo: James Stroud" automatically; add `credit: "Name",` to a
+block to credit someone else.
 
-Tips: JPEG, about 1600 pixels on the long side, under 500 KB each. Names are case-sensitive (`.jpg`, not `.JPG` or `.jpeg`).
+## Add a photo
 
-To upload on GitHub: open this folder, **Add file → Upload files**, drag the photos in, **Commit changes**.
+1. Upload the photo here: **Add file → Upload files**, then **Commit changes**.
+   Use a `.jpg` with no spaces in the name (for example `warm-1.jpg`).
+2. Open `slides.js`, copy one block, and change `file` to the new name and the captions.
+
+A robot (the "Resize photos" GitHub Action) makes small web copies in `web/` and
+`thumbs/` about a minute after you upload. Until then the page uses the original.
+Don't edit those two folders by hand.
+
+Only upload photos the lab has the right to use.

@@ -349,7 +349,14 @@ window.I18N = {
     ss_next: "Next photo",
     ss_pause: "Pause the slideshow",
     ss_play: "Play the slideshow",
-    ss_go: "Show photo {n}"
+    ss_go: "Show photo {n}",
+
+    /* Photo slideshow (photos and captions live in assets/photos/slides.js) */
+    ss_credit: "Photo: {who}",
+    ss_count: "{n} of {total}",
+    ss_enlarge: "Enlarge this photo",
+    ss_close: "Close",
+    ss_thumbs: "All photos"
   },
 
   es: {
@@ -698,7 +705,14 @@ window.I18N = {
     ss_next: "Foto siguiente",
     ss_pause: "Pausar las fotos",
     ss_play: "Reproducir las fotos",
-    ss_go: "Mostrar la foto {n}"
+    ss_go: "Mostrar la foto {n}",
+
+    /* Photo slideshow (photos and captions live in assets/photos/slides.js) */
+    ss_credit: "Foto: {who}",
+    ss_count: "{n} de {total}",
+    ss_enlarge: "Ampliar esta foto",
+    ss_close: "Cerrar",
+    ss_thumbs: "Todas las fotos"
   }
 };
 

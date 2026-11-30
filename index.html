@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://www.areiguanasfallinginflorida.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261130d">
+<link rel="stylesheet" href="assets/site.css?v=20261130e">
 <style>
 /* VOICE: a goofy roadside sign with a real scientist behind it
    IDEA: a Florida weather board crossed with the Publix sub sign: one huge YES/NO
@@ -115,17 +115,32 @@ body.cold .count .n{color:var(--ice)}
 .sci h2.adapt{margin-top:34px}
 .ssbox{position:sticky;top:20px;align-self:start}
 .ss{margin:0}
-.ssframe{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.ssframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.ssframe{position:relative;display:block;width:100%;aspect-ratio:3/4;max-height:78vh;border-radius:20px 20px 0 0;overflow:hidden;background:#0f1a14;border:0;padding:0;cursor:zoom-in}
+.ssframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s ease}
 .ssframe img.on{opacity:1}
+.ssframe .zoom{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:20px;pointer-events:none}
+.sscap{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px;padding:12px 16px;margin:0;font-size:16px;line-height:1.45;min-height:5.2em}
+.sscap .cr{display:block;font-size:13px;color:var(--soft);margin-top:4px}
 .ssctl{display:flex;align-items:center;gap:8px;margin-top:10px}
-.ssbtn{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.ssbtn{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;padding:0;display:inline-grid;place-items:center}
 .ssbtn#ssPlay{font-size:13px;letter-spacing:-2px}
-.ssdots{display:flex;flex-wrap:wrap;justify-content:center;flex:1;gap:0}
-.ssdots button{width:28px;height:44px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
-.ssdots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);border:1px solid var(--soft)}
-.ssdots button[aria-current="true"]::before{background:var(--ink)}
-@media(max-width:820px){.ssbox{position:static}.ssframe{aspect-ratio:4/3}}
+.ssn{flex:1;text-align:center;font-size:14px;color:var(--soft)}
+.ssthumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-top:8px;scrollbar-width:thin}
+.ssthumbs button{flex:0 0 auto;width:64px;height:64px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--line);cursor:pointer;opacity:.7}
+.ssthumbs button[aria-current="true"]{border-color:var(--ink);opacity:1}
+.ssthumbs button:hover{opacity:1}
+.ssthumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.lb{width:min(96vw,1400px);max-width:none;max-height:96vh;padding:0;border:0;border-radius:16px;background:#0b120e;color:#f1f5ea;overflow:hidden}
+.lb::backdrop{background:rgba(0,0,0,.85)}
+.lb figure{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;height:min(92vh,1100px)}
+.lb .lbimg{min-height:0;display:grid;place-items:center;position:relative}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.lb figcaption{padding:12px 64px 14px 18px;font-size:16px;line-height:1.45}
+.lb figcaption .cr{display:block;font-size:13px;opacity:.75;margin-top:2px}
+.lb .lbbtn{position:absolute;min-width:48px;min-height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:28px;cursor:pointer;padding:0;display:grid;place-items:center}
+.lb .lbprev{left:10px;top:50%;transform:translateY(-50%)}.lb .lbnext{right:10px;top:50%;transform:translateY(-50%)}
+.lb .lbclose{right:10px;top:10px;font-size:24px}
+@media(max-width:820px){.ssbox{position:static}.ssframe{aspect-ratio:4/5}}
 @media(prefers-reduced-motion:reduce){.ssframe img{transition:none}}
 .paper .j{font-size:14px;color:var(--soft);margin:0 0 6px}
 .paper .ti{font-weight:700;font-size:18px;line-height:1.3;margin:0 0 8px}
@@ -205,16 +220,6 @@ body.seq-yes .ig{animation:fall 2.6s cubic-bezier(.45,0,.85,.5) 5.1s forwards}
 @keyframes fall{0%{transform:none}10%{transform:rotate(-5deg)}20%{transform:rotate(6deg)}28%{transform:translate(0,8px) rotate(25deg)}68%{transform:translate(-14px,240px) rotate(180deg)}74%{transform:translate(-14px,218px) rotate(176deg)}80%,100%{transform:translate(-14px,229px) rotate(180deg)}}
 @keyframes snow{from{transform:translateY(-20px)}to{transform:translateY(60px)}}
 .sharerow{margin-top:18px}
-.photos h3{margin:18px 0 10px}
-.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.phgrid figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.phgrid a{display:block}
-.phgrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.phgrid figure.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
-.phgrid figure.feat img{aspect-ratio:auto;max-height:520px;height:100%}
-.phgrid figcaption{padding:14px 18px;font-size:17px;line-height:1.45}
-.phgrid figcaption b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(28px,4vw,44px);color:var(--ice);display:block;line-height:1.1;margin-bottom:6px}
-@media(max-width:700px){.phgrid figure.feat{grid-column:auto;grid-template-columns:minmax(0,1fr)}}
 .iykykrow{padding:12px 14px 14px;text-align:center;border-top:1px solid var(--line)}
 .iykykrow button{font:700 15px "Times New Roman",Times,serif;letter-spacing:.01em;min-height:44px;height:auto;padding:8px 16px;border-color:#d00000;color:#d00000;background:#fff;line-height:1.25;word-break:break-word;display:inline-block}
 .iykykrow button:hover{background:#d00000;color:#fff}
@@ -439,13 +444,6 @@ header.top .wrap.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 </div></main>
 
 
-<!-- Real iguana photos: appears once photos are uploaded to assets/photos/ (see the README there) -->
-<section class="band photos" style="padding-top:0" id="photos" hidden><div class="wrap">
-  <h2 data-i18n="ph_h">Real iguanas</h2>
-  <div id="phWarmBox" hidden><h3 data-i18n="ph_warm">Warm and happy</h3><div class="phgrid" id="phWarm"></div></div>
-  <div id="phColdBox" hidden><h3 data-i18n="ph_cold">Cold-stunned</h3><div class="phgrid" id="phCold"></div></div>
-</div></section>
-
 <!-- "Seen one fall?" iNaturalist band: hidden for the v1 launch. Delete the word "hidden" below to bring it back. -->
 <section class="band" style="padding-top:0" id="reportBand" hidden><div class="wrap">
   <div class="report">
@@ -473,14 +471,26 @@ header.top .wrap.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
   </div>
   <div class="ssbox" id="slideshow" hidden>
     <section class="ss" aria-roledescription="carousel" data-i18n-aria="ss_label" aria-label="Iguana photos">
-      <div class="ssframe" id="ssFrame" aria-live="off"></div>
+      <button type="button" class="ssframe" id="ssFrame" data-i18n-aria="ss_enlarge" aria-label="Enlarge this photo"><span class="zoom" aria-hidden="true">&#10530;</span></button>
+      <p class="sscap" id="ssCap" aria-live="polite"></p>
       <div class="ssctl">
         <button type="button" class="ssbtn" id="ssPrev" data-i18n-aria="ss_prev" aria-label="Previous photo">&#8249;</button>
         <button type="button" class="ssbtn" id="ssPlay" data-i18n-aria="ss_pause" aria-label="Pause the slideshow"><span aria-hidden="true">&#10074;&#10074;</span></button>
-        <div class="ssdots" id="ssDots"></div>
+        <span class="ssn" id="ssN"></span>
         <button type="button" class="ssbtn" id="ssNext" data-i18n-aria="ss_next" aria-label="Next photo">&#8250;</button>
       </div>
+      <div class="ssthumbs" id="ssThumbs" role="group" data-i18n-aria="ss_thumbs" aria-label="All photos"></div>
     </section>
+    <dialog class="lb" id="lb" data-i18n-aria="ss_label" aria-label="Iguana photos">
+      <figure>
+        <div class="lbimg"><img id="lbImg" alt="">
+          <button type="button" class="lbbtn lbprev" id="lbPrev" data-i18n-aria="ss_prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="lbbtn lbnext" id="lbNext" data-i18n-aria="ss_next" aria-label="Next photo">&#8250;</button>
+          <button type="button" class="lbbtn lbclose" id="lbClose" data-i18n-aria="ss_close" aria-label="Close">&#10005;</button>
+        </div>
+        <figcaption id="lbCap"></figcaption>
+      </figure>
+    </dialog>
   </div>
 </div></section>
 
@@ -501,8 +511,9 @@ header.top .wrap.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
   <button type="button" class="iyclose" id="iykykClose" data-i18n-aria="iykyk_close" aria-label="Close the retro animation">×</button>
   <iframe id="iykykFrame" data-i18n-aria="iykyk_title" aria-label="Retro falling-iguana animation"></iframe>
 </dialog>
-<script src="assets/i18n.js?v=20261130d"></script>
-<script src="assets/analytics.js?v=20261130d"></script>
+<script src="assets/i18n.js?v=20261130e"></script>
+<script src="assets/photos/slides.js?v=20261130e"></script>
+<script src="assets/analytics.js?v=20261130e"></script>
 <script>
 {
 const FALL=44, CHILLY=60; /* 44 and below: falling. 45 to 60: chilly, no sunglasses. Above 60: sunglasses. */
@@ -940,44 +951,48 @@ $("iykykBtn").addEventListener("click",()=>{const c=shownCity();
   $("iykykFrame").src="iykyk.html?t="+Math.max(30,Math.min(85,sceneT<=FALL?sceneT:fc<=FALL?fc:38));$("iykyk").showModal();$("iykykClose").focus();});
 $("iykykClose").addEventListener("click",()=>$("iykyk").close());
 $("iykyk").addEventListener("close",()=>{$("iykykFrame").src="about:blank";$("iykykBtn").focus();});
-/* ===== Real iguana photos =====
-   Upload to assets/photos/: warm-1.jpg, warm-2.jpg ... (happy, warm iguanas), cold-1.jpg,
-   cold-2.jpg ... (cold-stunned) and cold-stunned-6C.jpg (the featured 6°C iguana).
-   The page looks for each name in turn (up to 12 per group) and stops at the first gap. */
-function probe(src){return new Promise(ok=>{const im=new Image();im.onload=()=>ok(src);im.onerror=()=>ok(null);im.src=src;});}
-async function probeSeries(prefix){const out=[];for(let i=1;i<=12;i++){const s=await probe(`assets/photos/${prefix}-${i}.jpg`);if(!s)break;out.push(s);}return out;}
-const phFig=(src,alt)=>`<figure><a href="${src}" target="_blank" rel="noopener" data-i18n-aria="ph_open" aria-label="${window.t("ph_open")}"><img src="${src}" alt="${window.t(alt)}" loading="lazy"></a></figure>`;
-let PH=null;
-function drawPhotos(){if(!PH)return;
-  $("phWarm").innerHTML=PH.warm.map(s=>phFig(s,"ph_alt_warm")).join("");
-  $("phCold").innerHTML=(PH.feat?`<figure class="feat"><a href="${PH.feat}" target="_blank" rel="noopener" aria-label="${window.t("ph_open")}"><img src="${PH.feat}" alt="${window.t("ph_6c")}"></a><figcaption><b>6°C · 43°F</b>${window.t("ph_6c")}</figcaption></figure>`:"")+PH.cold.map(s=>phFig(s,"ph_alt_cold")).join("");
-  $("phWarmBox").hidden=!PH.warm.length;$("phColdBox").hidden=!(PH.feat||PH.cold.length);
-  $("photos").hidden=$("phWarmBox").hidden&&$("phColdBox").hidden;}
-Promise.all([probeSeries("warm"),probeSeries("cold"),probe("assets/photos/cold-stunned-6C.jpg")])
-  .then(([warm,cold,feat])=>{PH={warm,cold,feat};drawPhotos();});
-window.onLangChange(drawPhotos);
-/* Slideshow: assets/slideshow/slide-1.jpg, slide-2.jpg, ... (stops at the first gap) */
-(async function(){
-  const box=$("slideshow"),frame=$("ssFrame"),dots=$("ssDots"),play=$("ssPlay");
-  const srcs=[];for(let i=1;i<=30;i++){const s=await probe(`assets/slideshow/slide-${i}.jpg`);if(!s)break;srcs.push(s);}
-  if(!srcs.length)return;
+/* ===== Photo slideshow: photos and captions are listed in assets/photos/slides.js ===== */
+(function(){
+  const S=(window.SLIDES||[]).filter(x=>x&&x.file);if(!S.length)return;
+  const box=$("slideshow"),frame=$("ssFrame"),thumbs=$("ssThumbs"),play=$("ssPlay"),lb=$("lb");
+  const enc=f=>encodeURIComponent(f);
+  const web=f=>`assets/photos/web/${enc(f)}`,thumb=f=>`assets/photos/thumbs/${enc(f)}`,orig=f=>`assets/photos/${enc(f)}`;
+  const es=()=>document.documentElement.lang==="es";
+  const cap=x=>(es()?x.es||x.en:x.en||x.es)||"";
+  const alt=x=>(es()?x.alt_es||x.alt_en:x.alt_en||x.alt_es)||cap(x);
+  const credit=x=>window.t("ss_credit",{who:x.credit||"James Stroud"});
+  const fallback=im=>{im.onerror=()=>{im.onerror=null;im.src=orig(im.dataset.f);};};
   const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let cur=0,timer=null,paused=rm,hover=false;
-  const imgs=srcs.map((s,i)=>{const im=new Image();im.src=s;im.loading=i?"lazy":"eager";im.decoding="async";frame.appendChild(im);return im;});
-  const btns=srcs.map((s,i)=>{const b=document.createElement("button");b.type="button";b.onclick=()=>{show(i);};dots.appendChild(b);return b;});
-  function label(){imgs.forEach((im,i)=>{im.alt=t("ss_alt",{n:i+1,total:srcs.length});im.setAttribute("aria-hidden",i===cur?"false":"true");});
-    btns.forEach((b,i)=>b.setAttribute("aria-label",t("ss_go",{n:i+1})));
-    play.setAttribute("aria-label",t(paused?"ss_play":"ss_pause"));play.dataset.i18nAria=paused?"ss_play":"ss_pause";
-    play.firstElementChild.innerHTML=paused?"&#9654;":"&#10074;&#10074;";}
-  function show(i){cur=(i+srcs.length)%srcs.length;imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));
-    btns.forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"));label();arm();}
-  function arm(){clearTimeout(timer);if(!paused&&!hover&&srcs.length>1)timer=setTimeout(()=>show(cur+1),6000);}
+  const imgs=S.map((x,i)=>{const im=new Image();im.dataset.f=x.file;fallback(im);im.decoding="async";if(i>1)im.loading="lazy";im.src=web(x.file);frame.appendChild(im);return im;});
+  const tb=S.map((x,i)=>{const b=document.createElement("button");b.type="button";const im=new Image();im.dataset.f=x.file;fallback(im);im.loading="lazy";im.alt="";im.src=thumb(x.file);b.appendChild(im);b.onclick=()=>show(i);thumbs.appendChild(b);return b;});
+  function label(){
+    imgs.forEach((im,i)=>{im.alt=alt(S[i]);im.setAttribute("aria-hidden",i===cur?"false":"true");});
+    tb.forEach((b,i)=>b.setAttribute("aria-label",window.t("ss_go",{n:i+1})+": "+alt(S[i])));
+    $("ssCap").innerHTML=`${esc2(cap(S[cur]))}<span class="cr">${esc2(credit(S[cur]))}</span>`;
+    $("ssN").textContent=window.t("ss_count",{n:cur+1,total:S.length});
+    play.setAttribute("aria-label",window.t(paused?"ss_play":"ss_pause"));play.dataset.i18nAria=paused?"ss_play":"ss_pause";
+    play.firstElementChild.innerHTML=paused?"&#9654;":"&#10074;&#10074;";
+    if(lb.open)lbDraw();
+  }
+  function show(i){cur=(i+S.length)%S.length;imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));
+    tb.forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"));
+    const b=tb[cur];const r=thumbs;if(b.offsetLeft<r.scrollLeft||b.offsetLeft+b.offsetWidth>r.scrollLeft+r.clientWidth)r.scrollLeft=b.offsetLeft-r.clientWidth/2+b.offsetWidth/2;
+    label();arm();}
+  function arm(){clearTimeout(timer);if(!paused&&!hover&&!lb.open&&S.length>1)timer=setTimeout(()=>show(cur+1),7000);}
+  function lbDraw(){const im=$("lbImg");im.dataset.f=S[cur].file;fallback(im);im.src=web(S[cur].file);im.alt=alt(S[cur]);
+    $("lbCap").innerHTML=`${esc2(cap(S[cur]))}<span class="cr">${esc2(credit(S[cur]))}</span>`;}
+  frame.onclick=()=>{lbDraw();lb.showModal();clearTimeout(timer);};
+  lb.addEventListener("close",()=>{arm();frame.focus();});
+  lb.addEventListener("click",e=>{if(e.target===lb)lb.close();});
+  lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1);});
+  $("lbPrev").onclick=()=>show(cur-1);$("lbNext").onclick=()=>show(cur+1);$("lbClose").onclick=()=>lb.close();
   $("ssPrev").onclick=()=>show(cur-1);$("ssNext").onclick=()=>show(cur+1);
   play.onclick=()=>{paused=!paused;label();arm();};
   const ss=box.querySelector(".ss");
   ss.addEventListener("mouseenter",()=>{hover=true;arm();});ss.addEventListener("mouseleave",()=>{hover=false;arm();});
   ss.addEventListener("focusin",()=>{hover=true;arm();});ss.addEventListener("focusout",()=>{hover=false;arm();});
-  if(srcs.length<2){$("ssPrev").hidden=$("ssNext").hidden=play.hidden=true;dots.hidden=true;}
+  if(S.length<2){$("ssPrev").hidden=$("ssNext").hidden=play.hidden=thumbs.hidden=true;}
   box.hidden=false;show(0);window.onLangChange(label);
 })();
 

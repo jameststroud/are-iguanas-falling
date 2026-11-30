@@ -13,7 +13,7 @@ From the Stroud Lab at Georgia Tech.
 | `assets/press/` | Press-kit downloads: link cards, square logo, transparent iguana, YES/NO screenshots (and your headshot, once uploaded) |
 | `scripts/press_screenshots.js` | Optional dev tool that re-takes the two press screenshots with Playwright |
 | `assets/people/` | Profile photos for "Who are we?": `james_profile.jpg`, `guillermo_profile.jpg`, `taylor_profile.jpg`, `emma_profile.jpg` (see the README in that folder) |
-| `assets/photos/` | Iguana photos for the home page: `warm-1.jpg`..., `cold-1.jpg`..., and `cold-stunned-6C.jpg` (see the README in that folder) |
+| `assets/photos/` | Iguana photos for the home page slideshow. Captions, order and credits are in `assets/photos/slides.js`; web-sized copies are made automatically (see the README in that folder) |
 | `who.html` | "Who are we?" page. Lab roster is near the bottom of the file (`PEOPLE` and `ALUMNI`) |
 | `assets/i18n.js` | Every piece of English and Spanish text on the site. Edit wording here |
 | `assets/analytics.js` | GoatCounter visit counter and event tracking. Your GoatCounter code goes at the top |

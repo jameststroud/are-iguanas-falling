@@ -9,7 +9,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=20261130d">
+<link rel="stylesheet" href="../assets/site.css?v=20261130e">
 <style>
 /* Private dashboard. Reads GoatCounter live with an API key that only lives in the owner's browser. */
 :root{--hi:light-dark(#1f6b2a,#8fd88f);--zero:light-dark(#f1ead6,#24352d);--tip:light-dark(#13261d,#f1f5ea);--tipink:light-dark(#fff,#13261d)}
@@ -111,7 +111,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:color-mix(in oklab,var(--le
   <p class="status">Private. Unlock with your GoatCounter API key. The key stays in this browser and is only ever sent to GoatCounter.</p>
   <form id="gateForm">
     <label for="tok">GoatCounter API key</label>
-    <input id="tok" type="password" autocomplete="current-password" required spellcheck="false">
+    <input id="tok" type="password" autocomplete="off" required spellcheck="false" autocapitalize="off">
     <label class="chk"><input id="remember" type="checkbox" checked> Remember on this device</label>
     <div class="row"><button class="solid" type="submit">Unlock</button><span id="gateMsg" class="status" role="status"></span></div>
   </form>
@@ -249,7 +249,7 @@ async function api(path,opt={}){
     if(r.status===401){const e=new Error("unauthorized");e.code=401;throw e;}
     if(r.status===403){const e=new Error("This key is missing a permission (needs Read statistics, plus Export for the raw log).");e.code=403;throw e;}
     if(opt.raw)return r;
-    if(!r.ok){let m="";try{m=(await r.json()).error||"";}catch(e){}throw new Error(`GoatCounter said ${r.status}${m?": "+m:""}`);}
+    if(!r.ok){let m="";try{const t=await r.text();try{m=JSON.parse(t).error||"";}catch(e){const x=t.replace(/<[^>]*>/g," ").match(/error \d+:[^\n]*/i);m=x?x[0].trim():"";}}catch(e){}throw new Error(`GoatCounter said ${r.status}${m?" ("+m+")":""}`);}
     const v=await r.json();if(cacheable)memo.set(path,{t:Date.now(),v});return v;
   }
   throw new Error("GoatCounter is rate limiting this page. Wait a minute and press Refresh.");
@@ -506,8 +506,8 @@ async function start(){
   await load();
 }
 $("gateForm").onsubmit=async e=>{e.preventDefault();const v=$("tok").value.trim();if(!v)return;token=v;$("gateMsg").textContent="Checking…";
-  try{await api("/me");store.set(KEY,v,$("remember").checked);start();}
-  catch(err){token=null;$("gateMsg").textContent=err.code===401?"GoatCounter did not recognise that key.":err.message.includes("Failed to fetch")?"Could not reach GoatCounter.":err.message;}};
+  try{await api(`/stats/total?start=${iso(new Date(Date.now()-DAY))}T00:00:00Z`);store.set(KEY,v,$("remember").checked);start();}
+  catch(err){token=null;$("gateMsg").textContent=err.code===401?"GoatCounter did not recognise that key.":err.code===403?err.message:err.message.includes("Failed to fetch")?"Could not reach GoatCounter.":err.message;}};
 token=store.get(KEY);if(token)start();else{$("gate").hidden=false;}
 })();
 </script>
