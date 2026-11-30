@@ -27,6 +27,16 @@ URL_TEXT = "areiguanasfallinginflorida.com"
 # Colours from index.html: warm (NO) and cold (YES) palettes
 WARM = dict(sky1="#ffd27a", sky2="#8fd3ef", ground="#7cb342", ig="#6fb53a", ig2="#3d7a22", belly="#c4df82")
 COLD = dict(sky1="#c9e4f5", sky2="#7fa9c9", ground="#a9c3b0", ig="#8fb3a8", ig2="#4d6f6a", belly="#d3e3de")
+# Night versions of the link-preview scene, matching the site's cartoon (index.html)
+NIGHT_WARM = dict(sky1="#33507a", sky2="#0b1a33", ground="#35553a", ig="#6fb53a", ig2="#3d7a22", belly="#c4df82")
+NIGHT_COLD = dict(sky1="#4a6c96", sky2="#0f2340", ground="#6f8c86", ig="#86b8d8", ig2="#3a6a8e", belly="#e2f2fc")
+SHADES = ('<path d="M64,-13 L81,-17" stroke="#111" stroke-width="3" stroke-linecap="round"/>'
+          '<rect x="79" y="-20" width="41" height="4" rx="2" fill="#111"/>'
+          '<path d="M80,-17 H103 V-12 C103,-6 99,-3 93,-3 C86,-3 80,-7 80,-12 Z" fill="#141414"/>'
+          '<path d="M106,-17 H119 V-13 C119,-8 117,-5 113,-5 C109,-5 106,-8 106,-13 Z" fill="#141414"/>'
+          '<path d="M102,-15 Q104.5,-17 107,-15" stroke="#111" stroke-width="2.5" fill="none"/>')
+ZZZ = ('<g font-family="Archivo Black" fill="#e8eefc"><text x="96" y="-38" font-size="15">z</text>'
+       '<text x="102" y="-58" font-size="19">z</text><text x="110" y="-82" font-size="24">Z</text></g>')
 
 # Centre of the iguana's bounding box (measured with getBBox() on index.html),
 # used to flip it belly-up exactly the way the CSS "fall" animation does.
@@ -43,7 +53,7 @@ def crest_path():
     return d
 
 
-def iguana(c, eyes_closed=False):
+def iguana(c, eyes_closed=False, extra=""):
     """The cartoon iguana, centred on its body, in its own coordinates."""
     lid = (f'<path d="M88,-12 C90,-16 97,-16 99,-12 C97,-8 90,-8 88,-12Z" fill="{c["ig2"]}"/>'
            if eyes_closed else "")
@@ -60,21 +70,23 @@ def iguana(c, eyes_closed=False):
   <circle cx="72" cy="5" r="7" fill="{c['belly']}" stroke="{c['ig2']}" stroke-width="1.5"/>
   <circle cx="93" cy="-10" r="4.5" fill="#2b1a0e"/><circle cx="94.5" cy="-11.5" r="1.4" fill="#fff"/>
   {lid}
-  <path d="M112,-4 L117,-3" stroke="{c['ig2']}" stroke-width="2" stroke-linecap="round"/>'''
+  <path d="M112,-4 L117,-3" stroke="{c['ig2']}" stroke-width="2" stroke-linecap="round"/>{extra}'''
 
 
 def scene(cold):
     """The 600x480 tree scene from index.html, as a <g>. Cold = fallen iguana and snow."""
-    c = COLD if cold else WARM
+    c = NIGHT_COLD if cold else NIGHT_WARM
     flakes = "".join(f'<circle cx="{(i*83) % 590 + 5}" cy="{(i*47) % 380 + 10}" r="{2 + i % 3}"/>' for i in range(26))
     pose = (f'translate(318,180) translate(-14,229) rotate(180 {IG_CX} {IG_CY})' if cold
             else 'translate(318,180)')
-    sun = "" if cold else '<circle cx="505" cy="78" r="44" fill="#ffd54a"/><circle cx="505" cy="78" r="62" fill="#ffd54a" opacity=".25"/>'
+    stars = "".join(f'<circle cx="{(i*137) % 600}" cy="{(i*71) % 260 + 6}" r="{2.2 if i % 5 == 0 else 1.2}" opacity="{.45 + (i % 4) * .15:.2f}"/>' for i in range(46))
+    sun = (f'<g fill="#fff">{stars}</g><circle cx="505" cy="78" r="62" fill="#f4f0d8" opacity=".14"/><circle cx="505" cy="78" r="44" fill="#f4f0d8"/>'
+           '<circle cx="490" cy="66" r="7" fill="#d9d3b6"/><circle cx="518" cy="92" r="9" fill="#d9d3b6"/><circle cx="500" cy="100" r="4" fill="#d9d3b6"/>')
     snow = f'<g fill="#fff">{flakes}</g>' if cold else ""
     return f'''
  <defs>
   <linearGradient id="sky{int(cold)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c['sky2']}"/><stop offset="1" stop-color="{c['sky1']}"/></linearGradient>
-  <radialGradient id="crown{int(cold)}" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#4f9a3a"/><stop offset="1" stop-color="#25602a"/></radialGradient>
+  <radialGradient id="crown{int(cold)}" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#2f5c2a"/><stop offset="1" stop-color="#15361a"/></radialGradient>
  </defs>
  <rect width="600" height="480" fill="url(#sky{int(cold)})"/>
  {sun}{snow}
@@ -86,7 +98,7 @@ def scene(cold):
  <path d="M134,226 C230,210 380,210 540,212 L540,214 C380,214 230,216 134,232Z" fill="#000" opacity=".15"/>
  <g fill="url(#crown{int(cold)})"><circle cx="70" cy="110" r="60"/><circle cx="140" cy="70" r="66"/><circle cx="200" cy="120" r="52"/><circle cx="118" cy="140" r="50"/><circle cx="20" cy="60" r="50"/></g>
  <g fill="#3e8a35"><ellipse cx="530" cy="200" rx="22" ry="9" transform="rotate(-25 530 200)"/><ellipse cx="548" cy="214" rx="20" ry="8" transform="rotate(20 548 214)"/></g>
- <g transform="{pose}">{iguana(c, eyes_closed=cold)}</g>'''
+ <g transform="{pose}">{iguana(c, eyes_closed=True, extra="" if cold else SHADES + ZZZ)}</g>'''
 
 
 def og_card(yes):
