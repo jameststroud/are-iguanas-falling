@@ -9,10 +9,11 @@ From the Stroud Lab at Georgia Tech.
 | File | What it does |
 |---|---|
 | `index.html` | Home page: YES/NO answer, "Share tonight's answer" button, cartoon iguana, Florida map, thermometer slider, iNaturalist report band and counter |
-| `classroom.html` | Interactive lesson (Predict, Test, Record, Explain, Connect) with a collapsible, printable teacher guide. Linked as "Classroom" in every nav |
 | `press.html` | Press & contact page for reporters: media contact and Georgia Tech press office, "In the news" coverage list, pitch, story angles, key facts with citations, bio, downloadable graphics. Linked as "Press & contact" in every footer |
 | `assets/press/` | Press-kit downloads: link cards, square logo, transparent iguana, YES/NO screenshots (and your headshot, once uploaded) |
 | `scripts/press_screenshots.js` | Optional dev tool that re-takes the two press screenshots with Playwright |
+| `assets/people/` | Profile photos for "Who are we?": `james_profile.jpg`, `guillermo_profile.jpg`, `taylor_profile.jpg`, `emma_profile.jpg` (see the README in that folder) |
+| `assets/photos/` | Iguana photos for the home page: `warm-1.jpg`..., `cold-1.jpg`..., and `cold-stunned-6C.jpg` (see the README in that folder) |
 | `who.html` | "Who are we?" page. Lab roster is near the bottom of the file (`PEOPLE` and `ALUMNI`) |
 | `assets/i18n.js` | Every piece of English and Spanish text on the site. Edit wording here |
 | `assets/analytics.js` | GoatCounter visit counter and event tracking. Your GoatCounter code goes at the top |
@@ -35,7 +36,15 @@ From the Stroud Lab at Georgia Tech.
 
 ## After editing a shared file
 
-Every page loads `assets/site.css`, `assets/i18n.js` and `assets/analytics.js` with a version number, e.g. `assets/i18n.js?v=20261117a`. Browsers keep these files for about 10 minutes, so after you change one of them, bump the version in all four pages (`index.html`, `who.html`, `press.html`, `classroom.html`); a search-and-replace of the old `?v=` value is enough. Otherwise visitors can briefly see a new page with an old text file, which shows raw labels like `map_how`.
+Every page loads `assets/site.css`, `assets/i18n.js` and `assets/analytics.js` with a version number, e.g. `assets/i18n.js?v=20261117a`. Browsers keep these files for about 10 minutes, so after you change one of them, bump the version in all three pages (`index.html`, `who.html`, `press.html`); a search-and-replace of the old `?v=` value is enough. Otherwise visitors can briefly see a new page with an old text file, which shows raw labels like `map_how`.
+
+## v1 launch (December 2026): what is switched off
+
+To keep v1 simple, these are off the live site but kept:
+
+- **Classroom page** and its nav/footer links, and the **Report a fall** nav link: removed from `main`. The full earlier site, including `classroom.html`, is on the `archive/v1-full-site` branch. To bring the classroom back: `git checkout archive/v1-full-site -- classroom.html`, then re-add the nav and footer links.
+- **"Seen one fall?"** iNaturalist band and counter on the home page: still in `index.html`, hidden. Delete the word `hidden` on the `<section ... id="reportBand" hidden>` line to bring it back.
+- **Earlier lab roster** (lab manager, students, undergraduates, alumni): on the `archive/v1-full-site` branch, in `who.html`.
 
 ## Settings you might change
 
@@ -43,12 +52,6 @@ Every page loads `assets/site.css`, `assets/i18n.js` and `assets/analytics.js` w
 - iNaturalist project: `INAT_PROJECT` in `scripts/update_forecast.py`. The counter counts observations since 1 November each winter.
 - Lab photos: upload images to `assets/people/` and add `photo:"assets/people/name.jpg"` to that person in `who.html`.
 
-## Classroom page
-
-- Wording (worksheet, questions, teacher guide, answer key): `assets/i18n.js`, keys starting `cl_` and `tg_`.
-- Simulation settings: `MODEL SETTINGS` at the top of the script in `classroom.html`. The two anole CTmin values are real (Table 1 of the 2020 paper); the starting temperature, the two time constants and the iguana's 44°F falling point are teaching simplifications and the page says so.
-- Printing: the two print buttons give a 4-page student worksheet, or the worksheet plus the teacher guide (which starts on a new page). Letter paper, no nav.
-- If you change the time constants, re-run the simulation at 40°F and update the minutes in the answer key (`tg_k1`).
 
 ## Press kit
 

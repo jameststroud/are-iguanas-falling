@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://www.areiguanasfallinginflorida.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261117k">
+<link rel="stylesheet" href="assets/site.css?v=20261130a">
 <style>
 /* VOICE: a goofy roadside sign with a real scientist behind it
    IDEA: a Florida weather board crossed with the Publix sub sign: one huge YES/NO
@@ -139,6 +139,12 @@ body.chilly .head,body.chilly .dew{animation:none}
 body.chilly .lid{opacity:.75}
 body.chilly .sun{opacity:.5}
 body.chilly .brow{opacity:.8}
+/* NOT YET. (chilly) iguanas wear a wooly scarf */
+.scarf{opacity:0;transition:opacity .6s}
+body.chilly .scarf{opacity:1}
+.scarftails{transform-box:fill-box;transform-origin:30% 0;animation:scarfSway 3.2s ease-in-out infinite}
+@keyframes scarfSway{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.scarftails{animation:none}}
 body.seq-chilly.had-shades .shades{opacity:1}
 body.seq-chilly .sh{animation:shadesOff .5s ease-in forwards}
 body.cold .tail,body.cold .head,body.cold .dew{animation:none}
@@ -175,6 +181,16 @@ body.seq-yes .ig{animation:fall 2.6s cubic-bezier(.45,0,.85,.5) 5.1s forwards}
 @keyframes fall{0%{transform:none}10%{transform:rotate(-5deg)}20%{transform:rotate(6deg)}28%{transform:translate(0,8px) rotate(25deg)}68%{transform:translate(-14px,240px) rotate(180deg)}74%{transform:translate(-14px,218px) rotate(176deg)}80%,100%{transform:translate(-14px,229px) rotate(180deg)}}
 @keyframes snow{from{transform:translateY(-20px)}to{transform:translateY(60px)}}
 .sharerow{margin-top:18px}
+.photos h3{margin:18px 0 10px}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.phgrid figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.phgrid a{display:block}
+.phgrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.phgrid figure.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
+.phgrid figure.feat img{aspect-ratio:auto;max-height:520px;height:100%}
+.phgrid figcaption{padding:14px 18px;font-size:17px;line-height:1.45}
+.phgrid figcaption b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(28px,4vw,44px);color:var(--ice);display:block;line-height:1.1;margin-bottom:6px}
+@media(max-width:700px){.phgrid figure.feat{grid-column:auto;grid-template-columns:minmax(0,1fr)}}
 .iykykrow{padding:12px 14px 14px;text-align:center;border-top:1px solid var(--line)}
 .iykykrow button{font:700 15px "Times New Roman",Times,serif;letter-spacing:.01em;min-height:44px;height:auto;padding:8px 16px;border-color:#d00000;color:#d00000;background:#fff;line-height:1.25;word-break:break-word;display:inline-block}
 .iykykrow button:hover{background:#d00000;color:#fff}
@@ -232,8 +248,6 @@ header.top .wrap.hero>#scenePanel{grid-column:2;grid-row:1 / span 9;align-self:c
   <div class="links">
     <a href="press.html" data-i18n="nav_press">Press &amp; contact</a>
     <a href="who.html" data-i18n="nav_who">Who are we?</a>
-    <a href="classroom.html" data-i18n="nav_class">Classroom</a>
-    <a href="https://www.inaturalist.org/projects/are-iguanas-falling" data-i18n="nav_report">Report a fall</a>
     <button class="lang" type="button" data-lang-toggle data-i18n="lang_btn">Español</button>
   </div>
 </nav>
@@ -331,6 +345,18 @@ header.top .wrap.hero>#scenePanel{grid-column:2;grid-row:1 / span 9;align-self:c
               </g></g>
               <path class="spark" d="M124,-28 L126,-23 L131,-21 L126,-19 L124,-14 L122,-19 L117,-21 L122,-23 Z" fill="#fff" stroke="#ffd54a" stroke-width="1"/>
             </g>
+            <g class="scarf">
+              <g class="scarftails">
+                <path d="M50,10 C46,22 50,32 44,44 L54,46 C58,34 56,22 60,12 Z" fill="#c93a3a" stroke="#a12f2f" stroke-width="1"/>
+                <path d="M58,12 C62,24 67,31 66,43 L75,41 C74,29 70,20 64,10 Z" fill="#b53030" stroke="#8f2626" stroke-width="1"/>
+                <path d="M47,24 L57,25 M46,34 L56,36 M61,25 L70,23 M64,34 L73,32" stroke="#f4e6c8" stroke-width="3" fill="none"/>
+                <path d="M45,45 l-1,5 M48,46 l0,5 M51,46 l1,5 M54,47 l1,4 M67,43 l0,5 M70,43 l1,5 M73,42 l1,5" stroke="#c93a3a" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <path d="M43,-18 C50,-22 58,-22 65,-18 L67,15 C59,19 50,19 42,15 Z" fill="#d64545" stroke="#a12f2f" stroke-width="1.2"/>
+              <path d="M43,-7 C51,-9 58,-9 66,-7 M43,5 C51,7 58,7 66,5" stroke="#f4e6c8" stroke-width="3.4" fill="none"/>
+              <path d="M47,-14 l2,2 l2,-2 M55,-14 l2,2 l2,-2 M47,-1 l2,2 l2,-2 M55,-1 l2,2 l2,-2 M47,10 l2,2 l2,-2 M55,10 l2,2 l2,-2" stroke="#a12f2f" stroke-width="1" fill="none"/>
+              <ellipse cx="58" cy="13" rx="6.5" ry="5" fill="#c93a3a" stroke="#a12f2f" stroke-width="1.2"/>
+            </g>
           </g></g>
         </g>
         </g>
@@ -378,7 +404,15 @@ header.top .wrap.hero>#scenePanel{grid-column:2;grid-row:1 / span 9;align-self:c
 </div></main>
 
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<!-- Real iguana photos: appears once photos are uploaded to assets/photos/ (see the README there) -->
+<section class="band photos" style="padding-top:0" id="photos" hidden><div class="wrap">
+  <h2 data-i18n="ph_h">Real iguanas</h2>
+  <div id="phWarmBox" hidden><h3 data-i18n="ph_warm">Warm and happy</h3><div class="phgrid" id="phWarm"></div></div>
+  <div id="phColdBox" hidden><h3 data-i18n="ph_cold">Cold-stunned</h3><div class="phgrid" id="phCold"></div></div>
+</div></section>
+
+<!-- "Seen one fall?" iNaturalist band: hidden for the v1 launch. Delete the word "hidden" below to bring it back. -->
+<section class="band" style="padding-top:0" id="reportBand" hidden><div class="wrap">
   <div class="report">
     <div>
       <h2 data-i18n="report_h">Seen one fall?</h2>
@@ -414,7 +448,6 @@ header.top .wrap.hero>#scenePanel{grid-column:2;grid-row:1 / span 9;align-self:c
   <nav class="footnav" aria-label="Footer">
     <a href="index.html" aria-current="page" data-i18n="nav_home">Are iguanas falling?</a>
     <a href="who.html" data-i18n="nav_who">Who are we?</a>
-    <a href="classroom.html" data-i18n="nav_class">Classroom</a>
     <a href="press.html" data-i18n="nav_press">Press</a>
     <a href="https://www.thestroudlab.com" data-i18n="link_site">Lab website</a>
   </nav>
@@ -428,8 +461,8 @@ header.top .wrap.hero>#scenePanel{grid-column:2;grid-row:1 / span 9;align-self:c
   <button type="button" class="iyclose" id="iykykClose" data-i18n-aria="iykyk_close" aria-label="Close the retro animation">×</button>
   <iframe id="iykykFrame" data-i18n-aria="iykyk_title" aria-label="Retro falling-iguana animation"></iframe>
 </dialog>
-<script src="assets/i18n.js?v=20261117k"></script>
-<script src="assets/analytics.js?v=20261117k"></script>
+<script src="assets/i18n.js?v=20261130a"></script>
+<script src="assets/analytics.js?v=20261130a"></script>
 <script>
 {
 const FALL=44, CHILLY=60; /* 44 and below: falling. 45 to 60: chilly, no sunglasses. Above 60: sunglasses. */
@@ -592,6 +625,7 @@ $("cityHits").addEventListener("click",e=>{const b=e.target.closest(".cityhit");
    warm = green with sunglasses, chilly = muted and sleepy, cold = icy blue and belly-up */
 const MOOD={warm:{ig:"#6fb53a",ig2:"#3d7a22",belly:"#c4df82"},chilly:{ig:"#7fae55",ig2:"#456f30",belly:"#cbdc9f"},cold:{ig:"#86b8d8",ig2:"#3a6a8e",belly:"#e2f2fc"}};
 const IG_SIL='<path d="M-50,-12 C-90,-12 -125,-6 -160,10 C-166,14 -162,19 -155,17 C-120,7 -90,12 -50,14 Z"/><ellipse cx="0" cy="0" rx="66" ry="21"/><path d="M50,-15 C76,-26 102,-22 114,-9 C121,-2 118,7 108,9 C90,12 70,14 50,14 Z"/><path d="M-30,18 C-36,26 -44,30 -54,30 M40,16 C44,26 50,30 60,30"/>';
+const SCARF_MINI='<path d="M48,12 C44,26 50,34 42,48 L58,50 C62,36 58,24 62,14 Z" fill="#c93a3a"/><path d="M38,-20 C48,-26 62,-26 72,-20 L74,18 C62,24 48,24 36,18 Z" fill="#d64545"/><path d="M37,-4 L73,-4" stroke="#f4e6c8" stroke-width="7"/>';
 function miniIguana(x,y,mood,sel){
   const c=MOOD[mood],SX=0.115,SY=0.21;
   const flip=mood==="cold"?' rotate(180 -20 2)':'';
@@ -603,7 +637,7 @@ function miniIguana(x,y,mood,sel){
     <path d="M-50,-12 C-90,-12 -125,-6 -160,10 C-166,14 -162,19 -155,17 C-120,7 -90,12 -50,14 Z" fill="${c.ig}"/>
     <path d="M-30,18 C-36,26 -44,30 -54,30 M40,16 C44,26 50,30 60,30" stroke="${c.ig2}" stroke-width="9" stroke-linecap="round" fill="none"/>
     <ellipse cx="0" cy="0" rx="66" ry="21" fill="${c.ig}"/><ellipse cx="2" cy="10" rx="56" ry="9" fill="${c.belly}"/>
-    <path d="M50,-15 C76,-26 102,-22 114,-9 C121,-2 118,7 108,9 C90,12 70,14 50,14 Z" fill="${c.ig}"/>${eye}</g>`;
+    <path d="M50,-15 C76,-26 102,-22 114,-9 C121,-2 118,7 108,9 C90,12 70,14 50,14 Z" fill="${c.ig}"/>${eye}${mood==="chilly"?SCARF_MINI:""}</g>`;
 }
 function zipPin(){
   $("mapzip").hidden=!zipPlace;
@@ -748,7 +782,7 @@ function sceneImage(yes,t){
   svg.querySelector(".sun").setAttribute("opacity",yes?0:mood==="chilly"?.5:1);
   svg.querySelector("#cam").removeAttribute("id");
   const vis=(sel,on)=>svg.querySelectorAll(sel).forEach(e=>e.setAttribute("opacity",on?1:0));
-  vis(".shades",mood==="warm");vis(".frost,.ice",yes);vis(".brow",mood!=="warm");vis(".mouth,.puff,.brrr,.spark",false);
+  vis(".shades",mood==="warm");vis(".scarf",mood==="chilly");vis(".frost,.ice",yes);vis(".brow",mood!=="warm");vis(".mouth,.puff,.brrr,.spark",false);
   svg.setAttribute("width",600);svg.setAttribute("height",480);
   let x=new XMLSerializer().serializeToString(svg);
   const pal=PAL[mood];
@@ -847,6 +881,22 @@ $("iykykBtn").addEventListener("click",()=>{const c=shownCity();
   $("iykykFrame").src="iykyk.html?t="+Math.max(30,Math.min(85,sceneT<=FALL?sceneT:fc<=FALL?fc:38));$("iykyk").showModal();$("iykykClose").focus();});
 $("iykykClose").addEventListener("click",()=>$("iykyk").close());
 $("iykyk").addEventListener("close",()=>{$("iykykFrame").src="about:blank";$("iykykBtn").focus();});
+/* ===== Real iguana photos =====
+   Upload to assets/photos/: warm-1.jpg, warm-2.jpg ... (happy, warm iguanas), cold-1.jpg,
+   cold-2.jpg ... (cold-stunned) and cold-stunned-6C.jpg (the featured 6°C iguana).
+   The page looks for each name in turn (up to 12 per group) and stops at the first gap. */
+function probe(src){return new Promise(ok=>{const im=new Image();im.onload=()=>ok(src);im.onerror=()=>ok(null);im.src=src;});}
+async function probeSeries(prefix){const out=[];for(let i=1;i<=12;i++){const s=await probe(`assets/photos/${prefix}-${i}.jpg`);if(!s)break;out.push(s);}return out;}
+const phFig=(src,alt)=>`<figure><a href="${src}" target="_blank" rel="noopener" data-i18n-aria="ph_open" aria-label="${window.t("ph_open")}"><img src="${src}" alt="${window.t(alt)}" loading="lazy"></a></figure>`;
+let PH=null;
+function drawPhotos(){if(!PH)return;
+  $("phWarm").innerHTML=PH.warm.map(s=>phFig(s,"ph_alt_warm")).join("");
+  $("phCold").innerHTML=(PH.feat?`<figure class="feat"><a href="${PH.feat}" target="_blank" rel="noopener" aria-label="${window.t("ph_open")}"><img src="${PH.feat}" alt="${window.t("ph_6c")}"></a><figcaption><b>6°C · 43°F</b>${window.t("ph_6c")}</figcaption></figure>`:"")+PH.cold.map(s=>phFig(s,"ph_alt_cold")).join("");
+  $("phWarmBox").hidden=!PH.warm.length;$("phColdBox").hidden=!(PH.feat||PH.cold.length);
+  $("photos").hidden=$("phWarmBox").hidden&&$("phColdBox").hidden;}
+Promise.all([probeSeries("warm"),probeSeries("cold"),probe("assets/photos/cold-stunned-6C.jpg")])
+  .then(([warm,cold,feat])=>{PH={warm,cold,feat};drawPhotos();});
+window.onLangChange(drawPhotos);
 /* Narrow screens: the cartoon sits right under the big YES/NO; wider screens: beside it in the header, mirrored */
 {const mq=matchMedia("(max-width:820px)"),panel=$("scenePanel"),hero=document.querySelector("header.top .wrap"),scene=panel.querySelector(".scene");
  const place=()=>{if(mq.matches){hero.classList.remove("hero");scene.classList.remove("mirrored");if(panel.parentNode!==$("sceneSlot"))$("sceneSlot").appendChild(panel);}

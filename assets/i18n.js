@@ -323,7 +323,16 @@ window.I18N = {
     /* Third answer for chilly nights (45-55°F) */
     notyet: "NOT YET.",
     notyet_word: "NOT YET",
-    share_line_notyet: "Sluggish iguanas, but hanging on"
+    share_line_notyet: "Sluggish iguanas, but hanging on",
+
+    /* Real iguana photos (home page) */
+    ph_h: "Real iguanas",
+    ph_warm: "Warm and happy",
+    ph_cold: "Cold-stunned",
+    ph_6c: "A cold-stunned green iguana that fell from its tree. Its internal body temperature was 6°C (43°F).",
+    ph_alt_warm: "A green iguana in the warm sun",
+    ph_alt_cold: "A cold-stunned green iguana",
+    ph_open: "Open the full-size photo"
   },
 
   es: {
@@ -646,7 +655,16 @@ window.I18N = {
     /* Third answer for chilly nights (45-55°F) */
     notyet: "TODAVÍA NO.",
     notyet_word: "TODAVÍA NO",
-    share_line_notyet: "Iguanas lentas, pero aguantando"
+    share_line_notyet: "Iguanas lentas, pero aguantando",
+
+    /* Real iguana photos (home page) */
+    ph_h: "Iguanas de verdad",
+    ph_warm: "Calentitas y felices",
+    ph_cold: "Paralizadas por el frío",
+    ph_6c: "Una iguana verde paralizada por el frío que cayó de su árbol. Su temperatura corporal interna era de 6°C (43°F).",
+    ph_alt_warm: "Una iguana verde al sol",
+    ph_alt_cold: "Una iguana verde paralizada por el frío",
+    ph_open: "Abrir la foto en tamaño completo"
   }
 };
 

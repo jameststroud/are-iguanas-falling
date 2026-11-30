@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://www.areiguanasfallinginflorida.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261117k">
+<link rel="stylesheet" href="assets/site.css?v=20261130a">
 <style>
 /* Same sign-painter voice as the home page; the people are the picture here. */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -36,10 +36,13 @@
 .theme{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
 .theme p{margin:0}
 .theme .ico{width:48px;height:48px;margin-bottom:14px}
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
-.person{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
-.av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:24px;color:#fff;background:var(--leaf);overflow:hidden}
-.av img{width:100%;height:100%;object-fit:cover}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.people{grid-template-columns:minmax(0,1fr)}}
+.person{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start}
+.av{position:relative;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:36px;color:#fff;background:var(--leaf);overflow:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wholo{margin:0 0 18px}
+@media(max-width:480px){.person{grid-template-columns:minmax(0,1fr)}.av{width:140px;height:140px}}
 .person h3{margin:2px 0 2px;font-size:19px}
 .person .role{font-weight:600;color:var(--soft);font-size:15px;margin:0 0 8px}
 .person .bio{margin:0;font-size:15px;line-height:1.5}
@@ -58,14 +61,13 @@
   <div class="links">
     <a href="press.html" data-i18n="nav_press">Press &amp; contact</a>
     <a href="who.html" aria-current="page" data-i18n="nav_who">Who are we?</a>
-    <a href="classroom.html" data-i18n="nav_class">Classroom</a>
-    <a href="https://www.inaturalist.org/projects/are-iguanas-falling" data-i18n="nav_report">Report a fall</a>
     <button class="lang" type="button" data-lang-toggle data-i18n="lang_btn">Español</button>
   </div>
 </nav>
 
 <header class="band"><div class="wrap hero">
   <div>
+    <a class="lablogo wholo" href="https://www.thestroudlab.com" data-i18n-aria="logo_link" aria-label="The Stroud Lab at Georgia Tech, lab website"><img src="assets/stroud-lab-logo.png" alt="" width="1600" height="311"></a>
     <h1 data-i18n="who_title">Who are we?</h1>
     <p class="lede" data-i18n="who_lede"></p>
     <p data-i18n="who_p1"></p>
@@ -111,9 +113,6 @@
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2 data-i18n="people_h">The lab</h2>
   <div class="people" id="people"></div>
-  <div class="ug" id="ug"></div>
-  <p class="sub-h" data-i18n="alumni_h">Lab alumni</p>
-  <p class="alumni" id="alumni"></p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -126,11 +125,9 @@
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <a class="lablogo" href="https://www.thestroudlab.com" data-i18n-aria="logo_link" aria-label="The Stroud Lab at Georgia Tech, lab website"><img src="assets/stroud-lab-logo.png" alt="" width="1600" height="311" loading="lazy"></a>
   <nav class="footnav" aria-label="Footer">
     <a href="index.html" data-i18n="nav_home">Are iguanas falling?</a>
     <a href="who.html" aria-current="page" data-i18n="nav_who">Who are we?</a>
-    <a href="classroom.html" data-i18n="nav_class">Classroom</a>
     <a href="press.html" data-i18n="nav_press">Press</a>
     <a href="https://www.thestroudlab.com" data-i18n="link_site">Lab website</a>
   </nav>
@@ -138,39 +135,31 @@
   <p data-i18n="privacy">We count visits with GoatCounter, which uses no cookies and collects no personal data.</p>
 </div></footer>
 
-<script src="assets/i18n.js?v=20261117k"></script>
-<script src="assets/analytics.js?v=20261117k"></script>
+<script src="assets/i18n.js?v=20261130a"></script>
+<script src="assets/analytics.js?v=20261130a"></script>
 <script>
 {
 /* ===== EDIT THE LAB ROSTER HERE =====
    role: one of r_pi, r_manager, r_postdoc, r_phd, r_ms, r_incoming, r_ug
-   photo (optional): a file you upload, e.g. "assets/people/stroud.jpg"
-   bio: English (en) and Spanish (es). Leave out for undergraduates. */
+   photo: upload a square photo with exactly this name to assets/people/ and it appears
+          automatically; until then the person's initials show instead.
+   bio: English (en) and Spanish (es).
+   The full earlier roster (lab manager, students, undergraduates, alumni) is kept on the
+   archive/v1-full-site branch. */
 const PEOPLE=[
- {name:"James T. Stroud, Ph.D.",role:"r_pi",
+ {name:"James T. Stroud, Ph.D.",role:"r_pi",photo:"assets/people/james_profile.jpg",
   bio:{en:"Evolutionary ecologist and Assistant Professor in the School of Biological Sciences. Originally from London; PhD at Florida International University (2018), then a postdoc with Jonathan Losos at Washington University in St. Louis. Founded the Lizard Island study in 2015.",
        es:"Ecólogo evolutivo y profesor asistente en la Escuela de Ciencias Biológicas. Originario de Londres; doctorado en Florida International University (2018) y posdoctorado con Jonathan Losos en Washington University in St. Louis. Fundó el estudio de Lizard Island en 2015."}},
- {name:"Jon Suh",role:"r_manager",
-  bio:{en:"Keeps the lab running: field logistics, permits, equipment, and the long-term Lizard Island database.",
-       es:"Mantiene el laboratorio funcionando: logística de campo, permisos, equipo y la base de datos de largo plazo de Lizard Island."}},
- {name:"Guillermo Garcia-Costoya, Ph.D.",role:"r_postdoc",
+ {name:"Guillermo Garcia-Costoya, Ph.D.",role:"r_postdoc",photo:"assets/people/guillermo_profile.jpg",
   bio:{en:"Brings mechanistic biophysical models to the evolution of thermal physiology in lizards, and to Lizard Island.",
        es:"Aplica modelos biofísicos mecanísticos a la evolución de la fisiología térmica en lagartos y a Lizard Island."}},
- {name:"Taylor Cooper",role:"r_phd",extra:"Bioinformatics · NSF Graduate Research Fellow",
+ {name:"Taylor Cooper",role:"r_phd",photo:"assets/people/taylor_profile.jpg",extra:"Bioinformatics · NSF Graduate Research Fellow",
   bio:{en:"How lizards respond to extreme thermal stress at the level of gene expression, and genomic signatures of selection on Lizard Island.",
        es:"Cómo responden los lagartos al estrés térmico extremo a nivel de expresión génica, y las huellas genómicas de la selección en Lizard Island."}},
- {name:"Emma Glenn",role:"r_phd",extra:"Biology · Simons Foundation Graduate Fellow",
+ {name:"Emma Glenn",role:"r_phd",photo:"assets/people/emma_profile.jpg",extra:"Biology · Simons Foundation Graduate Fellow",
   bio:{en:"The physiological mechanisms lizards use to survive extreme cold, below their critical thermal minimum (CTmin).",
-       es:"Los mecanismos fisiológicos que usan los lagartos para sobrevivir al frío extremo, por debajo de su mínimo térmico crítico (CTmin)."}},
- {name:"Matthew Anderson",role:"r_ms"},
- {name:"Sam Clay",role:"r_incoming",
-  bio:{en:"Joining the lab in Fall 2027; currently a Fulbright Scholar in Ecuador.",
-       es:"Se une al laboratorio en otoño de 2027; actualmente becario Fulbright en Ecuador."}},
- {name:"Ashlyn Willis",role:"r_ug"},{name:"Brynne Hobart",role:"r_ug"},{name:"Haelin Lee",role:"r_ug"},
- {name:"Elle Garman",role:"r_ug"},{name:"Loan (Rita) Tran",role:"r_ug"},{name:"Tessa Allers",role:"r_ug"},
- {name:"Katie Stone",role:"r_ug"},{name:"Camdyn Gates",role:"r_ug"}
+       es:"Los mecanismos fisiológicos que usan los lagartos para sobrevivir al frío extremo, por debajo de su mínimo térmico crítico (CTmin)."}}
 ];
-const ALUMNI=["Larkin Wynn","Katie Griffin","Miles Appleton","Eli Vazquez"];
 /* ===== END OF ROSTER ===== */
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -179,13 +168,11 @@ function render(){
   const L=window.getLang();
   document.getElementById("people").innerHTML=PEOPLE.filter(p=>p.role!=="r_ug").map(p=>`
    <article class="person">
-     <div class="av">${p.photo?`<img src="${esc(p.photo)}" alt="">`:esc(initials(p.name))}</div>
+     <div class="av">${esc(initials(p.name))}${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.remove()">`:""}</div>
      <div><h3>${esc(p.name)}</h3>
      <p class="role">${esc(window.t(p.role))}${p.extra?`<br>${esc(p.extra)}`:""}</p>
      ${p.bio?`<p class="bio">${esc(p.bio[L]||p.bio.en)}</p>`:""}</div>
    </article>`).join("");
-  document.getElementById("ug").innerHTML=PEOPLE.filter(p=>p.role==="r_ug").map(p=>`<div><b>${esc(p.name)}</b><span>${esc(window.t(p.role))}</span></div>`).join("");
-  document.getElementById("alumni").textContent=ALUMNI.join(" · ");
 }
 let d="";for(let x=-48;x<=60;x+=9){const y=-21*Math.sqrt(Math.max(0,1-(x/66)**2));const h=6+10*(1-Math.abs(x-20)/80);d+=`M${x-4},${y+2}L${x},${y-h}L${x+4},${y+2}Z`;}
 document.getElementById("crest").setAttribute("d",d);
