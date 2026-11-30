@@ -16,7 +16,9 @@ Needs the Actions secrets BSKY_HANDLE and BSKY_APP_PASSWORD; without them it
 skips quietly. Set DRY_RUN=true (the "dry_run" box when you run the workflow
 by hand) to print the post instead of sending it.
 """
+import hashlib
 import json
+import re
 import os
 import shutil
 import time
@@ -249,6 +251,29 @@ def update_preview_image(answer):
     if not dst.exists() or dst.read_bytes() != src.read_bytes():
         shutil.copyfile(src, dst)
         print(f"Preview image is now og-{answer}.png")
+    stamp_preview_url()
+
+
+PREVIEW_PAGES = ("index.html", "who.html", "press.html")
+
+
+def stamp_preview_url():
+    """Give og-image.png a new address (?v=...) whenever the picture changes.
+
+    Chat apps and social sites keep a copy of a link's preview image for days,
+    keyed by its address. Changing the address makes them fetch the new one.
+    """
+    try:
+        v = hashlib.sha1((ROOT / "og-image.png").read_bytes()).hexdigest()[:8]
+        for name in PREVIEW_PAGES:
+            page = ROOT / name
+            html = page.read_text()
+            new = re.sub(r'og-image\.png(\?v=[0-9a-f]*)?"', f'og-image.png?v={v}"', html)
+            if new != html:
+                page.write_text(new)
+                print(f"{name}: preview image address now ?v={v}")
+    except Exception as e:  # never let this stop the forecast
+        warn(f"could not stamp preview image address: {e}")
 
 
 # ---------- Bluesky ----------
@@ -265,7 +290,7 @@ def post_texts(city, low):
     return en, es
 
 
-IMAGE_ALT = ("A cartoon green iguana lying belly-up on the ground under a tree, with snow falling, "
+IMAGE_ALT = ("A cartoon green iguana lying belly-up under a tree at night, under the moon and stars, "
              "next to the words: Are iguanas falling? YES.")
 
 

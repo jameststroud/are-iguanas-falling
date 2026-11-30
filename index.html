@@ -13,18 +13,18 @@
 <meta property="og:title" content="Are iguanas falling?">
 <meta property="og:description" content="Is it cold enough tonight for iguanas to fall out of the trees in Florida? A live YES or NO forecast from the Stroud Lab at Georgia Tech.">
 <meta property="og:url" content="https://www.areiguanasfallinginflorida.com/">
-<meta property="og:image" content="https://www.areiguanasfallinginflorida.com/og-image.png">
+<meta property="og:image" content="https://www.areiguanasfallinginflorida.com/og-image.png?v=41d90cf5">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tonight's answer to &quot;Are iguanas falling?&quot; in big letters, next to a cartoon green iguana on a tree branch, or belly-up on the ground when it is cold.">
+<meta property="og:image:alt" content="Tonight's answer to &quot;Are iguanas falling?&quot; in big letters, next to a cartoon green iguana asleep on a tree branch at night, or belly-up on the ground when it is cold.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Are iguanas falling?">
 <meta name="twitter:description" content="Is it cold enough tonight for iguanas to fall out of the trees in Florida? A live YES or NO forecast from the Stroud Lab at Georgia Tech.">
-<meta name="twitter:image" content="https://www.areiguanasfallinginflorida.com/og-image.png">
+<meta name="twitter:image" content="https://www.areiguanasfallinginflorida.com/og-image.png?v=41d90cf5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261130f">
+<link rel="stylesheet" href="assets/site.css?v=20261130g">
 <style>
 /* VOICE: a goofy roadside sign with a real scientist behind it
    IDEA: a Florida weather board crossed with the Publix sub sign: one huge YES/NO
@@ -67,9 +67,9 @@ body.cold .big{color:var(--ice)}
   background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
 .cities select:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .coast{fill:none;stroke:light-dark(#8d7d55,#a9c4b3);stroke-width:1.3}
-.range{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-dasharray:7 5;stroke-linecap:round}
+.range{fill:none;stroke:var(--rangec);stroke-width:2.6;stroke-dasharray:7 5;stroke-linecap:round}
 .range-halo{fill:none;stroke:var(--card);stroke-width:6;stroke-linecap:round;opacity:.85}
-.rlab{font:700 12px Archivo,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+.rlab{font:700 12px Archivo,sans-serif;fill:var(--rangec);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
 .pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;min-height:0;cursor:pointer}
 .pin::before{content:"";width:11px;height:11px;background:var(--ink);border:2px solid var(--card);transform:rotate(45deg);box-shadow:0 0 0 1px var(--ink)}
 .pin[aria-expanded=true]::before{box-shadow:0 0 0 1px var(--ink),0 0 0 5px var(--hot)}
@@ -83,7 +83,8 @@ body.cold .big{color:var(--ice)}
 .legend li{display:flex;align-items:center;gap:7px}
 .legend li[hidden]{display:none}
 .legend .dot{width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
-.legend .dash{flex:none;width:24px;height:0;border-top:3px dashed var(--ink)}
+.legend .dash{flex:none;width:24px;height:0;border-top:3px dashed var(--rangec)}
+:root{--rangec:light-dark(#11722a,#8ee69a)}
 .legend .dot,.legend .dia,.legend .legig{flex:none}
 .legend .legig{width:34px;height:16px}
 @media(max-width:600px){.mapdate{font-size:11px;top:4px;right:4px;padding:1px 6px}.mapzip{top:26px}.mapbox{gap:6px;padding:10px 10px 4px}.scale{grid-template-columns:30px 10px 64px;gap:5px}.scale .moods svg{width:30px;height:15px}.scale .lab{font-size:10.5px}.scale .lab .fz{font-size:10px;padding:3px 4px}.scale .lab .tim{display:none}}
@@ -511,9 +512,9 @@ header.top .wrap.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
   <button type="button" class="iyclose" id="iykykClose" data-i18n-aria="iykyk_close" aria-label="Close the retro animation">×</button>
   <iframe id="iykykFrame" data-i18n-aria="iykyk_title" aria-label="Retro falling-iguana animation"></iframe>
 </dialog>
-<script src="assets/i18n.js?v=20261130f"></script>
-<script src="assets/photos/slides.js?v=20261130f"></script>
-<script src="assets/analytics.js?v=20261130f"></script>
+<script src="assets/i18n.js?v=20261130g"></script>
+<script src="assets/photos/slides.js?v=20261130g"></script>
+<script src="assets/analytics.js?v=20261130g"></script>
 <script>
 {
 const FALL=44, CHILLY=60; /* 44 and below: falling. 45 to 60: chilly, no sunglasses. Above 60: sunglasses. */
