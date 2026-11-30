@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://www.areiguanasfallinginflorida.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261130c">
+<link rel="stylesheet" href="assets/site.css?v=20261130d">
 <style>
 /* VOICE: a goofy roadside sign with a real scientist behind it
    IDEA: a Florida weather board crossed with the Publix sub sign: one huge YES/NO
@@ -111,6 +111,22 @@ body.cold .count .n{color:var(--ice)}
 .count .l{font-weight:600;font-size:17px}
 .sci{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 .sci p{max-width:66ch;margin:0 0 14px}
+.sci:has(#slideshow[hidden]){grid-template-columns:minmax(0,1fr)}
+.sci h2.adapt{margin-top:34px}
+.ssbox{position:sticky;top:20px;align-self:start}
+.ss{margin:0}
+.ssframe{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.ssframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.ssframe img.on{opacity:1}
+.ssctl{display:flex;align-items:center;gap:8px;margin-top:10px}
+.ssbtn{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.ssbtn#ssPlay{font-size:13px;letter-spacing:-2px}
+.ssdots{display:flex;flex-wrap:wrap;justify-content:center;flex:1;gap:0}
+.ssdots button{width:28px;height:44px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.ssdots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);border:1px solid var(--soft)}
+.ssdots button[aria-current="true"]::before{background:var(--ink)}
+@media(max-width:820px){.ssbox{position:static}.ssframe{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.ssframe img{transition:none}}
 .paper .j{font-size:14px;color:var(--soft);margin:0 0 6px}
 .paper .ti{font-weight:700;font-size:18px;line-height:1.3;margin:0 0 8px}
 /* iguana motion
@@ -450,16 +466,21 @@ header.top .wrap.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
     <h2 data-i18n="sci_h">Why do iguanas fall out of trees?</h2>
     <p data-i18n="sci_p1"></p>
     <p data-i18n="sci_p2"></p>
-    <p data-i18n="sci_p3"></p>
+    <h2 class="adapt" data-i18n="adapt_h">Are iguanas adapting?</h2>
+    <p data-i18n="adapt_p1"></p>
+    <p data-i18n="adapt_p2"></p>
+    <p data-i18n="adapt_p3"></p>
   </div>
-  <div>
-    <div class="paper">
-      <p class="j">Biology Letters, 2020</p>
-      <p class="ti">An extreme cold event leads to community-wide convergence in lower temperature tolerance in a lizard community</p>
-      <p style="margin:0 0 10px" data-i18n="paper_blurb"></p>
-      <a href="https://doi.org/10.1098/rsbl.2020.0625" data-i18n="paper_link">Read the paper</a>
-    </div>
-    <p class="note" data-i18n="lab_note"></p>
+  <div class="ssbox" id="slideshow" hidden>
+    <section class="ss" aria-roledescription="carousel" data-i18n-aria="ss_label" aria-label="Iguana photos">
+      <div class="ssframe" id="ssFrame" aria-live="off"></div>
+      <div class="ssctl">
+        <button type="button" class="ssbtn" id="ssPrev" data-i18n-aria="ss_prev" aria-label="Previous photo">&#8249;</button>
+        <button type="button" class="ssbtn" id="ssPlay" data-i18n-aria="ss_pause" aria-label="Pause the slideshow"><span aria-hidden="true">&#10074;&#10074;</span></button>
+        <div class="ssdots" id="ssDots"></div>
+        <button type="button" class="ssbtn" id="ssNext" data-i18n-aria="ss_next" aria-label="Next photo">&#8250;</button>
+      </div>
+    </section>
   </div>
 </div></section>
 
@@ -480,8 +501,8 @@ header.top .wrap.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
   <button type="button" class="iyclose" id="iykykClose" data-i18n-aria="iykyk_close" aria-label="Close the retro animation">×</button>
   <iframe id="iykykFrame" data-i18n-aria="iykyk_title" aria-label="Retro falling-iguana animation"></iframe>
 </dialog>
-<script src="assets/i18n.js?v=20261130c"></script>
-<script src="assets/analytics.js?v=20261130c"></script>
+<script src="assets/i18n.js?v=20261130d"></script>
+<script src="assets/analytics.js?v=20261130d"></script>
 <script>
 {
 const FALL=44, CHILLY=60; /* 44 and below: falling. 45 to 60: chilly, no sunglasses. Above 60: sunglasses. */
@@ -935,6 +956,31 @@ function drawPhotos(){if(!PH)return;
 Promise.all([probeSeries("warm"),probeSeries("cold"),probe("assets/photos/cold-stunned-6C.jpg")])
   .then(([warm,cold,feat])=>{PH={warm,cold,feat};drawPhotos();});
 window.onLangChange(drawPhotos);
+/* Slideshow: assets/slideshow/slide-1.jpg, slide-2.jpg, ... (stops at the first gap) */
+(async function(){
+  const box=$("slideshow"),frame=$("ssFrame"),dots=$("ssDots"),play=$("ssPlay");
+  const srcs=[];for(let i=1;i<=30;i++){const s=await probe(`assets/slideshow/slide-${i}.jpg`);if(!s)break;srcs.push(s);}
+  if(!srcs.length)return;
+  const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur=0,timer=null,paused=rm,hover=false;
+  const imgs=srcs.map((s,i)=>{const im=new Image();im.src=s;im.loading=i?"lazy":"eager";im.decoding="async";frame.appendChild(im);return im;});
+  const btns=srcs.map((s,i)=>{const b=document.createElement("button");b.type="button";b.onclick=()=>{show(i);};dots.appendChild(b);return b;});
+  function label(){imgs.forEach((im,i)=>{im.alt=t("ss_alt",{n:i+1,total:srcs.length});im.setAttribute("aria-hidden",i===cur?"false":"true");});
+    btns.forEach((b,i)=>b.setAttribute("aria-label",t("ss_go",{n:i+1})));
+    play.setAttribute("aria-label",t(paused?"ss_play":"ss_pause"));play.dataset.i18nAria=paused?"ss_play":"ss_pause";
+    play.firstElementChild.innerHTML=paused?"&#9654;":"&#10074;&#10074;";}
+  function show(i){cur=(i+srcs.length)%srcs.length;imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));
+    btns.forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"));label();arm();}
+  function arm(){clearTimeout(timer);if(!paused&&!hover&&srcs.length>1)timer=setTimeout(()=>show(cur+1),6000);}
+  $("ssPrev").onclick=()=>show(cur-1);$("ssNext").onclick=()=>show(cur+1);
+  play.onclick=()=>{paused=!paused;label();arm();};
+  const ss=box.querySelector(".ss");
+  ss.addEventListener("mouseenter",()=>{hover=true;arm();});ss.addEventListener("mouseleave",()=>{hover=false;arm();});
+  ss.addEventListener("focusin",()=>{hover=true;arm();});ss.addEventListener("focusout",()=>{hover=false;arm();});
+  if(srcs.length<2){$("ssPrev").hidden=$("ssNext").hidden=play.hidden=true;dots.hidden=true;}
+  box.hidden=false;show(0);window.onLangChange(label);
+})();
+
 /* Narrow screens: the cartoon sits right under the big YES/NO; wider screens: beside it in the header, mirrored */
 {const mq=matchMedia("(max-width:820px)"),panel=$("scenePanel"),hero=document.querySelector("header.top .wrap"),scene=panel.querySelector(".scene");
  const place=()=>{if(mq.matches){hero.classList.remove("hero");scene.classList.remove("mirrored");if(panel.parentNode!==$("sceneSlot"))$("sceneSlot").appendChild(panel);}

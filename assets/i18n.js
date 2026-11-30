@@ -336,7 +336,20 @@ window.I18N = {
 
     /* v1 design: press line and map heading */
     press_line: "Covering a cold snap? <a href=\"press.html\">Press info and contacts →</a>",
-    map_h: "Tonight across Florida"
+    map_h: "Tonight across Florida",
+
+    /* Are iguanas adapting? (research) and the photo slideshow */
+    adapt_h: "Are iguanas adapting?",
+    adapt_p1: "Green iguanas, and many of the other tropical lizards now living in South Florida, come from places where it never gets this cold. A Florida cold snap pushes them past limits their ancestors never faced, making every cold front a natural experiment we can measure as it happens.",
+    adapt_p2: "<a href=\"https://doi.org/10.1098/rsbl.2020.0625\">Our previous research showed</a> how quickly those limits can move. After Miami's coldest night in a decade (22 January 2020, 4.4°C), six lizard species living side by side had all converged on the same new, lower limit of cold tolerance, and the new limits still held 10 weeks later. But how? The cold may have removed the least tolerant individuals (natural selection), the survivors may have adjusted their bodies without any genetic change (acclimation), or both.",
+    adapt_p3: "That question now drives our research. We are combining physiology and genomics in introduced tropical lizards across South Florida, green iguanas included: measuring how much cold each species can take, studying how lizards survive temperatures below their critical thermal minimum, tracking which genes switch on during extreme cold, building models of how a lizard's body gains and loses heat, and searching their genomes for signatures of selection. If cold snaps are selecting for tougher lizards, Florida's introduced species may be evolving before our eyes, not over millennia but over a handful of winters.",
+    ss_label: "Iguana photos",
+    ss_alt: "Iguana photo {n} of {total}",
+    ss_prev: "Previous photo",
+    ss_next: "Next photo",
+    ss_pause: "Pause the slideshow",
+    ss_play: "Play the slideshow",
+    ss_go: "Show photo {n}"
   },
 
   es: {
@@ -672,7 +685,20 @@ window.I18N = {
 
     /* v1 design: press line and map heading */
     press_line: "¿Cubres una ola de frío? <a href=\"press.html\">Información y contactos para prensa →</a>",
-    map_h: "Esta noche en Florida"
+    map_h: "Esta noche en Florida",
+
+    /* Are iguanas adapting? (research) and the photo slideshow */
+    adapt_h: "¿Se están adaptando las iguanas?",
+    adapt_p1: "Las iguanas verdes, y muchos de los otros lagartos tropicales que hoy viven en el sur de Florida, vienen de lugares donde nunca hace tanto frío. Una ola de frío en Florida los lleva más allá de límites que sus ancestros nunca enfrentaron, y convierte cada frente frío en un experimento natural que podemos medir mientras ocurre.",
+    adapt_p2: "<a href=\"https://doi.org/10.1098/rsbl.2020.0625\">Nuestra investigación anterior mostró</a> qué tan rápido pueden cambiar esos límites. Después de la noche más fría en una década en Miami (22 de enero de 2020, 4.4°C), seis especies de lagartos que viven juntas habían convergido en el mismo límite nuevo y más bajo de tolerancia al frío, y los nuevos límites seguían ahí 10 semanas después. Pero, ¿cómo? El frío pudo haber eliminado a los individuos menos tolerantes (selección natural), los sobrevivientes pudieron haber ajustado su cuerpo sin ningún cambio genético (aclimatación), o ambas cosas.",
+    adapt_p3: "Esa pregunta impulsa hoy nuestra investigación. Combinamos fisiología y genómica en lagartos tropicales introducidos en todo el sur de Florida, incluidas las iguanas verdes: medimos cuánto frío aguanta cada especie, estudiamos cómo sobreviven los lagartos a temperaturas por debajo de su mínimo térmico crítico, seguimos qué genes se activan durante el frío extremo, construimos modelos de cómo el cuerpo de un lagarto gana y pierde calor, y buscamos en sus genomas huellas de la selección. Si las olas de frío están seleccionando lagartos más resistentes, las especies introducidas de Florida podrían estar evolucionando ante nuestros ojos, no a lo largo de milenios sino en unos pocos inviernos.",
+    ss_label: "Fotos de iguanas",
+    ss_alt: "Foto de iguana {n} de {total}",
+    ss_prev: "Foto anterior",
+    ss_next: "Foto siguiente",
+    ss_pause: "Pausar las fotos",
+    ss_play: "Reproducir las fotos",
+    ss_go: "Mostrar la foto {n}"
   }
 };
 
