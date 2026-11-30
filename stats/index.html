@@ -5,23 +5,511 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Stats</title>
+<title>Visitor Stats</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=20261130d">
 <style>
-:root{--bg:#fff7e6;--ink:#163020;--soft:#5b6b5f;--card:#fff;--line:#e3d9c4}
-@media(prefers-color-scheme:dark){:root{--bg:#10190f;--ink:#eef3e8;--soft:#a9b8aa;--card:#1a2618;--line:#2f3f2c}}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:16px;box-sizing:border-box}
-main{max-width:420px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 22px}
-h1{margin:0 0 8px;font-size:24px}
-p{margin:0 0 18px;color:var(--soft)}
-a.btn{display:inline-block;min-height:44px;line-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+/* Private dashboard. Reads GoatCounter live with an API key that only lives in the owner's browser. */
+:root{--hi:light-dark(#1f6b2a,#8fd88f);--zero:light-dark(#f1ead6,#24352d);--tip:light-dark(#13261d,#f1f5ea);--tipink:light-dark(#fff,#13261d)}
+body{font-variant-numeric:tabular-nums}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px max(4vw,16px);border-bottom:1px solid var(--line)}
+.top .home{font-family:"Archivo Black",sans-serif;font-size:17px;text-decoration:none}
+.wrap{max-width:1320px}
+main{padding:22px max(4vw,16px) 60px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 20px;margin-bottom:18px}
+.head h1{font-size:clamp(28px,4vw,44px)}
+.head p{margin:6px 0 0;color:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:40px;padding:0 14px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters input[type=date]{font:600 15px Archivo,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card);color:var(--ink)}
+.small{min-height:40px;padding:0 14px;font-size:15px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;grid-column:span 12}
+.c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}
+@media(max-width:980px){.c6,.c4,.c8{grid-column:span 12}}
+.card h2{font-size:22px;margin:0 0 2px}
+.card .what{margin:0 0 14px;color:var(--soft);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;grid-column:span 12}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.kpi .k{font-size:14px;color:var(--soft);font-weight:600}
+.kpi .v{font:400 clamp(28px,3vw,38px)/1.1 "Archivo Black",sans-serif;margin:4px 0 2px;overflow-wrap:anywhere}
+.kpi .d{font-size:14px;color:var(--soft)}
+.up{color:var(--leaf);font-weight:700}.down{color:#c2410c;font-weight:700}
+@media(prefers-color-scheme:dark){.down{color:#ffa36b}}
+svg{display:block;max-width:100%;height:auto}
+.axis{fill:var(--soft);font:12px Archivo,sans-serif}
+.gridl{stroke:var(--line);stroke-width:1}
+.area{fill:color-mix(in oklab,var(--leaf) 22%,transparent)}
+.line{fill:none;stroke:var(--leaf);stroke-width:2;stroke-linejoin:round}
+.cross{stroke:var(--soft);stroke-width:1;stroke-dasharray:3 3}
+.dot{fill:var(--leaf);stroke:var(--card);stroke-width:2}
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--tip);color:var(--tipink);font:600 13px/1.35 Archivo,sans-serif;padding:7px 10px;border-radius:10px;max-width:260px;opacity:0;transition:opacity .1s}
+.tip b{font-weight:800}
+.tabs{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.tabs button{min-height:40px;padding:0 14px;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.map path{stroke:var(--card);stroke-width:.6;cursor:pointer}
+.map path:hover,.map path:focus{stroke:var(--ink);stroke-width:1.4;outline:none}
+.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);margin-top:8px}
+.legend .ramp{height:10px;width:160px;border-radius:5px;background:linear-gradient(90deg,var(--zero),var(--hi))}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bars li:last-child{border-bottom:0}
+.bars .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .c{font-weight:700;text-align:right}
+.bars .c small{font-weight:400;color:var(--soft);margin-left:6px}
+.bars .b{grid-column:1/-1;height:6px;border-radius:0 4px 4px 0;background:var(--leaf);min-width:2px}
+.bars button.n{all:unset;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;min-height:28px;display:flex;align-items:center}
+.bars button.n:focus-visible{outline:3px solid var(--hot)}
+.sub2{margin:6px 0 4px 12px;padding-left:10px;border-left:3px solid var(--line)}
+.sub2 li{font-size:14px}
+.more{margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:700;color:var(--soft);border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:middle}
+td.num,th.num{text-align:right}
+.scroll{overflow-x:auto}
+tr.click{cursor:pointer}tr.click:hover td{background:color-mix(in oklab,var(--leaf) 8%,transparent)}
+.spark{width:110px;height:26px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--soft);margin-left:6px}
+.heat{min-width:520px}
+.heat rect{stroke:var(--card);stroke-width:2;rx:3}
+.empty{color:var(--soft);font-style:italic;margin:6px 0}
+.status{font-size:14px;color:var(--soft)}
+.err{background:color-mix(in oklab,#c2410c 12%,var(--card));border:1px solid #c2410c;border-radius:14px;padding:10px 14px;margin:0 0 14px}
+.gate{max-width:560px;margin:6vh auto}
+.gate label{display:block;font-weight:700;margin:14px 0 6px}
+.gate input[type=password]{width:100%;font:16px Archivo,sans-serif;min-height:48px;border:2px solid var(--ink);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink)}
+.gate .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.gate ol{padding-left:20px;color:var(--soft)}
+.gate li{margin:4px 0}
+.chk{display:flex!important;align-items:center;gap:8px;font-weight:600!important;min-height:44px}
+.chk input{width:20px;height:20px}
+.skel{height:120px;border-radius:12px;background:linear-gradient(90deg,var(--zero),var(--card),var(--zero));background-size:200% 100%;animation:sk 1.4s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}.tip{transition:none}}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.mini .kpi .v{font-size:26px}
 </style>
 </head>
 <body>
-<main>
-  <h1>Site stats</h1>
-  <p>Visitor numbers for areiguanasfallinginflorida.com. Sign in with your GoatCounter account to see them.</p>
-  <a class="btn" href="https://iguanas.goatcounter.com/" rel="noreferrer">Open the dashboard</a>
+<div class="top">
+  <a class="home" href="../index.html">Are iguanas falling?</a>
+  <div id="who" class="status"></div>
+</div>
+<main class="wrap">
+
+<!-- Locked state: nothing below loads without a GoatCounter API key -->
+<section id="gate" class="gate card" hidden>
+  <h1>Visitor stats</h1>
+  <p class="status">Private. Unlock with your GoatCounter API key. The key stays in this browser and is only ever sent to GoatCounter.</p>
+  <form id="gateForm">
+    <label for="tok">GoatCounter API key</label>
+    <input id="tok" type="password" autocomplete="current-password" required spellcheck="false">
+    <label class="chk"><input id="remember" type="checkbox" checked> Remember on this device</label>
+    <div class="row"><button class="solid" type="submit">Unlock</button><span id="gateMsg" class="status" role="status"></span></div>
+  </form>
+  <details style="margin-top:16px"><summary><b>First time? Make a key (2 minutes)</b></summary>
+    <ol>
+      <li>Sign in at <a href="https://iguanas.goatcounter.com/" rel="noreferrer">iguanas.goatcounter.com</a>.</li>
+      <li>Open <b>User</b> (top right), then <b>API</b>, then <b>New API key</b>.</li>
+      <li>Name it "stats page" and tick <b>Read statistics</b> and <b>Export</b>. Nothing else.</li>
+      <li>Save, copy the key, and paste it above.</li>
+    </ol>
+    <p class="status">To lock this page again, use "Sign out" (top right). To shut off the key everywhere, delete it on that same GoatCounter page.</p>
+  </details>
+</section>
+
+<section id="dash" hidden>
+  <div class="head">
+    <div>
+      <h1>Visitor stats</h1>
+      <p id="rangeLabel"></p>
+    </div>
+    <div class="filters" role="group" aria-label="Date range">
+      <div class="seg" id="presets">
+        <button type="button" data-d="1">Today</button>
+        <button type="button" data-d="7">7 days</button>
+        <button type="button" data-d="30" aria-pressed="true">30 days</button>
+        <button type="button" data-d="90">90 days</button>
+        <button type="button" data-d="365">Year</button>
+      </div>
+      <input type="date" id="dFrom" aria-label="From">
+      <input type="date" id="dTo" aria-label="To">
+      <button type="button" class="small" id="refresh">Refresh</button>
+    </div>
+  </div>
+  <div id="errBox" class="err" role="alert" hidden></div>
+
+  <div class="grid">
+    <div class="kpis" id="kpis"></div>
+
+    <section class="card">
+      <h2>Visitors over time</h2>
+      <p class="what">Unique visitors per day, all pages combined (events excluded). Hover for the exact number.</p>
+      <div id="timeChart"><div class="skel"></div></div>
+    </section>
+
+    <section class="card c8">
+      <h2>Where visitors are</h2>
+      <p class="what">Country and US state of each visitor, from the IP address at the moment of the visit (GoatCounter never stores the IP). Click a country for its regions.</p>
+      <div class="tabs" role="group" aria-label="Map"><button type="button" id="tabWorld" aria-pressed="true">World</button><button type="button" id="tabUS" aria-pressed="false">United States</button></div>
+      <div id="map" class="map"><div class="skel" style="height:300px"></div></div>
+      <div class="legend"><span>0</span><span class="ramp"></span><span id="legMax"></span></div>
+    </section>
+    <section class="card c4">
+      <h2 id="placeH">Top countries</h2>
+      <p class="what" id="placeWhat">Share of all visitors.</p>
+      <ul class="bars" id="places"></ul>
+      <div id="regionBox"></div>
+    </section>
+
+    <section class="card c6">
+      <h2>When people visit</h2>
+      <p class="what">Visitors by day of week and hour, in your GoatCounter time zone. Darker means busier.</p>
+      <div id="heat" class="scroll"><div class="skel"></div></div>
+    </section>
+    <section class="card c6">
+      <h2>How they found the site</h2>
+      <p class="what">Where visitors came from. "Direct" means typed in, bookmarked, or shared in an app that hides the link. Click a source for the exact pages.</p>
+      <ul class="bars" id="refs"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Pages</h2>
+      <p class="what">Every page and event GoatCounter has seen in this range. Click a row to see where that page's visitors came from.</p>
+      <div class="scroll"><table id="pages"><thead><tr><th>Page</th><th class="num">Visitors</th><th class="num">Share</th><th>Trend</th></tr></thead><tbody></tbody></table></div>
+      <div id="pageRefs"></div>
+    </section>
+
+    <section class="card c4"><h2>Screen sizes</h2><p class="what">Phone, tablet or computer, from the screen width. Click for exact widths.</p><ul class="bars" id="sizes"></ul></section>
+    <section class="card c4"><h2>Browsers</h2><p class="what">Click a browser for its versions.</p><ul class="bars" id="browsers"></ul></section>
+    <section class="card c4"><h2>Operating systems</h2><p class="what">Click a system for its versions.</p><ul class="bars" id="systems"></ul></section>
+    <section class="card c6"><h2>Languages</h2><p class="what">The language the visitor's browser asks for first. A good check on whether the Spanish version is needed.</p><ul class="bars" id="langs"></ul></section>
+    <section class="card c6"><h2>Campaigns</h2><p class="what">Visits from links tagged with <code>?utm_campaign=</code> or <code>?ref=</code> (for example, a link you put in a press release).</p><ul class="bars" id="camps"></ul></section>
+
+    <section class="card" id="rawCard">
+      <h2>Every visit (raw log)</h2>
+      <p class="what">GoatCounter's full export: one row per pageview, with time, page, region, browser, screen and source. It unlocks sessions, paths through the site, and a live visit feed. GoatCounter allows one new export per hour; this page reuses the last one for 24 hours.</p>
+      <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="solid" id="rawBtn">Load the visit log</button>
+        <button type="button" id="rawDl" hidden>Download CSV</button>
+        <span id="rawMsg" class="status" role="status"></span>
+      </div>
+      <div id="raw" hidden style="margin-top:16px">
+        <div class="mini" id="rawKpis"></div>
+        <div class="grid">
+          <section class="c6" style="grid-column:span 6"><h3>Where visits start</h3><ul class="bars" id="entries"></ul></section>
+          <section class="c6" style="grid-column:span 6"><h3>Common paths</h3><p class="what">Page to next page within one visit.</p><ul class="bars" id="flows"></ul></section>
+          <section class="c6" style="grid-column:span 6"><h3>Pages per visit</h3><div id="depth"></div></section>
+          <section class="c6" style="grid-column:span 6"><h3>Screen widths</h3><div id="widths"></div></section>
+          <section style="grid-column:span 12"><h3>Latest visits</h3><div class="scroll"><table id="feed"><thead><tr><th>When</th><th>Page</th><th>Where</th><th>Device</th><th>Browser</th><th>From</th></tr></thead><tbody></tbody></table></div><button type="button" class="small more" id="feedMore" hidden>Show 50 more</button></section>
+        </div>
+      </div>
+    </section>
+  </div>
+  <p class="status" style="margin-top:18px">Data: GoatCounter (iguanas.goatcounter.com). Visitor counts are unique visitors per page per day, as GoatCounter counts them; browser, system, size and location counts use UTC days. Map shapes: Natural Earth via world-atlas and us-atlas.</p>
+</section>
 </main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+"use strict";
+const API="https://iguanas.goatcounter.com/api/v0";
+const KEY="gcStatsToken";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const fmt=n=>(+n||0).toLocaleString("en-US");
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const DAY=864e5;
+let token=null,state={days:30,from:null,to:null},geo=null,places=null,mapMode="world",totalUTC=1;
+
+/* ---------- storage that never throws ---------- */
+const store={get(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k);}catch(e){return null;}},
+  set(k,v,keep){try{(keep?localStorage:sessionStorage).setItem(k,v);}catch(e){}},
+  del(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k);}catch(e){}}};
+
+/* ---------- API: throttled to stay under GoatCounter's 4 requests/second, cached for 10 minutes ---------- */
+let last=0;const memo=new Map();
+async function api(path,opt={}){
+  const cacheable=!opt.method&&!opt.raw;
+  if(cacheable&&memo.has(path)&&Date.now()-memo.get(path).t<6e5)return memo.get(path).v;
+  for(let attempt=0;attempt<3;attempt++){
+    const wait=Math.max(0,last+300-Date.now());last=Date.now()+wait;
+    if(wait)await new Promise(r=>setTimeout(r,wait));
+    const r=await fetch(API+path,{method:opt.method||"GET",headers:Object.assign({"Authorization":"Bearer "+token},opt.body?{"Content-Type":"application/json"}:{}),body:opt.body?JSON.stringify(opt.body):undefined,cache:"no-store"});
+    if(r.status===429){await new Promise(res=>setTimeout(res,1500*(attempt+1)));continue;}
+    if(r.status===401){const e=new Error("unauthorized");e.code=401;throw e;}
+    if(r.status===403){const e=new Error("This key is missing a permission (needs Read statistics, plus Export for the raw log).");e.code=403;throw e;}
+    if(opt.raw)return r;
+    if(!r.ok){let m="";try{m=(await r.json()).error||"";}catch(e){}throw new Error(`GoatCounter said ${r.status}${m?": "+m:""}`);}
+    const v=await r.json();if(cacheable)memo.set(path,{t:Date.now(),v});return v;
+  }
+  throw new Error("GoatCounter is rate limiting this page. Wait a minute and press Refresh.");
+}
+
+/* ---------- date range ---------- */
+const iso=d=>d.toISOString().slice(0,10);
+function range(){
+  const to=state.to?new Date(state.to+"T00:00:00"):new Date();
+  const from=state.from?new Date(state.from+"T00:00:00"):new Date(to.getTime()-(state.days-1)*DAY);
+  const f=iso(from),t=iso(to);const n=Math.round((new Date(t)-new Date(f))/DAY)+1;
+  const pf=iso(new Date(new Date(f).getTime()-n*DAY)),pt=iso(new Date(new Date(f).getTime()-DAY));
+  return {f,t,n,pf,pt,q:`start=${f}T00:00:00Z&end=${t}T23:59:59Z`,pq:`start=${pf}T00:00:00Z&end=${pt}T23:59:59Z`};
+}
+const nice=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+
+/* ---------- tooltip ---------- */
+const tip=$("tip");
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=e.clientY+16+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-12:e.clientY+16;tip.style.left=x+"px";tip.style.top=y+"px";}
+function hideTip(){tip.style.opacity=0;}
+function bindTip(el,html){el.addEventListener("mousemove",e=>showTip(e,html));el.addEventListener("mouseleave",hideTip);
+  el.addEventListener("focus",()=>{const b=el.getBoundingClientRect();showTip({clientX:b.left+b.width/2,clientY:b.top+b.height/2},html);});el.addEventListener("blur",hideTip);}
+
+/* ---------- color: one hue, light to dark, for every "how many" ---------- */
+function shade(v,max){if(!v)return"var(--zero)";const p=Math.round(18+82*Math.sqrt(v/max));return`color-mix(in oklab,var(--hi) ${p}%,var(--zero))`;}
+
+/* ---------- bar lists ---------- */
+function bars(el,rows,{total,detail,label,empty="Nothing in this range yet.",max=12}={}){
+  el.innerHTML="";if(!rows||!rows.length){el.innerHTML=`<li class="empty">${empty}</li>`;return;}
+  const top=Math.max(...rows.map(r=>r.count));const tot=total||rows.reduce((a,r)=>a+r.count,0);
+  rows.slice(0,max).forEach(r=>{
+    const li=document.createElement("li");const name=label?label(r):(r.name||"(unknown)");
+    li.innerHTML=`${detail?`<button type="button" class="n" aria-expanded="false">${esc(name)}</button>`:`<span class="n" title="${esc(name)}">${esc(name)}</span>`}<span class="c">${fmt(r.count)}<small>${pct(r.count,tot)}%</small></span><span class="b" style="width:${Math.max(.5,r.count/top*100)}%"></span>`;
+    if(detail){const b=li.querySelector("button");b.onclick=async()=>{
+      const open=b.getAttribute("aria-expanded")==="true";const old=li.querySelector(".sub2");if(old)old.remove();
+      b.setAttribute("aria-expanded",String(!open));if(open)return;
+      const ul=document.createElement("ul");ul.className="bars sub2";ul.innerHTML='<li class="empty">Loading…</li>';li.appendChild(ul);
+      try{const d=await detail(r);bars(ul,d,{total:r.count,max:15});}catch(e){ul.innerHTML=`<li class="empty">${esc(e.message)}</li>`;}};}
+    el.appendChild(li);});
+  if(rows.length>max){const li=document.createElement("li");li.innerHTML=`<span class="n status">+ ${rows.length-max} more (${fmt(rows.slice(max).reduce((a,r)=>a+r.count,0))} visitors)</span>`;el.appendChild(li);}
+}
+
+/* ---------- KPI tiles ---------- */
+function kpi(k,v,d){return`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d||"&nbsp;"}</div></div>`;}
+function delta(a,b,label){if(!b)return a?`<span class="up">New</span> vs ${label}`:`same as ${label}`;const p=Math.round((a-b)/b*100);
+  return`<span class="${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${Math.abs(p)}%</span> vs ${label} (${fmt(b)})`;}
+
+/* ---------- time chart (single series, crosshair tooltip) ---------- */
+function timeChart(days){
+  const el=$("timeChart");if(!days.length){el.innerHTML='<p class="empty">No visits in this range yet.</p>';return;}
+  const W=Math.max(320,el.clientWidth||1000),H=W<600?220:260,L=44,R=12,T=12,B=28,max=Math.max(4,...days.map(d=>d.v));const step=Math.pow(10,Math.floor(Math.log10(max)));
+  const yMax=Math.ceil(max/step)*step;const x=i=>L+(days.length===1?(W-L-R)/2:i*(W-L-R)/(days.length-1)),y=v=>T+(H-T-B)*(1-v/yMax);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Visitors per day from ${nice(days[0].d)} to ${nice(days[days.length-1].d)}, peaking at ${fmt(max)}">`;
+  for(let i=0;i<=4;i++){const v=yMax*i/4;s+=`<line class="gridl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${L-8}" y="${y(v)+4}" text-anchor="end">${fmt(Math.round(v))}</text>`;}
+  const ticks=Math.min(days.length,W<600?4:7);for(let k=0;k<ticks;k++){const i=Math.round(k*(days.length-1)/Math.max(1,ticks-1));s+=`<text class="axis" x="${x(i)}" y="${H-8}" text-anchor="${days.length>1&&i===days.length-1?"end":i===0&&days.length>1?"start":"middle"}">${new Date(days[i].d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})}</text>`;}
+  const pts=days.map((d,i)=>`${x(i).toFixed(1)},${y(d.v).toFixed(1)}`);
+  s+=`<path class="area" d="M${x(0)},${y(0)}L${pts.join("L")}L${x(days.length-1)},${y(0)}Z"/><path class="line" d="M${pts.join("L")}"/>`;
+  if(days.length<=45)days.forEach((d,i)=>{if(d.v===max)s+=`<circle class="dot" cx="${x(i)}" cy="${y(d.v)}" r="5"/><text class="axis" x="${x(i)}" y="${y(d.v)-10}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${fmt(d.v)}</text>`;});
+  s+=`<line class="cross" id="cx" y1="${T}" y2="${H-B}" visibility="hidden"/><circle class="dot" id="cd" r="5" visibility="hidden"/><rect id="hit" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/></svg>`;
+  el.innerHTML=s;const svg=el.querySelector("svg"),hit=$("hit"),cx=$("cx"),cd=$("cd");
+  hit.addEventListener("mousemove",e=>{const b=svg.getBoundingClientRect();const px=(e.clientX-b.left)*W/b.width;
+    const i=Math.max(0,Math.min(days.length-1,Math.round((px-L)/((W-L-R)/Math.max(1,days.length-1)))));
+    cx.setAttribute("x1",x(i));cx.setAttribute("x2",x(i));cx.setAttribute("visibility","visible");cd.setAttribute("cx",x(i));cd.setAttribute("cy",y(days[i].v));cd.setAttribute("visibility","visible");
+    showTip(e,`<b>${fmt(days[i].v)}</b> visitors<br>${new Date(days[i].d+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})}`);});
+  hit.addEventListener("mouseleave",()=>{cx.setAttribute("visibility","hidden");cd.setAttribute("visibility","hidden");hideTip();});
+}
+
+/* ---------- weekday x hour heatmap ---------- */
+function heat(hits){
+  const g=Array.from({length:7},()=>Array(24).fill(0));
+  hits.filter(h=>!h.event).forEach(h=>(h.stats||[]).forEach(s=>{const wd=new Date(s.day+"T12:00:00").getDay();(s.hourly||[]).forEach((v,hr)=>g[wd][hr]+=v);}));
+  const max=Math.max(...g.flat());const el=$("heat");if(!max){el.innerHTML='<p class="empty">No visits in this range yet.</p>';return;}
+  const names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],order=[1,2,3,4,5,6,0],cw=26,ch=26,L=40,T=18;
+  let s=`<svg class="heat" viewBox="0 0 ${L+24*cw+4} ${T+7*ch+4}" role="img" aria-label="Visitors by weekday and hour">`;
+  [0,6,12,18,23].forEach(h=>s+=`<text class="axis" x="${L+h*cw+cw/2}" y="12" text-anchor="middle">${h===0?"12a":h===12?"12p":h<12?h+"a":(h-12)+"p"}</text>`);
+  order.forEach((wd,r)=>{s+=`<text class="axis" x="${L-6}" y="${T+r*ch+ch/2+4}" text-anchor="end">${names[wd]}</text>`;
+    for(let h=0;h<24;h++)s+=`<rect tabindex="-1" x="${L+h*cw}" y="${T+r*ch}" width="${cw}" height="${ch}" fill="${shade(g[wd][h],max)}" data-t="${names[wd]} ${h===0?"12 am":h<12?h+" am":h===12?"12 pm":(h-12)+" pm"}: ${g[wd][h]}"/>`;});
+  el.innerHTML=s+"</svg>";
+  el.querySelectorAll("rect").forEach(r=>{const [t,v]=r.dataset.t.split(": ");bindTip(r,`<b>${fmt(v)}</b> visitors<br>${esc(t)}`);});
+  let best=[0,0,0];order.forEach(wd=>{for(let h=0;h<24;h++)if(g[wd][h]>best[0])best=[g[wd][h],wd,h];});
+  el.insertAdjacentHTML("beforeend",`<p class="status" style="margin:8px 0 0">Busiest slot: <b>${names[best[1]]} ${best[2]===0?"12 am":best[2]<12?best[2]+" am":best[2]===12?"12 pm":(best[2]-12)+" pm"}</b> (${fmt(best[0])} visitors).</p>`);
+}
+
+/* ---------- maps ---------- */
+async function loadGeo(){if(!geo){const r=await fetch("geo.json");geo=await r.json();}return geo;}
+async function drawMap(){
+  const g=await loadGeo();const el=$("map");const world=mapMode==="world";
+  $("tabWorld").setAttribute("aria-pressed",String(world));$("tabUS").setAttribute("aria-pressed",String(!world));
+  const src=world?g.world:g.us;let vals={};
+  if(world)(places.countries||[]).forEach(c=>vals[c.id]=c.count);else (places.us||[]).forEach(c=>vals[c.name]=c.count);
+  const max=Math.max(1,...Object.values(vals));$("legMax").textContent=fmt(max);
+  let s=`<svg viewBox="0 0 ${src.w} ${src.h}" role="img" aria-label="${world?"World":"United States"} map of visitors">`;
+  for(const k in src.paths){const v=vals[k]||0;const nm=world?(g.names[k]||k):k;s+=`<path d="${src.paths[k]}" fill="${shade(v,max)}" data-k="${esc(k)}" data-n="${esc(nm)}" data-v="${v}" tabindex="${v?0:-1}"/>`;}
+  el.innerHTML=s+"</svg>";
+  el.querySelectorAll("path").forEach(p=>{const tot=world?totalUTC:(places.usTotal||1);
+    bindTip(p,`<b>${esc(p.dataset.n)}</b><br>${fmt(p.dataset.v)} visitors${+p.dataset.v?` (${pct(+p.dataset.v,tot)}%${world?"":" of US"})`:""}`);
+    p.addEventListener("click",()=>{if(world&&+p.dataset.v)regions(p.dataset.k,p.dataset.n);});
+    p.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&world&&+p.dataset.v){e.preventDefault();regions(p.dataset.k,p.dataset.n);}});});
+}
+async function regions(code,name){
+  const box=$("regionBox");box.innerHTML=`<h3 style="margin-top:16px">${esc(name)} by region</h3><ul class="bars" id="regList"><li class="empty">Loading…</li></ul>`;
+  try{const d=await api(`/stats/locations/${encodeURIComponent(code)}?${range().q}&limit=100`);bars($("regList"),d.stats,{max:20});}
+  catch(e){$("regList").innerHTML=`<li class="empty">${esc(e.message)}</li>`;}
+  box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+}
+
+/* ---------- sparkline ---------- */
+function spark(vals){const W=110,H=26,max=Math.max(1,...vals);if(vals.length<2)return"";
+  const p=vals.map((v,i)=>`${(i*(W-4)/(vals.length-1)+2).toFixed(1)},${(H-3-(H-6)*v/max).toFixed(1)}`).join("L");
+  return`<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="line" d="M${p}" style="stroke-width:1.6"/></svg>`;}
+
+/* ---------- main load ---------- */
+async function load(){
+  const rg=range();$("errBox").hidden=true;
+  $("rangeLabel").textContent=rg.n===1?nice(rg.f):`${nice(rg.f)} to ${nice(rg.t)} (${rg.n} days)`;
+  $("dFrom").value=rg.f;$("dTo").value=rg.t;
+  document.querySelectorAll("#presets button").forEach(b=>b.setAttribute("aria-pressed",String(!state.from&&+b.dataset.d===state.days)));
+  try{
+    const [tot,prev,hits]=await Promise.all([api(`/stats/total?${rg.q}`),api(`/stats/total?${rg.pq}`),api(`/stats/hits?${rg.q}&limit=100`)]);
+    totalUTC=tot.total_utc||tot.total||1;
+    // all pages beyond the first 100
+    let all=hits.hits||[],more=hits.more;
+    while(more&&all.length<500){const ex=all.map(h=>"exclude_paths="+h.path_id).join("&");const n=await api(`/stats/hits?${rg.q}&limit=100&${ex}`);all=all.concat(n.hits||[]);more=n.more;}
+    // daily series
+    const byDay={};for(let i=0;i<rg.n;i++)byDay[iso(new Date(new Date(rg.f+"T12:00:00").getTime()+i*DAY))]=0;
+    all.filter(h=>!h.event).forEach(h=>(h.stats||[]).forEach(s=>{if(s.day in byDay)byDay[s.day]+=s.daily;}));
+    const days=Object.keys(byDay).sort().map(d=>({d,v:byDay[d]}));
+    lastDays=days;timeChart(days);heat(all);
+    const [browsers,systems,locs,langs,sizes,camps,refs]=await Promise.all(["browsers","systems","locations","languages","sizes","campaigns","toprefs"].map(p=>api(`/stats/${p}?${rg.q}&limit=100`).catch(e=>{if(e.code===401)throw e;return{stats:[],err:e.message};})));
+    let us=[];try{if((locs.stats||[]).some(c=>c.id==="US"))us=(await api(`/stats/locations/US?${rg.q}&limit=100`)).stats||[];}catch(e){if(e.code===401)throw e;}
+    places={countries:locs.stats||[],us,usTotal:us.reduce((a,r)=>a+r.count,0)};
+    // KPIs
+    const peak=days.reduce((a,d)=>d.v>a.v?d:a,{v:-1});const fl=us.find(r=>r.name==="Florida");
+    const nonEvent=all.filter(h=>!h.event);const topPage=nonEvent[0];
+    const kp=[kpi("Visitors",fmt(tot.total-(tot.total_events||0)),delta(tot.total-(tot.total_events||0),prev.total-(prev.total_events||0),"previous "+rg.n+" days")),
+      kpi("Average per day",fmt(Math.round((tot.total-(tot.total_events||0))/rg.n)),`over ${rg.n} day${rg.n>1?"s":""}`),
+      kpi("Busiest day",peak.v>0?fmt(peak.v):"0",peak.v>0?nice(peak.d):""),
+      kpi("From Florida",fl?pct(fl.count,totalUTC)+"%":"0%",fl?`${fmt(fl.count)} visitors`:"none yet"),
+      kpi("Countries",fmt(places.countries.length),places.countries[0]?`top: ${esc(places.countries[0].name)}`:""),
+      kpi("On a phone",(()=>{const p=(sizes.stats||[]).find(s=>s.id==="phone");return p?pct(p.count,totalUTC)+"%":"0%";})(),"screens up to 600 px wide"),
+      kpi("Events",fmt(tot.total_events||0),"button clicks and shares GoatCounter counted")];
+    $("kpis").innerHTML=kp.join("");
+    // places list + map
+    $("placeH").textContent=mapMode==="world"?"Top countries":"Top US states";
+    bars($("places"),mapMode==="world"?places.countries:places.us,{total:mapMode==="world"?totalUTC:places.usTotal,detail:mapMode==="world"?(r=>api(`/stats/locations/${encodeURIComponent(r.id)}?${rg.q}&limit=100`).then(d=>d.stats)):null});
+    $("regionBox").innerHTML="";drawMap();
+    // sources
+    const schemeName={h:"",g:"",c:" (campaign)",o:""};
+    bars($("refs"),(refs.stats||[]).map(r=>({...r,name:r.name||"Direct or unknown"})),{total:totalUTC,label:r=>r.name+(schemeName[r.ref_scheme]||""),
+      detail:r=>r.name==="Direct or unknown"?Promise.resolve([{name:"No referrer was sent",count:r.count}]):api(`/stats/toprefs/${encodeURIComponent(r.name)}?${rg.q}&limit=100`).then(d=>d.stats)});
+    // pages table
+    const tb=document.querySelector("#pages tbody");tb.innerHTML="";const pTot=all.reduce((a,h)=>a+h.count,0)||1;
+    if(!all.length)tb.innerHTML='<tr><td colspan="4" class="empty">No pages in this range yet.</td></tr>';
+    all.forEach(h=>{const tr=document.createElement("tr");tr.className="click";tr.tabIndex=0;
+      const series=Object.keys(byDay).sort().map(d=>{const s=(h.stats||[]).find(x=>x.day===d);return s?s.daily:0;});
+      tr.innerHTML=`<td><b>${esc(h.title||h.path)}</b>${h.event?'<span class="tag">event</span>':""}<br><span class="status">${esc(h.path)}</span></td><td class="num"><b>${fmt(h.count)}</b></td><td class="num">${pct(h.count,pTot)}%</td><td>${spark(series)}</td>`;
+      const go=async()=>{const box=$("pageRefs");box.innerHTML=`<h3 style="margin-top:16px">Where visitors to ${esc(h.path)} came from</h3><ul class="bars" id="prl"><li class="empty">Loading…</li></ul>`;
+        try{const d=await api(`/stats/hits/${h.path_id}?${rg.q}&limit=100`);bars($("prl"),(d.refs||[]).map(r=>({...r,name:r.name||"Direct or unknown"})),{total:h.count,max:20});}catch(e){$("prl").innerHTML=`<li class="empty">${esc(e.message)}</li>`;}};
+      tr.onclick=go;tr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};tb.appendChild(tr);});
+    $("pageRefs").innerHTML="";
+    // devices, languages, campaigns
+    const sizeName={phone:"Phone",tablet:"Tablet",desktop:"Computer",desktophd:"Large computer screen",unknown:"Unknown"};
+    bars($("sizes"),(sizes.stats||[]).filter(s=>s.count),{total:totalUTC,label:r=>sizeName[r.id]||r.name,detail:r=>api(`/stats/sizes/${r.id}?${rg.q}&limit=100`).then(d=>d.stats.map(s=>({...s,name:s.name.replace(/^(\d+)$/,"$1 px wide")})))});
+    bars($("browsers"),browsers.stats,{total:totalUTC,detail:r=>api(`/stats/browsers/${encodeURIComponent(r.id||r.name)}?${rg.q}&limit=100`).then(d=>d.stats)});
+    bars($("systems"),systems.stats,{total:totalUTC,detail:r=>api(`/stats/systems/${encodeURIComponent(r.id||r.name)}?${rg.q}&limit=100`).then(d=>d.stats)});
+    bars($("langs"),langs.stats,{total:totalUTC,empty:"No language data in this range."});
+    bars($("camps"),camps.stats,{total:totalUTC,empty:"No tagged campaign links yet.",detail:r=>api(`/stats/campaigns/${encodeURIComponent(r.id)}?${rg.q}&limit=100`).then(d=>d.stats)});
+    if(rawRows)drawRaw();
+  }catch(e){
+    if(e.code===401){signOut("That key did not work. It may have been deleted in GoatCounter.");return;}
+    $("errBox").textContent=e.message.includes("Failed to fetch")?"Could not reach GoatCounter. Check your connection and press Refresh.":e.message;$("errBox").hidden=false;
+  }
+}
+
+/* ---------- raw export: every pageview ---------- */
+let rawRows=null,rawCSV=null,feedN=20,lastDays=null;
+function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+  else if(c==='"')q=true;else if(c===","){row.push(f);f="";}else if(c==="\n"){row.push(f);rows.push(row);row=[];f="";}else if(c!=="\r")f+=c;}
+  if(f||row.length){row.push(f);rows.push(row);}return rows;}
+async function loadRaw(){
+  const msg=$("rawMsg"),btn=$("rawBtn");btn.disabled=true;
+  try{
+    let ex=null;try{ex=JSON.parse(store.get("gcLastExport")||"null");}catch(e){}
+    if(!ex||Date.now()-ex.t>23*36e5){msg.textContent="Asking GoatCounter for a fresh export…";
+      const r=await api("/export",{method:"POST",body:{format:"csv"},raw:true});
+      if(r.status===429){throw new Error("GoatCounter allows one new export per hour. Try again later.");}
+      if(!r.ok&&r.status!==202){let m="";try{m=(await r.json()).error||"";}catch(e){}throw new Error("Export failed"+(m?": "+m:""));}
+      const j=await r.json();ex={id:j.id,t:Date.now()};store.set("gcLastExport",JSON.stringify(ex),true);}
+    let res;for(let i=0;i<60;i++){msg.textContent="GoatCounter is preparing the file"+".".repeat(i%4);
+      res=await api(`/export/${ex.id}/download`,{raw:true});if(res.status!==202)break;await new Promise(r=>setTimeout(r,3000));}
+    if(res.status===400){store.del("gcLastExport");throw new Error("That export expired. Press the button again for a fresh one.");}
+    if(!res.ok)throw new Error("Download failed ("+res.status+").");
+    msg.textContent="Unpacking…";
+    const buf=await res.arrayBuffer();let text;
+    try{text=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}catch(e){text=new TextDecoder().decode(buf);}
+    rawCSV=text;const rows=parseCSV(text);const head=rows.shift()||[];
+    const ix=n=>head.findIndex(h=>h.replace(/^\d+/,"")===n);
+    const I={path:ix("Path"),title:ix("Title"),event:ix("Event"),ua:ix("UserAgent"),br:ix("Browser"),sys:ix("System"),ses:ix("Session"),ref:ix("Referrer"),rs:ix("Referrer scheme"),size:ix("Screen size"),loc:ix("Location"),first:ix("FirstVisit"),date:ix("Date")};
+    rawRows=rows.filter(r=>r.length>=head.length).map(r=>({path:r[I.path],title:r[I.title],event:r[I.event]==="true",br:r[I.br],sys:r[I.sys],ses:r[I.ses],ref:r[I.ref],size:parseInt(r[I.size])||0,loc:r[I.loc],first:r[I.first]==="true",t:new Date(r[I.date])}));
+    msg.textContent=`${fmt(rawRows.length)} pageviews loaded (export from ${new Date(ex.t).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}).`;
+    $("rawDl").hidden=false;btn.textContent="Reload the visit log";drawRaw();
+  }catch(e){if(e.code===401){signOut("That key did not work.");return;}msg.textContent=e.message;}
+  finally{btn.disabled=false;}
+}
+const regionNames=new Intl.DisplayNames(["en"],{type:"region"});
+function where(loc){if(!loc)return"Unknown";const [c,r]=loc.split("-");let n=c;try{n=regionNames.of(c);}catch(e){}
+  if(c==="US"&&r){const st=US_STATES[r];return(st||r)+", US";}return n+(r?` (${r})`:"");}
+const US_STATES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",PR:"Puerto Rico",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+function device(w){return!w?"Unknown":w<=600?"Phone":w<=1000?"Tablet":w<=1920?"Computer":"Large screen";}
+function histo(el,buckets,unit){const max=Math.max(1,...buckets.map(b=>b.v)),W=520,H=170,L=8,B=24,bw=(W-L*2)/buckets.length;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${unit}">`;
+  buckets.forEach((b,i)=>{const h=(H-B-16)*b.v/max,x=L+i*bw+1,y=H-B-h;
+    s+=`<path d="M${x},${H-B}V${y+Math.min(4,h)}q0,-4 4,-4h${bw-10}q4,0 4,4V${H-B}Z" fill="var(--leaf)" data-t="${esc(b.k)}" data-v="${b.v}"/><text class="axis" x="${x+bw/2-1}" y="${H-8}" text-anchor="middle">${esc(b.k)}</text>`;
+    if(b.v)s+=`<text class="axis" x="${x+bw/2-1}" y="${y-4}" text-anchor="middle" style="fill:var(--ink)">${fmt(b.v)}</text>`;});
+  el.innerHTML=s+"</svg>";el.querySelectorAll("path").forEach(p=>bindTip(p,`<b>${fmt(p.dataset.v)}</b> ${unit}<br>${esc(p.dataset.t)}`));}
+function drawRaw(){
+  const rg=range(),f=new Date(rg.f+"T00:00:00"),t=new Date(rg.t+"T23:59:59");
+  const rows=rawRows.filter(r=>r.t>=f&&r.t<=t&&!r.event).sort((a,b)=>a.t-b.t);$("raw").hidden=false;
+  const ses={};rows.forEach(r=>{(ses[r.ses]=ses[r.ses]||[]).push(r);});const S=Object.values(ses);
+  const multi=S.filter(s=>s.length>1);const dur=multi.map(s=>(s[s.length-1].t-s[0].t)/1000).filter(d=>d<4*3600).sort((a,b)=>a-b);
+  const med=dur.length?dur[Math.floor(dur.length/2)]:0;
+  $("rawKpis").innerHTML=[kpi("Pageviews",fmt(rows.length),"every page load"),kpi("Visits",fmt(S.length),"one browser, one sitting"),
+    kpi("Pages per visit",S.length?(rows.length/S.length).toFixed(2):"0",""),kpi("Looked at 2+ pages",S.length?pct(multi.length,S.length)+"%":"0%",`${fmt(multi.length)} visits`),
+    kpi("Typical time on site",multi.length?(med<60?Math.round(med)+" s":Math.round(med/60)+" min"):"n/a","median, visits with 2+ pages")].join("");
+  const count=arr=>{const m={};arr.forEach(k=>m[k]=(m[k]||0)+1);return Object.entries(m).map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count);};
+  bars($("entries"),count(S.map(s=>s[0].path)),{total:S.length,empty:"No visits in this range."});
+  const fl=[];S.forEach(s=>{for(let i=1;i<s.length;i++)if(s[i].path!==s[i-1].path)fl.push(s[i-1].path+"  →  "+s[i].path);});
+  bars($("flows"),count(fl),{empty:"No one moved between pages in this range."});
+  const dk=["1","2","3","4","5","6+"];histo($("depth"),dk.map((k,i)=>({k,v:S.filter(s=>i<5?s.length===i+1:s.length>=6).length})),"visits");
+  const wb=[[1,400,"<400"],[400,601,"400-600"],[601,801,"601-800"],[801,1001,"801-1000"],[1001,1367,"1001-1366"],[1367,1681,"1367-1680"],[1681,1921,"1681-1920"],[1921,1e9,"1920+"]];
+  histo($("widths"),wb.map(([a,b,k])=>({k,v:rows.filter(r=>r.size&&r.size>=a&&r.size<b).length})),"pageviews");
+  const tb=document.querySelector("#feed tbody");const latest=rows.slice(-feedN).reverse();
+  tb.innerHTML=latest.length?latest.map(r=>`<tr><td>${r.t.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</td><td>${esc(r.path)}</td><td>${esc(where(r.loc))}</td><td>${device(r.size)}${r.size?` <span class="status">${r.size}px</span>`:""}</td><td>${esc(r.br)}<br><span class="status">${esc(r.sys)}</span></td><td>${r.ref?esc(r.ref):'<span class="status">direct</span>'}</td></tr>`).join(""):'<tr><td colspan="6" class="empty">No visits in this range.</td></tr>';
+  $("feedMore").hidden=rows.length<=feedN;
+}
+$("rawBtn").onclick=loadRaw;$("feedMore").onclick=()=>{feedN+=50;drawRaw();};
+$("rawDl").onclick=()=>{if(!rawCSV)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rawCSV],{type:"text/csv"}));a.download=`goatcounter-iguanas-${iso(new Date())}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
+
+/* ---------- controls ---------- */
+document.querySelectorAll("#presets button").forEach(b=>b.onclick=()=>{state={days:+b.dataset.d,from:null,to:null};load();});
+$("dFrom").onchange=$("dTo").onchange=()=>{const f=$("dFrom").value,t=$("dTo").value;if(f&&t&&f<=t){state={days:0,from:f,to:t};load();}};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(lastDays)timeChart(lastDays);},200);});
+$("refresh").onclick=()=>{memo.clear();load();};
+$("tabWorld").onclick=()=>{mapMode="world";$("placeH").textContent="Top countries";$("placeWhat").textContent="Share of all visitors. Click for regions.";$("regionBox").innerHTML="";
+  bars($("places"),places.countries,{total:totalUTC,detail:r=>api(`/stats/locations/${encodeURIComponent(r.id)}?${range().q}&limit=100`).then(d=>d.stats)});drawMap();};
+$("tabUS").onclick=()=>{mapMode="us";$("placeH").textContent="Top US states";$("placeWhat").textContent="Share of US visitors.";$("regionBox").innerHTML="";bars($("places"),places.us,{total:places.usTotal});drawMap();};
+
+/* ---------- sign in / out ---------- */
+function signOut(msg){store.del(KEY);store.del("gcLastExport");token=null;memo.clear();rawRows=rawCSV=null;$("dash").hidden=true;$("gate").hidden=false;$("who").innerHTML="";$("gateMsg").textContent=msg||"";$("tok").value="";$("tok").focus();}
+async function start(){
+  $("gate").hidden=true;$("dash").hidden=false;
+  $("who").innerHTML=`<button type="button" class="small" id="out">Sign out</button>`;$("out").onclick=()=>signOut("Signed out.");
+  await load();
+}
+$("gateForm").onsubmit=async e=>{e.preventDefault();const v=$("tok").value.trim();if(!v)return;token=v;$("gateMsg").textContent="Checking…";
+  try{await api("/me");store.set(KEY,v,$("remember").checked);start();}
+  catch(err){token=null;$("gateMsg").textContent=err.code===401?"GoatCounter did not recognise that key.":err.message.includes("Failed to fetch")?"Could not reach GoatCounter.":err.message;}};
+token=store.get(KEY);if(token)start();else{$("gate").hidden=false;}
+})();
+</script>
 </body>
 </html>
