@@ -92,7 +92,7 @@ window.I18N = {
     share_text_no: "No iguanas falling in Florida tonight 🦎☀️ Coldest spot: {t}°F in {c}. {u}",
 
     /* Press kit (press.html) and shared footer */
-    nav_press: "Press & contact",
+    nav_press: "For journalists",
     foot_lab: "Stroud Lab, School of Biological Sciences, Georgia Institute of Technology",
     press_title: "Press & contact",
     press_lede: "Covering a Florida cold snap? Everything you need about falling iguanas, and the science behind them, is on this page.",
@@ -308,7 +308,7 @@ window.I18N = {
     logo_link: "The Stroud Lab: Evolutionary Ecology and Global Change Biology at Georgia Tech. Visit the lab website",
 
     /* Retro animation easter egg (home page, YES nights only) */
-    iykyk_btn: "arepublixchickentendersubsonsale.com style iykyk",
+    iykyk_btn: "iykyk",
     iykyk_title: "Retro falling-iguana animation",
     iykyk_close: "Close the retro animation",
 
@@ -332,7 +332,11 @@ window.I18N = {
     ph_6c: "A cold-stunned green iguana that fell from its tree. Its internal body temperature was 6°C (43°F).",
     ph_alt_warm: "A green iguana in the warm sun",
     ph_alt_cold: "A cold-stunned green iguana",
-    ph_open: "Open the full-size photo"
+    ph_open: "Open the full-size photo",
+
+    /* v1 design: press line and map heading */
+    press_line: "Covering a cold snap? <a href=\"press.html\">Press info and contacts →</a>",
+    map_h: "Tonight across Florida"
   },
 
   es: {
@@ -424,7 +428,7 @@ window.I18N = {
     share_text_no: "Esta noche no caen iguanas en Florida 🦎☀️ El lugar más frío: {t}°F en {c}. {u}",
 
     /* Press kit (press.html) and shared footer */
-    nav_press: "Prensa y contacto",
+    nav_press: "Para periodistas",
     foot_lab: "Stroud Lab, Escuela de Ciencias Biológicas, Instituto de Tecnología de Georgia (Georgia Tech)",
     press_title: "Prensa y contacto",
     press_lede: "¿Vas a cubrir una ola de frío en Florida? Aquí tienes todo lo que necesitas sobre las iguanas que caen y la ciencia que las explica.",
@@ -640,7 +644,7 @@ window.I18N = {
     logo_link: "El Stroud Lab: Ecología Evolutiva y Biología del Cambio Global en Georgia Tech. Visita el sitio web del laboratorio",
 
     /* Retro animation easter egg (home page, YES nights only) */
-    iykyk_btn: "al estilo arepublixchickentendersubsonsale.com, iykyk",
+    iykyk_btn: "iykyk",
     iykyk_title: "Animación retro de iguanas cayendo",
     iykyk_close: "Cerrar la animación retro",
 
@@ -664,7 +668,11 @@ window.I18N = {
     ph_6c: "Una iguana verde paralizada por el frío que cayó de su árbol. Su temperatura corporal interna era de 6°C (43°F).",
     ph_alt_warm: "Una iguana verde al sol",
     ph_alt_cold: "Una iguana verde paralizada por el frío",
-    ph_open: "Abrir la foto en tamaño completo"
+    ph_open: "Abrir la foto en tamaño completo",
+
+    /* v1 design: press line and map heading */
+    press_line: "¿Cubres una ola de frío? <a href=\"press.html\">Información y contactos para prensa →</a>",
+    map_h: "Esta noche en Florida"
   }
 };
 

@@ -47,3 +47,15 @@ footer p{margin:0 0 6px;max-width:80ch}
 .nav .navlogo{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:5px 9px;border:1px solid var(--line)}
 .nav .navlogo img{display:block;height:44px;width:auto}
 @media(max-width:600px){.nav .navlogo img{height:38px}}
+
+/* "For journalists": an outlined button in the menu so reporters find it at a glance */
+.nav .links a.navpress{border:2px solid var(--ink);border-radius:999px;padding:8px 16px;text-decoration:none}
+.nav .links a.navpress:hover,.nav .links a.navpress[aria-current]{background:var(--ink);color:var(--bg);text-decoration:none}
+/* phones: logo and language button share the top line, the other links sit below */
+@media(max-width:600px){
+  .nav{flex-wrap:wrap}
+  .nav .links{display:contents}
+  .nav .lang{order:1;margin-left:auto}
+  .nav::after{content:"";order:1;flex-basis:100%}
+  .nav .links a{order:2}
+}
