@@ -135,7 +135,6 @@ window.I18N = {
     press_dl_btn: "Download",
 
     /* Footer privacy note (every page) */
-    privacy: "We count visits with GoatCounter, which uses no cookies and collects no personal data.",
 
     /* Classroom page (classroom.html) */
     nav_class: "Classroom",
@@ -579,7 +578,6 @@ window.I18N = {
     press_dl_btn: "Descargar",
 
     /* Footer privacy note (every page) */
-    privacy: "Contamos las visitas con GoatCounter, que no usa cookies ni recopila datos personales.",
 
     /* Classroom page (classroom.html) */
     nav_class: "Aula",
