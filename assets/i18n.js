@@ -11,9 +11,9 @@ window.I18N = {
     yes: "YES.",
     no: "NO.",
     checking: "Checking the forecast…",
-    why_cold: "<b>{c}</b> is forecast to drop to <b>{t}°F</b>. Watch your head under the trees.",
-    why_chilly: "Coldest night ahead: <b>{t}°F</b> in <b>{c}</b>. Chilly, sluggish iguanas, but they should hang on.",
-    why_warm: "Coldest night ahead: <b>{t}°F</b> in <b>{c}</b>. The iguanas are fine.",
+    why_cold: "<b>{c}</b> is forecast to drop to <b>{t}</b>. Watch your head under the trees.",
+    why_chilly: "Coldest night ahead: <b>{t}</b> in <b>{c}</b>. Chilly, sluggish iguanas, but they should hang on.",
+    why_warm: "Coldest night ahead: <b>{t}</b> in <b>{c}</b>. The iguanas are fine.",
     map_live: "Coldest low in the next two nights. Updated {d}.",
     map_plain: "Coldest low in the next two nights.",
     map_sample: "Sample temperatures: the live forecast could not load here.",
@@ -86,10 +86,10 @@ window.I18N = {
     share_q: "Are iguanas falling?",
     share_line_yes: "Iguanas are falling in {c} tonight",
     share_line_no: "No iguanas falling tonight",
-    share_temp_yes: "Forecast low: {t}°F",
-    share_temp_no: "Coldest: {t}°F in {c}",
-    share_text_yes: "YES, iguanas are falling in Florida tonight 🦎🥶 Forecast low of {t}°F in {c}. Watch your head under the trees! {u}",
-    share_text_no: "No iguanas falling in Florida tonight 🦎☀️ Coldest spot: {t}°F in {c}. {u}",
+    share_temp_yes: "Forecast low: {t}",
+    share_temp_no: "Coldest: {t} in {c}",
+    share_text_yes: "YES, iguanas are falling in Florida tonight 🦎🥶 Forecast low of {t} in {c}. Watch your head under the trees! {u}",
+    share_text_no: "No iguanas falling in Florida tonight 🦎☀️ Coldest spot: {t} in {c}. {u}",
 
     /* Press kit (press.html) and shared footer */
     nav_press: "For journalists",
@@ -270,8 +270,8 @@ window.I18N = {
     range_l1: "Green iguana",
     range_l2: "range limit",
     legend_range: "Approximate northern range limit of green iguanas, inferred from iNaturalist observations",
-    map_how: "Colors show the forecast overnight low, interpolated between {n} forecast points. Blue means 44°F or below.",
-    map_how_cities: "Colors show the forecast overnight low, interpolated between the 11 cities. Blue means 44°F or below.",
+    map_how: "Colors show the forecast overnight low, interpolated between {n} forecast points. Blue means {z} or below.",
+    map_how_cities: "Colors show the forecast overnight low, interpolated between the 11 cities. Blue means {z} or below.",
     scale_aria: "Color scale for the overnight low: blue at 44°F and below, then pale cream at 45°F warming to deep orange at 80°F",
     scale_unit: "°F",
 
@@ -281,9 +281,9 @@ window.I18N = {
     city_all: "All of Florida",
     city_hint: "Tap a city on the map, or pick one from the list, to see its forecast.",
     city_btn: "Show the forecast for {c}",
-    share_temp_city: "Forecast low: {t}°F in {c}",
+    share_temp_city: "Forecast low: {t} in {c}",
     share_line_no_city: "No iguanas falling in {c} tonight",
-    share_text_no_city: "No iguanas falling in {c} tonight 🦎☀️ Forecast low: {t}°F. {u}",
+    share_text_no_city: "No iguanas falling in {c} tonight 🦎☀️ Forecast low: {t}. {u}",
     zone_bask: "Happy!",
     zone_slug: "Sluggish",
     zone_fall: "Iguana falling zone",
@@ -301,7 +301,7 @@ window.I18N = {
     zip_credit: "ZIP code locations from <a href=\"https://www.geonames.org/\">GeoNames</a> (CC BY 4.0).",
 
     /* ZIP code forecast: places north of the iguana range */
-    why_north: "<b>{c}</b> is forecast to drop to <b>{t}°F</b>, but green iguanas don't usually live this far north, so there are none to fall.",
+    why_north: "<b>{c}</b> is forecast to drop to <b>{t}</b>, but green iguanas don't usually live this far north, so there are none to fall.",
     zip_ok_point: "Showing the forecast for {p}.",
 
     /* Lab logo (footer of every page) */
@@ -360,7 +360,25 @@ window.I18N = {
 
     /* Who page: photo of James */
     who_photo_cap: "<b>Dr. James T. Stroud</b>, Assistant Professor at Georgia Tech, studies the thermal biology of lizards.",
-    who_photo_alt: "James Stroud smiling and holding a large green iguana"
+    who_photo_alt: "James Stroud smiling and holding a large green iguana",
+
+    /* Cold-snap simulator, tracker and the °F/°C switch (Dec 2026) */
+    unit_aria: "Temperature units",
+    track_n: "{n} of {m} cities in the falling zone tonight",
+    track_upd: "Updated {d}",
+    sim_h: "See what happens when a cold snap sets in",
+    sim_lead: "Drag the thermometer. Every iguana on the map reacts to the temperature where it lives.",
+    sim_label: "Tonight's low in Miami",
+    sim_aria: "Map of Florida showing how the iguanas react to the temperature you chose",
+    sim_n: "{n} of {m}",
+    sim_cities: "cities: iguanas falling",
+    sim_tick_fall: "{t} falling zone",
+    sim_st_cold: "Timber! Iguanas falling",
+    sim_st_chilly: "Sluggish, but hanging on",
+    sim_st_warm: "Happy!",
+    sim_why_cold: "At {z} and below, an iguana's muscles stop working. It can't hold on to the branch, so down it comes.",
+    sim_why_chilly: "Lizards can't make their own body heat, so a chilly night slows everything down. Below {c}, iguanas get sluggish and wait for the sun, but they hang on.",
+    sim_why_warm: "Warm nights are easy. Iguanas sleep in the branches and spend the day basking, eating leaves and bobbing their heads at each other."
   },
 
   es: {
@@ -373,9 +391,9 @@ window.I18N = {
     yes: "SÍ.",
     no: "NO.",
     checking: "Consultando el pronóstico…",
-    why_cold: "Se pronostica que <b>{c}</b> bajará a <b>{t}°F</b>. Cuidado con la cabeza debajo de los árboles.",
-    why_chilly: "La noche más fría: <b>{t}°F</b> en <b>{c}</b>. Iguanas frías y lentas, pero deberían aguantar.",
-    why_warm: "La noche más fría: <b>{t}°F</b> en <b>{c}</b>. Las iguanas están bien.",
+    why_cold: "Se pronostica que <b>{c}</b> bajará a <b>{t}</b>. Cuidado con la cabeza debajo de los árboles.",
+    why_chilly: "La noche más fría: <b>{t}</b> en <b>{c}</b>. Iguanas frías y lentas, pero deberían aguantar.",
+    why_warm: "La noche más fría: <b>{t}</b> en <b>{c}</b>. Las iguanas están bien.",
     map_live: "Mínima más baja en las próximas dos noches. Actualizado {d}.",
     map_plain: "Mínima más baja en las próximas dos noches.",
     map_sample: "Temperaturas de ejemplo: no se pudo cargar el pronóstico en vivo.",
@@ -446,10 +464,10 @@ window.I18N = {
     share_q: "¿Se caen las iguanas?",
     share_line_yes: "Esta noche caen iguanas en {c}",
     share_line_no: "Esta noche no caen iguanas",
-    share_temp_yes: "Mínima pronosticada: {t}°F",
-    share_temp_no: "La más fría: {t}°F en {c}",
-    share_text_yes: "SÍ, esta noche caen iguanas en Florida 🦎🥶 Mínima pronosticada de {t}°F en {c}. ¡Cuidado con la cabeza debajo de los árboles! {u}",
-    share_text_no: "Esta noche no caen iguanas en Florida 🦎☀️ El lugar más frío: {t}°F en {c}. {u}",
+    share_temp_yes: "Mínima pronosticada: {t}",
+    share_temp_no: "La más fría: {t} en {c}",
+    share_text_yes: "SÍ, esta noche caen iguanas en Florida 🦎🥶 Mínima pronosticada de {t} en {c}. ¡Cuidado con la cabeza debajo de los árboles! {u}",
+    share_text_no: "Esta noche no caen iguanas en Florida 🦎☀️ El lugar más frío: {t} en {c}. {u}",
 
     /* Press kit (press.html) and shared footer */
     nav_press: "Para periodistas",
@@ -630,8 +648,8 @@ window.I18N = {
     range_l1: "Límite de la",
     range_l2: "iguana verde",
     legend_range: "Límite norte aproximado de la iguana verde, inferido de observaciones en iNaturalist",
-    map_how: "Los colores muestran la mínima nocturna pronosticada, interpolada entre {n} puntos de pronóstico. Azul significa 44°F o menos.",
-    map_how_cities: "Los colores muestran la mínima nocturna pronosticada, interpolada entre las 11 ciudades. Azul significa 44°F o menos.",
+    map_how: "Los colores muestran la mínima nocturna pronosticada, interpolada entre {n} puntos de pronóstico. Azul significa {z} o menos.",
+    map_how_cities: "Los colores muestran la mínima nocturna pronosticada, interpolada entre las 11 ciudades. Azul significa {z} o menos.",
     scale_aria: "Escala de color de la mínima nocturna: azul a 44°F o menos, luego crema pálido a 45°F que se calienta hasta naranja intenso a 80°F",
     scale_unit: "°F",
 
@@ -641,9 +659,9 @@ window.I18N = {
     city_all: "Toda Florida",
     city_hint: "Toca una ciudad en el mapa, o elígela de la lista, para ver su pronóstico.",
     city_btn: "Mostrar el pronóstico para {c}",
-    share_temp_city: "Mínima pronosticada: {t}°F en {c}",
+    share_temp_city: "Mínima pronosticada: {t} en {c}",
     share_line_no_city: "Esta noche no caen iguanas en {c}",
-    share_text_no_city: "Esta noche no caen iguanas en {c} 🦎☀️ Mínima pronosticada: {t}°F. {u}",
+    share_text_no_city: "Esta noche no caen iguanas en {c} 🦎☀️ Mínima pronosticada: {t}. {u}",
     zone_bask: "¡Feliz!",
     zone_slug: "Lentas",
     zone_fall: "Zona de iguanas cayendo",
@@ -661,7 +679,7 @@ window.I18N = {
     zip_credit: "Ubicaciones de códigos postales de <a href=\"https://www.geonames.org/\">GeoNames</a> (CC BY 4.0).",
 
     /* ZIP code forecast: places north of the iguana range */
-    why_north: "Se pronostica que <b>{c}</b> bajará a <b>{t}°F</b>, pero las iguanas verdes no suelen vivir tan al norte, así que no hay ninguna que se caiga.",
+    why_north: "Se pronostica que <b>{c}</b> bajará a <b>{t}</b>, pero las iguanas verdes no suelen vivir tan al norte, así que no hay ninguna que se caiga.",
     zip_ok_point: "Mostrando el pronóstico para {p}.",
 
     /* Lab logo (footer of every page) */
@@ -720,7 +738,25 @@ window.I18N = {
 
     /* Who page: photo of James */
     who_photo_cap: "<b>El Dr. James T. Stroud</b>, profesor asistente en Georgia Tech, estudia la biología térmica de los lagartos.",
-    who_photo_alt: "James Stroud sonriendo mientras sostiene una iguana verde grande"
+    who_photo_alt: "James Stroud sonriendo mientras sostiene una iguana verde grande",
+
+    /* Cold-snap simulator, tracker and the °F/°C switch (Dec 2026) */
+    unit_aria: "Unidades de temperatura",
+    track_n: "{n} de {m} ciudades en la zona de caída esta noche",
+    track_upd: "Actualizado {d}",
+    sim_h: "Mira lo que pasa cuando llega una ola de frío",
+    sim_lead: "Mueve el termómetro. Cada iguana del mapa reacciona a la temperatura donde vive.",
+    sim_label: "La mínima de esta noche en Miami",
+    sim_aria: "Mapa de Florida que muestra cómo reaccionan las iguanas a la temperatura que elegiste",
+    sim_n: "{n} de {m}",
+    sim_cities: "ciudades: iguanas cayendo",
+    sim_tick_fall: "{t} zona de caída",
+    sim_st_cold: "¡Cuidado abajo! Caen iguanas",
+    sim_st_chilly: "Lentas, pero aguantan",
+    sim_st_warm: "¡Felices!",
+    sim_why_cold: "A {z} o menos, los músculos de la iguana dejan de funcionar. No puede agarrarse de la rama, y abajo va.",
+    sim_why_chilly: "Los lagartos no producen su propio calor, así que una noche fría lo hace todo más lento. Por debajo de {c}, las iguanas se ponen lentas y esperan el sol, pero aguantan.",
+    sim_why_warm: "Las noches cálidas son fáciles. Las iguanas duermen en las ramas y pasan el día tomando el sol, comiendo hojas y moviendo la cabeza unas a otras."
   }
 };
 

@@ -8,7 +8,7 @@ From the Stroud Lab at Georgia Tech.
 
 | File | What it does |
 |---|---|
-| `index.html` | Home page: YES/NO answer, "Share tonight's answer" button, cartoon iguana, Florida map, thermometer slider, iNaturalist report band and counter |
+| `index.html` | Home page. Top: the question, YES/NO answer with a small cartoon iguana, a tracker (cities in the falling zone, last update), ZIP check, share button, and the live map of tonight's lows. Below: the "See what happens when a cold snap sets in" simulator (a slider for tonight's low in Miami that moves every place on a second map by the same amount), then the science text and photo slideshow. A °F/°C switch in the top bar changes every temperature on the page and is remembered on each visitor's device |
 | `press.html` | Press & contact page for reporters: media contact and Georgia Tech press office, "In the news" coverage list, pitch, story angles, key facts with citations, bio, downloadable graphics. Linked as "Press & contact" in every footer |
 | `assets/press/` | Press-kit downloads: link cards, square logo, transparent iguana, YES/NO screenshots (and your headshot, once uploaded) |
 | `scripts/press_screenshots.js` | Optional dev tool that re-takes the two press screenshots with Playwright |
@@ -19,7 +19,7 @@ From the Stroud Lab at Georgia Tech.
 | `assets/analytics.js` | GoatCounter visit counter and event tracking. Your GoatCounter code goes at the top |
 | `assets/fl-zips.json` | Florida ZIP codes (1,473) with latitude, longitude and place name, for the ZIP code forecast. From GeoNames, CC BY 4.0 |
 | `assets/stroud-lab-logo.png` | Stroud Lab @ Georgia Tech logo (1600 px wide, transparent). On the home page it replaces the site name at the top left of the menu bar; the other pages show it in the footer (on a white card, so it reads in dark mode), and bottom right of the share image |
-| `iykyk.html` | Retro "arepublixchickentendersubsonsale.com style" falling-iguana animation (photo cut-outs, embedded). Opens full screen from a button under the home-page animation, which appears when the answer is YES or when the what-if thermometer is at 44°F or below |
+| `iykyk.html` | Retro "arepublixchickentendersubsonsale.com style" falling-iguana animation (photo cut-outs, embedded). Opens full screen from a button under the home-page animation, which appears when the answer is YES; the simulator has its own iykyk button whenever its slider is at 44°F or below |
 | `assets/site.css` | Shared look (colours, fonts, nav, buttons) |
 | `animations/` | Three reserve animations (field guide, thermal camera, night silhouette). Not linked from the site; visit `/animations/` to see them |
 | `scripts/update_forecast.py` | Pulls overnight lows (Open-Meteo) and this winter's iNaturalist reports, writes `status.json` and `falls.json`, swaps the preview image, posts to Bluesky on a NO→YES flip |
@@ -75,7 +75,7 @@ If the grid fetch fails, the page colours the map from the 11 cities instead.
 
 **The cartoon** is a night scene (moon, stars, the iguana asleep with "z z z"), since the forecast is the overnight low. Warm nights keep the sunglasses; chilly nights add the scarf; on a YES night the iguana wakes, shivers and falls.
 
-**The answer** has three states: YES (44°F and below), an orange NOT YET. (45–60°F, the same "chilly" band as the cartoon and map iguanas, `CHILLY` in `index.html`) and NO (above 60°F). Dragging the what-if thermometer or Send a cold front switches the big answer to the thermometer's value, with the real forecast in the line below. The share image follows the real forecast; Bluesky only ever posts on a YES.
+**The answer** has three states: YES (44°F and below), an orange NOT YET. (45–60°F, the same "chilly" band as the cartoon and map iguanas, `CHILLY` in `index.html`) and NO (above 60°F). The big answer always shows the real forecast; the simulator further down never changes it. The share image follows the real forecast; Bluesky only ever posts on a YES.
 
 **Picking a city.** Visitors can click a city on the map (or choose it from the "Pick a city" list under the map). The heading, YES/NO, explanation, cartoon iguana and the share image then follow that city's forecast; clicking it again, or choosing "All of Florida", goes back to the coldest city. The scale bar's captions (Basking, Sluggish, Iguana falling zone, Timber!) are the `zone_` keys in `assets/i18n.js`. Colours are set in `COLD_STOPS` and `WARM_STOPS` in `index.html`.
 
@@ -109,7 +109,9 @@ GoatCounter counts visits without cookies or personal data. Until you add your c
 | Event name | When |
 |---|---|
 | `share` | "Share tonight's answer" made an image |
-| `cold-front` | "Send a cold front" button |
+| `sim-<n>` | Simulator slider released at n°F |
+| `iykyk-sim` | iykyk button in the simulator |
+| `unit-F`, `unit-C` | °F/°C switch |
 | `lang-switch-to-es` / `lang-switch-to-en` | Language button |
 | `inaturalist-click` | Any link to iNaturalist |
 | `press-download-<file>` | A press-kit download |
@@ -143,7 +145,7 @@ Without the secrets the job skips posting quietly. To stop posting, delete eithe
 
 ## Share button
 
-"Share tonight's answer" draws a 1080×1350 PNG in the browser (code in `index.html`, under `Share tonight's answer`). It always uses the real forecast, never the what-if slider. On phones it opens the system share sheet; elsewhere it shows a preview with **Download image** and **Copy text**. The wording lives in `assets/i18n.js` under the `share_` keys.
+"Share tonight's answer" draws a 1080×1350 PNG in the browser (code in `index.html`, under `Share tonight's answer`). It always uses the real forecast, never the simulator, and follows the °F/°C switch. On phones it opens the system share sheet; elsewhere it shows a preview with **Download image** and **Copy text**. The wording lives in `assets/i18n.js` under the `share_` keys.
 
 ## Link previews (Open Graph)
 
