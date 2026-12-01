@@ -33,22 +33,24 @@ def sticker(headline, size=1080):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 1080 1080">
 <defs>{OUTLINE.format(r=16)}</defs>
 <g filter="url(#edge)">
-  <rect x="90" y="120" width="900" height="200" rx="60" fill="{BLUE}"/>
-  <text x="540" y="{220 + fs * 0.36:.0f}" text-anchor="middle" font-family="Archivo Black" font-size="{fs}" fill="#fff">{headline}</text>
-  <g transform="translate(678,560)">{fallen_iguana(2.3)}</g>
-  <rect x="150" y="800" width="780" height="130" rx="65" fill="#fff" stroke="{INK}" stroke-width="8"/>
-  <text x="540" y="888" text-anchor="middle" font-family="Archivo Black" font-size="62" fill="{INK}">{HANDLE}</text>
+  <rect x="90" y="90" width="900" height="200" rx="60" fill="{BLUE}"/>
+  <text x="540" y="{190 + fs * 0.36:.0f}" text-anchor="middle" font-family="Archivo Black" font-size="{fs}" fill="#fff">{headline}</text>
+  <g transform="translate(678,520)">{fallen_iguana(2.3)}</g>
+  <rect x="150" y="770" width="780" height="130" rx="65" fill="#fff" stroke="{INK}" stroke-width="8"/>
+  <text x="540" y="858" text-anchor="middle" font-family="Archivo Black" font-size="62" fill="{INK}">{HANDLE}</text>
+  {og.lab_logo(370, 922, 320)}
 </g>
 </svg>'''
 
 
 def handle_only(size=1200):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size // 4}" viewBox="0 0 1200 300">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size * 400 // 1200}" viewBox="0 0 1200 400">
 <defs>{OUTLINE.format(r=12)}</defs>
 <g filter="url(#edge)">
   <rect x="60" y="70" width="1080" height="160" rx="80" fill="{BLUE}"/>
   <g transform="translate(205,165) scale(0.42)">{og.iguana(og.WARM)}</g>
   <text x="700" y="178" text-anchor="middle" font-family="Archivo Black" font-size="74" fill="#fff">{HANDLE}</text>
+  {og.lab_logo(450, 262, 280)}
 </g>
 </svg>'''
 

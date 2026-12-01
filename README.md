@@ -187,3 +187,5 @@ The browser uploader skips the hidden `.github` folder. Create `.github/workflow
 - `seen.html` has a "Post it? Tag us!" card, a "Copy the tags" button, a three-step guide to mentioning the account in a Story, and four downloadable Story stickers.
 - **Gallery:** paste links to tagged posts you like into `assets/instagram.js`. Visitors see them only after pressing "Show posts from Instagram", because Instagram's embeds load content and cookies from Instagram (the site itself stays cookie-free). Until there is a link, the page shows a "Be the first!" card.
 - To redraw the stickers: `pip install resvg-py`, then `cd scripts && python make_stickers.py`.
+- The Stroud Lab logo (on a small white card) is on every Story sticker, on the link-preview cards (`og-yes.png`, `og-no.png`, made by `scripts/make_og.py`) and on the "Share tonight's answer" image.
+- `assets/inaturalist-logo.png` is iNaturalist's logo, used only to link to iNaturalist from `seen.html`.

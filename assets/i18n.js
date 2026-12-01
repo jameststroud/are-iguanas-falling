@@ -438,7 +438,13 @@ window.I18N = {
     gal_empty_p: "No posts here yet. Tag @iguanasarefalling the next time a cold snap hits, and your photo could be the first one on this page.",
     gal_gate_p: "These posts come from Instagram. Showing them loads content from Instagram, which may set its own cookies.",
     gal_show: "Show posts from Instagram",
-    gal_view: "View this post on Instagram"
+    gal_view: "View this post on Instagram",
+
+    /* Did you see one fall? photo card */
+    looks_h: "What a cold-stunned iguana looks like",
+    looks_p: "Still and stiff on the ground under a tree, sometimes on its back. This one's body temperature was 6°C (43°F).",
+    looks_alt: "A cold-stunned green iguana lying on its back in leaf litter, with a thermometer reading 6.5°C beside it",
+    looks_cr: "Photo: James Stroud"
   },
 
   es: {
@@ -876,7 +882,13 @@ window.I18N = {
     gal_empty_p: "Todavía no hay publicaciones. Etiqueta a @iguanasarefalling en la próxima ola de frío, y tu foto podría ser la primera en esta página.",
     gal_gate_p: "Estas publicaciones vienen de Instagram. Mostrarlas carga contenido de Instagram, que puede usar sus propias cookies.",
     gal_show: "Mostrar publicaciones de Instagram",
-    gal_view: "Ver esta publicación en Instagram"
+    gal_view: "Ver esta publicación en Instagram",
+
+    /* Did you see one fall? photo card */
+    looks_h: "Así se ve una iguana paralizada por el frío",
+    looks_p: "Quieta y tiesa en el suelo bajo un árbol, a veces boca arriba. La temperatura corporal de esta era de 6°C (43°F).",
+    looks_alt: "Una iguana verde paralizada por el frío, boca arriba sobre la hojarasca, con un termómetro que marca 6.5°C a su lado",
+    looks_cr: "Foto: James Stroud"
   }
 };
 

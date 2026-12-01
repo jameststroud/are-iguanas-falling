@@ -101,6 +101,23 @@ def scene(cold):
  <g transform="{pose}">{iguana(c, eyes_closed=True, extra="" if cold else SHADES + ZZZ)}</g>'''
 
 
+def lab_logo_href():
+    """The Stroud Lab logo as an embedded PNG (data URI), for putting on shareable images."""
+    import base64, io
+    from PIL import Image
+    im = Image.open(ROOT / "assets" / "stroud-lab-logo.png").convert("RGBA")
+    buf = io.BytesIO()
+    im.save(buf, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def lab_logo(x, y, w, pad=10):
+    """Logo on a small white rounded card, so it reads on any background. (x, y) = top left."""
+    h = w * 311 / 1600
+    return (f'<rect x="{x}" y="{y}" width="{w + 2 * pad}" height="{h + 2 * pad:.1f}" rx="{pad + 4}" fill="#fff"/>'
+            f'<image href="{lab_logo_href()}" x="{x + pad}" y="{y + pad}" width="{w}" height="{h:.1f}"/>')
+
+
 def og_card(yes):
     bg = "#e9f4fb" if yes else "#fff6e0"
     big = "#2f7fc0" if yes else "#2f7d32"
@@ -118,6 +135,7 @@ def og_card(yes):
  <clipPath id="card"><rect x="620" y="99" width="540" height="432" rx="28"/></clipPath>
  <g clip-path="url(#card)"><g transform="translate(620,99) scale(.9)">{scene(yes)}</g></g>
  <rect x="620" y="99" width="540" height="432" rx="28" fill="none" stroke="#13261d" stroke-opacity=".12" stroke-width="2"/>
+ {lab_logo(904, 545, 236)}
 </svg>'''
 
 
