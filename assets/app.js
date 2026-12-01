@@ -464,14 +464,17 @@ function drawTracker(){
 /* ===== Cold-snap simulator =====
    The slider sets tonight's low in Miami; every other place moves up or down by the same
    number of degrees, so north Florida stays colder than Miami, as it is on a real night. */
-let simKey=null,simF=null,simQueued=false;
+let simKey=null,simBase=null,simF=null,simCities=null,simQueued=false;
 function drawSim(){
   if(!has("simMap"))return;
   const base=live||lastRows;if(!base)return;
-  const t=+$("simT").value,mia=base.find(c=>c.n==="Miami")||base[0],sh=t-mia.min;
-  const rows=base.map(c=>({...c,min:c.min+sh}));
   const src=grid&&grid.length?grid:base;
-  if(simKey!==src){simKey=src;simF=tempField(src.map(p=>{const[x,y]=P(p.lon,p.lat);return{x,y,t:p.min};}),1);}
+  if(simKey!==src||simBase!==base){simKey=src;simBase=base;const pts=src.map(p=>{const[x,y]=P(p.lon,p.lat);return{x,y,t:p.min};});
+    simF=tempField(pts,1);
+    /* each city's temperature read from the same field that colours the map, so labels and colours always agree */
+    simCities=base.map(c=>{const[x,y]=P(c.lon,c.lat);return{...c,min:src===grid?idw(pts,x,y):c.min};});}
+  const t=+$("simT").value,mia=simCities.find(c=>c.n==="Miami")||simCities[0],sh=t-mia.min;
+  const rows=simCities.map(c=>({...c,min:c.min+sh}));
   $("simMap").innerHTML=mapBody(paintField(simF,sh),"flclip2")+pinsFor(rows,null);
   const n=rows.filter(c=>Math.round(c.min)<=FALL).length,L=level(t);
   $("simCount").innerHTML=`<b>${window.t("sim_n",{n,m:rows.length})}</b>${window.t("sim_cities")}`;
