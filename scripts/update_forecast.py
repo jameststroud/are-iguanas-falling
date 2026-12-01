@@ -254,7 +254,7 @@ def update_preview_image(answer):
     stamp_preview_url()
 
 
-PREVIEW_PAGES = ("index.html", "who.html", "press.html")
+PREVIEW_PAGES = ("index.html", "cold.html", "why.html", "seen.html", "who.html", "press.html")
 
 
 def stamp_preview_url():

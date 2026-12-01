@@ -8,7 +8,15 @@ From the Stroud Lab at Georgia Tech.
 
 | File | What it does |
 |---|---|
-| `index.html` | Home page. Top: the question, YES/NO answer with a small cartoon iguana, a tracker (cities in the falling zone, last update), ZIP check, share button, and the live map of tonight's lows. Below: the "See what happens when a cold snap sets in" simulator (a slider for tonight's low in Miami that moves every place on a second map by the same amount), then the science text and photo slideshow. A °F/°C switch in the top bar changes every temperature on the page and is remembered on each visitor's device |
+| `index.html` | Tab 1, "Live iguana-cast" (the home page): the question, YES/NO answer with a small cartoon iguana, a tracker (cities in the falling zone, last update), ZIP check, share button, and the live map of tonight's lows |
+| `cold.html` | Tab 2, "Make it cold!": the cold-snap simulator (a slider for tonight's low in Miami that moves every place on the map by the same amount) |
+| `why.html` | Tab 3, "Why do iguanas fall?": the biology, "Are iguanas adapting?", and the photo slideshow |
+| `seen.html` | Tab 4, "Did you see one fall?": what to do if you find one, how to post it on iNaturalist, the Instagram card, Story stickers and the "Seen on Instagram" gallery |
+| `assets/app.js` | The script behind the four tab pages (forecast, maps, cartoon, simulator, ZIP, share image, slideshow, gallery). Every tab page loads it; each page simply lacks the parts it doesn't show |
+| `assets/home.css` | Styles for the four tab pages |
+| `assets/nav.js` | The phone menu button in the top bar (every page) |
+| `assets/instagram.js` | **Your hand-picked Instagram posts** for the "Seen on Instagram" gallery on `seen.html`. Paste post links there (instructions at the top of the file) |
+| `assets/stickers/` | Transparent Instagram Story stickers (made by `scripts/make_stickers.py`) |
 | `press.html` | Press & contact page for reporters: media contact and Georgia Tech press office, "In the news" coverage list, pitch, story angles, key facts with citations, bio, downloadable graphics. Linked as "Press & contact" in every footer |
 | `assets/press/` | Press-kit downloads: link cards, square logo, transparent iguana, YES/NO screenshots (and your headshot, once uploaded) |
 | `scripts/press_screenshots.js` | Optional dev tool that re-takes the two press screenshots with Playwright |
@@ -19,8 +27,8 @@ From the Stroud Lab at Georgia Tech.
 | `assets/analytics.js` | GoatCounter visit counter and event tracking. Your GoatCounter code goes at the top |
 | `assets/fl-zips.json` | Florida ZIP codes (1,473) with latitude, longitude and place name, for the ZIP code forecast. From GeoNames, CC BY 4.0 |
 | `assets/stroud-lab-logo.png` | Stroud Lab @ Georgia Tech logo (1600 px wide, transparent). On the home page it replaces the site name at the top left of the menu bar; the other pages show it in the footer (on a white card, so it reads in dark mode), and bottom right of the share image |
-| `iykyk.html` | Retro "arepublixchickentendersubsonsale.com style" falling-iguana animation (photo cut-outs, embedded). Opens full screen from a button under the home-page animation, which appears when the answer is YES; the simulator has its own iykyk button whenever its slider is at 44°F or below |
-| `assets/site.css` | Shared look (colours, fonts, nav, buttons) |
+| `iykyk.html` | Retro "arepublixchickentendersubsonsale.com style" falling-iguana animation (photo cut-outs, embedded). Opens full screen from a button under the answer on the Live tab when the answer is YES, and from the Make it cold! tab whenever its slider is at 44°F or below |
+| `assets/site.css` | Shared look (colours, fonts, top bar, tabs, buttons). The four tabs sit under the top bar on computers and along the bottom of the screen on phones; every page has the same tab bar, so to rename a tab change `tab_live`, `tab_cold`, `tab_why` or `tab_seen` in `assets/i18n.js` |
 | `animations/` | Three reserve animations (field guide, thermal camera, night silhouette). Not linked from the site; visit `/animations/` to see them |
 | `scripts/update_forecast.py` | Pulls overnight lows (Open-Meteo) and this winter's iNaturalist reports, writes `status.json` and `falls.json`, swaps the preview image, posts to Bluesky on a NO→YES flip |
 | `falls.json` | This winter's fallen-iguana reports for the map: total count, number hidden for privacy, and public points (2-decimal coordinates, date, observation link) |
@@ -43,7 +51,7 @@ Every page loads `assets/site.css`, `assets/i18n.js` and `assets/analytics.js` w
 To keep v1 simple, these are off the live site but kept:
 
 - **Classroom page** and its nav/footer links, and the **Report a fall** nav link: removed from `main`. The full earlier site, including `classroom.html`, is on the `archive/v1-full-site` branch. To bring the classroom back: `git checkout archive/v1-full-site -- classroom.html`, then re-add the nav and footer links.
-- **"Seen one fall?"** iNaturalist band and counter on the home page: still in `index.html`, hidden. Delete the word `hidden` on the `<section ... id="reportBand" hidden>` line to bring it back.
+- **"Seen one fall?"** iNaturalist band and counter: replaced by the "Did you see one fall?" tab (`seen.html`). The old band is on the `archive/v1-full-site` branch.
 - **Earlier lab roster** (lab manager, students, undergraduates, alumni): on the `archive/v1-full-site` branch, in `who.html`.
 
 ## Settings you might change
@@ -172,3 +180,10 @@ and commit the new PNGs. If you redraw the iguana in `index.html`, copy the new 
 ## Upload note
 
 The browser uploader skips the hidden `.github` folder. Create `.github/workflows/update.yml` by hand: Add file → Create new file, type the full path `.github/workflows/update.yml` as the name (the slashes make the folders), and paste in the contents.
+
+## Instagram (@iguanasarefalling)
+
+- The handle is in the footer of every page, on the press page contacts, on the "Share tonight's answer" image (a white tag over the picture) and in its ready-made caption (`share_text_` keys in `assets/i18n.js`, with `#iguanasarefalling`).
+- `seen.html` has a "Post it? Tag us!" card, a "Copy the tags" button, a three-step guide to mentioning the account in a Story, and four downloadable Story stickers.
+- **Gallery:** paste links to tagged posts you like into `assets/instagram.js`. Visitors see them only after pressing "Show posts from Instagram", because Instagram's embeds load content and cookies from Instagram (the site itself stays cookie-free). Until there is a link, the page shows a "Be the first!" card.
+- To redraw the stickers: `pip install resvg-py`, then `cd scripts && python make_stickers.py`.
