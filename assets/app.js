@@ -22,6 +22,8 @@ const keys=[]; /* the Keys are now part of FL */
 const _ph={};
 const $=id=>document.getElementById(id)||_ph[id]||(_ph[id]=document.createElement(id==="iykyk"||id==="lb"?"dialog":"div"));
 const has=id=>!!document.getElementById(id);
+/* On "Make it cold!" the cartoon follows the simulator's slider instead of tonight's forecast */
+const SIM_SCENE=has("simMap")&&has("scenePanel")&&!has("map");
 const level=t=>t<=FALL?"cold":t<=CHILLY?"chilly":"warm";
 const col={cold:"#3d8fd1",chilly:"#e0a325",warm:"#ff7a2f"};
 
@@ -259,7 +261,7 @@ function words(){
 function show(rows,note){
   live=rows;if(note)liveNote=note;drawMap(rows);words();drawSim();
   $("share").hidden=liveNote==="map_sample";
-  const c=shownCity();setScene(sceneTemp(c));
+  const c=shownCity();if(!SIM_SCENE)setScene(sceneTemp(c));
 }
 /* ===== Reported falls (falls.json, written by the daily job) =====
    The counter and the markers come from the same file, so they always agree.
@@ -481,6 +483,7 @@ function drawSim(){
   const st=$("simState");st.className="simstate "+L;st.textContent=window.t("sim_st_"+L);
   $("simWhy").textContent=window.t("sim_why_"+L,{z:deg(FALL),c:deg(CHILLY)});
   $("simIykykRow").hidden=L!=="cold";
+  if(SIM_SCENE)setScene(t);
 }
 $("simT").addEventListener("input",()=>{if(simQueued)return;simQueued=true;requestAnimationFrame(()=>{simQueued=false;drawSim();});});
 $("simT").addEventListener("change",()=>{if(window.track)window.track("sim-"+$("simT").value);});
@@ -548,7 +551,7 @@ $("iykyk").addEventListener("close",()=>{$("iykykFrame").src="about:blank";if(iy
   box.hidden=false;show(0);window.onLangChange(label);
 })();
 
-drawMap(CITIES.map((c,i)=>({...c,min:SAMPLE[i]})));setScene(70,false,true);drawSim();
+drawMap(CITIES.map((c,i)=>({...c,min:SAMPLE[i]})));if(!SIM_SCENE)setScene(70,false,true);drawSim();
 loadFalls().then(load).then(()=>{try{const z=new URLSearchParams(location.search).get("zip");if(z){$("zip").value=z.replace(/\D/g,"").slice(0,5);lookupZip($("zip").value);}}catch(e){}});
 /* ===== "Did you see one fall?" page: copy the tags, and the Instagram gallery ===== */
 (function(){

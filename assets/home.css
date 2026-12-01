@@ -351,3 +351,6 @@ body .simctl.warm input[type=range]{accent-color:var(--hot)}
 .looks figcaption span{color:var(--soft)}
 .looks .cr{font-size:13px}
 @media(max-width:480px){.looks{grid-template-columns:minmax(0,1fr)}.looks img{max-height:260px}}
+/* the animated cartoon in the simulator's side panel ("Make it cold!") */
+.simside .simscene{margin:0 0 10px;border-radius:16px;overflow:hidden}
+.simside .simscene .iykykrow{display:none}

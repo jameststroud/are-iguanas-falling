@@ -9,7 +9,7 @@ From the Stroud Lab at Georgia Tech.
 | File | What it does |
 |---|---|
 | `index.html` | Tab 1, "Live iguana-cast" (the home page): the question, YES/NO answer with a small cartoon iguana, a tracker (cities in the falling zone, last update), ZIP check, share button, and the live map of tonight's lows |
-| `cold.html` | Tab 2, "Make it cold!": the cold-snap simulator (a slider for tonight's low in Miami that moves every place on the map by the same amount) |
+| `cold.html` | Tab 2, "Make it cold!": the cold-snap simulator (a slider for tonight's low in Miami that moves every place on the map by the same amount) and the animated cartoon, which follows the slider: sunglasses when warm, scarf when chilly, falls when it reaches 44°F |
 | `why.html` | Tab 3, "Why do iguanas fall?": the biology, "Are iguanas adapting?", and the photo slideshow |
 | `seen.html` | Tab 4, "Did you see one fall?": what to do if you find one, how to post it on iNaturalist, the Instagram card, Story stickers and the "Seen on Instagram" gallery |
 | `assets/app.js` | The script behind the four tab pages (forecast, maps, cartoon, simulator, ZIP, share image, slideshow, gallery). Every tab page loads it; each page simply lacks the parts it doesn't show |
