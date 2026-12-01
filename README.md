@@ -189,3 +189,7 @@ The browser uploader skips the hidden `.github` folder. Create `.github/workflow
 - To redraw the stickers: `pip install resvg-py`, then `cd scripts && python make_stickers.py`.
 - The Stroud Lab logo (on a small white card) is on every Story sticker, on the link-preview cards (`og-yes.png`, `og-no.png`, made by `scripts/make_og.py`) and on the "Share tonight's answer" image.
 - `assets/inaturalist-logo.png` is iNaturalist's logo, used only to link to iNaturalist from `seen.html`.
+
+## Map outline
+
+The Florida outline on both maps is the U.S. Census Bureau 2010 cartographic boundary (1:500,000; public domain), and Lake Okeechobee is from Natural Earth (1:10m lakes; public domain). Both are projected and simplified once and stored as `FL` and `LAKE` near the top of `assets/app.js`.
