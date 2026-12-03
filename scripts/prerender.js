@@ -125,13 +125,16 @@ for (const page of PAGES) {
 }
 
 // The embeddable widget (embed/index.html) carries its own copy of the strings it needs and
-// of the forecast thresholds in assets/app.js, so it loads one small page and nothing else.
+// of the forecast thresholds and the cartoon iguana in assets/app.js, so it loads one small page and nothing else.
 {
   const page = "embed/index.html", before = fs.readFileSync(page, "utf8");
   const app = fs.readFileSync("assets/app.js", "utf8");
   const grab = (re, what) => { const m = app.match(re); if (!m) throw new Error(`embed: could not find ${what} in assets/app.js`); return m; };
   const [, FALL, CHILLY] = grab(/const FALL=(\d+), CHILLY=(\d+);/, "FALL/CHILLY");
   const STALE_MS = vm.runInNewContext(grab(/const STALE_MS=([\d*]+);/, "STALE_MS")[1]);
+  // the little cartoon iguana (map legend): its colours, outline and drawing function, verbatim
+  const iguana = ["MOOD", "IG_SIL", "SCARF_MINI"].map(n => grab(new RegExp(`const ${n}=.*;\\n`), n)[0]).join("")
+    + grab(/function miniIguana\(x,y,mood,sel\)\{[\s\S]*?\n\}/, "miniIguana()")[0];
   const KEYS = ["q", "yes", "notyet", "no", "why_cold", "why_chilly", "why_warm", "checking", "map_stale", "embed_credit"];
   const strings = {};
   for (const lang of ["en", "es"]) {
@@ -141,7 +144,8 @@ for (const page of PAGES) {
   for (const k of KEYS) if (EN[k] === undefined) throw new Error(`embed: i18n.js has no English "${k}"`);
   const data = JSON.stringify({ FALL: +FALL, CHILLY: +CHILLY, STALE_MS, strings }).replace(/<\//g, "<\\/");
   let html = before
-    .replace(/(<script id="embed-data" type="application\/json">)[\s\S]*?(<\/script>)/, (m, a, b) => a + data + b);
+    .replace(/(<script id="embed-data" type="application\/json">)[\s\S]*?(<\/script>)/, (m, a, b) => a + data + b)
+    .replace(/(\/\*@shared-iguana\*\/)[\s\S]*?(\/\*@end\*\/)/, (m, a, b) => a + "\n" + iguana + "\n" + b);
   // English text for anyone whose browser does not run the script
   html = html.replace(/(<p class="q" id="q">)[^<]*(<\/p>)/, `$1${EN.q}$2`)
     .replace(/(<p class="why" id="why">)[^<]*(<\/p>)/, `$1${EN.checking}$2`)
