@@ -132,6 +132,13 @@ window.I18N = {
     press_dl_iguana: "Iguana, transparent background",
     press_dl_shotyes: "Screenshot, YES night",
     press_dl_shotno: "Screenshot, NO night",
+    /* Cold-snap graphics (assets/press/cold-snap/). TODO(James): no Spanish labels yet, so the Spanish page shows these in English */
+    press_dl_cs_tv_en: "Cold-snap graphic for TV and X, English",
+    press_dl_cs_tv_es: "Cold-snap graphic for TV and X, Spanish",
+    press_dl_cs_feed_en: "Cold-snap graphic for the Instagram feed, English",
+    press_dl_cs_feed_es: "Cold-snap graphic for the Instagram feed, Spanish",
+    press_dl_cs_story_en: "Cold-snap graphic for Instagram Stories, English",
+    press_dl_cs_story_es: "Cold-snap graphic for Instagram Stories, Spanish",
     press_dl_btn: "Download",
 
     /* Footer privacy note (every page) */
