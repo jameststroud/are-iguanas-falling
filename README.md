@@ -32,6 +32,9 @@ From the Stroud Lab at Georgia Tech.
 | `animations/` | Three reserve animations (field guide, thermal camera, night silhouette). Not linked from the site; visit `/animations/` to see them |
 | `scripts/update_forecast.py` | Pulls overnight lows (Open-Meteo) and this winter's iNaturalist reports, writes `status.json` and `falls.json`, swaps the preview image, posts to Bluesky on a NO→YES flip |
 | `falls.json` | This winter's fallen-iguana reports for the map: total count, number hidden for privacy, and public points (2-decimal coordinates, date, observation link) |
+| `scripts/prerender.js` | Copies the English text from `assets/i18n.js` (and the roster and news lists) into the HTML of the six pages, so search engines can read it without running JavaScript. Visitors see no difference: the page scripts write the same text over it, or Spanish |
+| `.github/workflows/prerender.yml` | Runs `prerender.js` and `make_sitemap.js` whenever `assets/i18n.js` or a page changes on `main`, and commits the result |
+| `robots.txt`, `sitemap.xml` | For search engines. `sitemap.xml` is written by `scripts/make_sitemap.js` (the six public pages, each with the date it last changed) |
 | `.github/workflows/update.yml` | Runs that script once a day, at 20:43 UTC (3:43 PM in Florida in winter, 4:43 PM in summer). Change the `cron` line to change the time; run it by hand any time from the Actions tab |
 | `inaturalist-description.md` | Text to paste into the iNaturalist project. Not used by the site |
 | `og-yes.png`, `og-no.png` | 1200×630 link-preview cards (what Bluesky, X, iMessage etc. show) |
@@ -45,6 +48,10 @@ From the Stroud Lab at Georgia Tech.
 ## After editing a shared file
 
 Every page loads `assets/site.css`, `assets/i18n.js` and `assets/analytics.js` with a version number, e.g. `assets/i18n.js?v=20261117a`. Browsers keep these files for about 10 minutes, so after you change one of them, bump the version in all three pages (`index.html`, `who.html`, `press.html`); a search-and-replace of the old `?v=` value is enough. Otherwise visitors can briefly see a new page with an old text file, which shows raw labels like `map_how`.
+
+## Search engines
+
+The text on every page comes from `assets/i18n.js`, but it is also written into each page's HTML, so Google and Bing can read it without running JavaScript. After you edit `assets/i18n.js`, the roster in `who.html` or the news list in `press.html` on `main`, the "Prerender English text" workflow does this for you within a minute or two and commits it. On your own computer: `node scripts/prerender.js`, then `node scripts/make_sitemap.js`.
 
 ## v1 launch (December 2026): what is switched off
 

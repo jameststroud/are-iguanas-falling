@@ -1,0 +1,119 @@
+// Copies the English text into the static HTML, so search engines (and anyone without
+// JavaScript) can read every page without running assets/i18n.js.
+//
+// What it does, for index.html, cold.html, why.html, seen.html, who.html and press.html:
+//  1. Every element with data-i18n="key" gets the English text of that key from
+//     assets/i18n.js, exactly as the page's own script would put it there.
+//     Keys whose text has a {placeholder} are skipped (the page fills those in itself).
+//  2. The lists drawn by a page's own script (lab roster on who.html, "In the news" and
+//     downloads on press.html) are drawn once here, in English, by running that same
+//     script, and the result is written into the page.
+// When a visitor's browser runs the scripts, they replace this text with the same
+// English (or with Spanish), so what visitors see does not change.
+// The live forecast, map, ZIP lookup, simulator, slideshow and Instagram gallery stay dynamic.
+//
+// Run from the repo root after editing assets/i18n.js or a roster/news list:
+//   node scripts/prerender.js          (rewrites the pages)
+//   node scripts/prerender.js --check  (changes nothing; exits 1 if a page is out of date)
+// The "Prerender English text" workflow runs it on every push to main.
+const fs = require("fs");
+const vm = require("vm");
+
+const PAGES = ["index.html", "cold.html", "why.html", "seen.html", "who.html", "press.html"];
+// Elements filled by a page's own inline script: page -> ids
+const SCRIPTED = { "who.html": ["people"], "press.html": ["newsCold", "newsEvo", "files"] };
+
+// A tiny stand-in for the browser, enough for i18n.js and the inline roster/news scripts.
+function sandbox() {
+  const els = {};
+  const el = () => ({ innerHTML: "", textContent: "", hidden: false, dataset: {}, style: {},
+    appendChild() {}, setAttribute() {}, addEventListener() {}, classList: { toggle() {}, add() {}, remove() {} } });
+  const ctx = {
+    console, Date, Intl, String, Array, Object, JSON, Math,
+    localStorage: { getItem: () => "en", setItem() {} },
+    navigator: { language: "en-US" },
+    Image: function () { return el(); },
+    document: {
+      documentElement: {},
+      getElementById: id => (els[id] = els[id] || el()),
+      querySelectorAll: () => [],
+      addEventListener() {}
+    }
+  };
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync("assets/i18n.js", "utf8"), ctx, { filename: "assets/i18n.js" });
+  return { ctx, els };
+}
+
+// Find the end of the element whose opening tag ends at `from`, counting nested
+// elements with the same tag name. Returns the index of its closing tag.
+function closeIndex(html, tag, from) {
+  const re = new RegExp(`<(/?)${tag}(?=[\\s>/])[^>]*>`, "gi");
+  re.lastIndex = from;
+  let depth = 1, m;
+  while ((m = re.exec(html))) {
+    if (m[1]) { if (--depth === 0) return m.index; }
+    else if (!m[0].endsWith("/>")) depth++;
+  }
+  throw new Error(`no closing </${tag}> after offset ${from}`);
+}
+
+// Replace the contents of every element whose opening tag matches `open`
+// (group 1 = tag name, group 2 = key). `content(key)` returns the new inner HTML,
+// or null to leave the element alone. Skips <script> blocks.
+function fill(html, open, content) {
+  const parts = html.split(/(<script\b[\s\S]*?<\/script>)/i);
+  return parts.map((part, i) => {
+    if (i % 2) return part; // a <script> block
+    let out = "", pos = 0, m;
+    open.lastIndex = 0;
+    while ((m = open.exec(part))) {
+      if (m.index < pos) continue; // nested inside an element we already filled
+      const start = m.index + m[0].length, end = closeIndex(part, m[1], start);
+      const inner = content(m[2]);
+      if (inner === null) continue;
+      out += part.slice(pos, start) + inner;
+      pos = end;
+      open.lastIndex = end;
+    }
+    return out + part.slice(pos);
+  }).join("");
+}
+
+const check = process.argv.includes("--check");
+const { ctx: base } = sandbox();
+const EN = base.I18N.en;
+const skipped = new Set(), missing = new Set();
+let stale = [];
+
+for (const page of PAGES) {
+  const before = fs.readFileSync(page, "utf8");
+  let html = fill(before, /<([a-zA-Z][\w-]*)\b[^>]*?\sdata-i18n="([^"]+)"[^>]*>/g, key => {
+    if (!(key in EN)) { missing.add(`${page}: ${key}`); return null; }
+    if (/\{\w+\}/.test(EN[key])) { skipped.add(key); return null; }
+    return EN[key];
+  });
+
+  if (SCRIPTED[page]) {
+    const { ctx, els } = sandbox();
+    const inline = [...before.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+    for (const code of inline) vm.runInContext(code, ctx, { filename: page });
+    for (const id of SCRIPTED[page]) {
+      if (!els[id] || !els[id].innerHTML) throw new Error(`${page}: the script drew nothing into #${id}`);
+      html = fill(html, new RegExp(`<([a-zA-Z][\\w-]*)\\b[^>]*?\\sid="(${id})"[^>]*>`, "g"), () => els[id].innerHTML);
+    }
+  }
+
+  if (html !== before) {
+    stale.push(page);
+    if (!check) fs.writeFileSync(page, html);
+  }
+}
+
+if (skipped.size) console.log("Left to the page script (has {placeholders}):", [...skipped].join(", "));
+if (missing.size) console.log("WARNING: data-i18n keys missing from i18n.js:\n  " + [...missing].join("\n  "));
+if (check) {
+  if (stale.length) { console.log("Out of date: " + stale.join(", ") + ". Run node scripts/prerender.js"); process.exit(1); }
+  console.log("All pages up to date.");
+} else console.log(stale.length ? "Updated: " + stale.join(", ") : "No changes.");

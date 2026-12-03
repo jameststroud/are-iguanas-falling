@@ -1,0 +1,48 @@
+name: Prerender English text
+
+# Search engines read the English text that is written into each page's HTML.
+# When you edit assets/i18n.js (or a page), this copies the new English into the
+# pages and refreshes sitemap.xml, so the HTML never falls behind what visitors see.
+# Same thing by hand: node scripts/prerender.js && node scripts/make_sitemap.js
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/i18n.js"
+      - "*.html"
+      - "scripts/prerender.js"
+      - "scripts/make_sitemap.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # make_sitemap.js reads each page's last-changed date from git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/prerender.js
+      - run: node scripts/make_sitemap.js
+      - name: Commit if anything changed
+        run: |
+          git config user.name "iguana-bot"
+          git config user.email "iguana-bot@users.noreply.github.com"
+          git add index.html cold.html why.html seen.html who.html press.html sitemap.xml
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Prerender English text"
+          for i in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep 5
+          done
+          exit 1
