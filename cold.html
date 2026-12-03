@@ -22,6 +22,45 @@
 <meta name="twitter:title" content="Make it cold! | Are iguanas falling?">
 <meta name="twitter:description" content="Drag the thermometer and watch Florida&#x27;s iguanas fall out of the trees as a cold snap sets in.">
 <meta name="twitter:image" content="https://www.areiguanasfallinginflorida.com/og-image.png?v=07e82a52">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://www.areiguanasfallinginflorida.com/#website",
+   "name": "Are iguanas falling?",
+   "url": "https://www.areiguanasfallinginflorida.com/",
+   "inLanguage": [
+    "en",
+    "es"
+   ],
+   "publisher": {
+    "@id": "https://www.areiguanasfallinginflorida.com/#stroudlab"
+   }
+  },
+  {
+   "@type": "ResearchOrganization",
+   "@id": "https://www.areiguanasfallinginflorida.com/#stroudlab",
+   "name": "Stroud Lab",
+   "url": "https://www.thestroudlab.com",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.areiguanasfallinginflorida.com/assets/stroud-lab-logo.png",
+    "width": 1600,
+    "height": 311
+   },
+   "parentOrganization": {
+    "@type": "CollegeOrUniversity",
+    "name": "Georgia Institute of Technology"
+   },
+   "sameAs": [
+    "https://www.instagram.com/iguanasarefalling/"
+   ]
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261201g">
@@ -29,7 +68,7 @@
 </head>
 <body data-page="cold">
 <nav class="nav" aria-label="Site">
-  <a class="home navlogo" href="https://www.thestroudlab.com" data-i18n-aria="logo_link" aria-label="The Stroud Lab at Georgia Tech, lab website"><img src="assets/stroud-lab-logo.png" alt="" width="1600" height="311"></a>
+  <a class="home navlogo" href="https://www.thestroudlab.com" data-i18n-aria="logo_link" aria-label="The Stroud Lab: Evolutionary Ecology and Global Change Biology at Georgia Tech. Visit the lab website"><img src="assets/stroud-lab-logo.png" alt="The Stroud Lab at Georgia Tech" width="1600" height="311"></a>
   <div class="links" id="navLinks">
     <a href="press.html" class="navpress" data-i18n="nav_press">For journalists</a>
     <a href="who.html" data-i18n="nav_who">Who are we?</a>
@@ -47,7 +86,7 @@
 
 <main class="band sim" id="sim"><div class="wrap">
   <h1 class="pageh" data-i18n="cold_h">Make it cold!</h1>
-  <p class="lead" data-i18n="cold_lead">Drag the thermometer. Every iguana on the map reacts to the temperature where it lives.</p>
+  <p class="lead" data-i18n="cold_lead">Drag the thermometer and watch what a cold snap does to Florida's iguanas. Every iguana on the map reacts to the temperature where it lives.</p>
   <div class="simctl" id="simctl">
     <label for="simT" data-i18n="sim_label">Tonight's low in Miami</label>
     <input id="simT" type="range" min="30" max="85" step="1" value="38">
@@ -56,7 +95,7 @@
   </div>
   <div class="simgrid">
     <div class="simmap">
-      <svg id="simMap" viewBox="-10 0 545 400" role="img" data-i18n-aria="sim_aria" aria-label="Map of Florida with the iguanas reacting to the temperature you chose"></svg>
+      <svg id="simMap" viewBox="-10 0 545 400" role="img" data-i18n-aria="sim_aria" aria-label="Map of Florida showing how the iguanas react to the temperature you chose"></svg>
       <p class="count" id="simCount" aria-live="polite"></p>
     </div>
     <div class="simside" id="simSide">
@@ -151,12 +190,12 @@
   <nav class="footnav" aria-label="Footer">
     <a href="index.html" data-i18n="nav_home">Are iguanas falling?</a>
     <a href="who.html" data-i18n="nav_who">Who are we?</a>
-    <a href="press.html" data-i18n="nav_press">Press</a>
+    <a href="press.html" data-i18n="nav_press">For journalists</a>
     <a href="https://www.thestroudlab.com" data-i18n="link_site">Lab website</a>
     <a class="footig" href="https://www.instagram.com/iguanasarefalling/" rel="noopener" data-i18n-aria="ig_follow_aria" aria-label="Follow @iguanasarefalling on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg><span>@iguanasarefalling</span></a>
   </nav>
-  <p data-i18n="foot1"></p>
-  <p data-i18n="foot2"></p>
+  <p data-i18n="foot1">Forecast: Open-Meteo. Our rule of thumb: an overnight low of 44°F or below means falling iguanas.</p>
+  <p data-i18n="foot2">Not an official weather alert. For those, follow the National Weather Service in Miami.</p>
   <p data-i18n="foot_lab">Stroud Lab, School of Biological Sciences, Georgia Institute of Technology</p>
 </div></footer>
 
