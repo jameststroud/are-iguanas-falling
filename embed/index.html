@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" class="small">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are iguanas falling? Live forecast widget</title>
+<!-- The embeddable widget that other sites show in an <iframe>. Not a page of its own:
+     search engines should send people to the home page instead. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.areiguanasfallinginflorida.com/">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="../assets/fonts/ArchivoBlack-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Same fonts and colours as the site (assets/site.css, assets/home.css), self-hosted so the
+   widget makes no third-party requests. Fonts: Archivo, SIL Open Font License (assets/fonts/OFL.txt). */
+@font-face{font-family:"Archivo Black";src:url(../assets/fonts/ArchivoBlack-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(../assets/fonts/Archivo-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(../assets/fonts/Archivo-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#fff6e0;--ink:#13261d;--soft:#3d5246;--line:#e7dcc0;--leaf:#2f7d32;--ice:#5aa7d8;--notyet:#b86e00}
+body.cold{--bg:#e9f4fb;--line:#c9dfee}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:transparent;color:var(--ink);font:13px/1.35 Archivo,system-ui,sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}
+.w{height:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.main{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0}
+.q,.ans{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}
+.q{font-size:15px;text-wrap:balance}
+.ans{font-size:64px;letter-spacing:-.02em;color:var(--leaf);white-space:nowrap;line-height:1}
+.ans.notyet{color:var(--notyet)}
+body.cold .ans{color:var(--ice)}
+.why{color:var(--soft);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.why b{color:var(--ink)}
+.stale{font-size:11px;color:var(--soft);font-style:italic}
+.cr{font-size:11px;color:var(--soft);border-top:1px solid var(--line);padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr a{text-decoration:underline;text-underline-offset:2px}
+a.main:hover .q,.cr a:hover{color:var(--leaf)}
+/* ?size=wide: a 728x120 leaderboard. The answer sits left, the words right. */
+html.wide .w{padding:10px 16px;gap:4px}
+html.wide .main{flex-direction:row;align-items:center;gap:16px}
+html.wide .ans{font-size:58px;flex:none;max-width:42%}
+html.wide .txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+html.wide .why{-webkit-line-clamp:2}
+html.small .txt{display:contents}
+html.small .main{justify-content:center;gap:8px}html.small .why{font-size:14px}
+html.small .ans{order:1}html.small .why{order:2}html.small .stale{order:3}
+</style>
+</head>
+<body>
+<div class="w">
+  <a class="main" href="https://www.areiguanasfallinginflorida.com/" target="_blank" rel="noopener">
+    <p class="ans" id="ans" aria-live="polite"></p>
+    <div class="txt">
+      <p class="q" id="q">Are iguanas falling out of the trees in Florida?</p>
+      <p class="why" id="why">Checking the forecast…</p>
+      <p class="stale" id="stale" hidden></p>
+    </div>
+  </a>
+  <p class="cr"><a href="https://www.areiguanasfallinginflorida.com/" target="_blank" rel="noopener" id="cr">Live forecast by the Stroud Lab, Georgia Tech</a></p>
+</div>
+<!-- Strings and forecast settings, copied from assets/i18n.js and assets/app.js by
+     scripts/prerender.js. Edit them there, not here. -->
+<script id="embed-data" type="application/json">{"FALL":44,"CHILLY":60,"STALE_MS":93600000,"strings":{"en":{"q":"Are iguanas falling out of the trees in Florida?","yes":"YES.","notyet":"NOT YET.","no":"NO.","why_cold":"<b>{c}<\/b> is forecast to drop to <b>{t}<\/b>. Watch your head under the trees.","why_chilly":"Coldest night ahead: <b>{t}<\/b> in <b>{c}<\/b>. Chilly, sluggish iguanas, but they should hang on.","why_warm":"Coldest night ahead: <b>{t}<\/b> in <b>{c}<\/b>. The iguanas are fine.","checking":"Checking the forecast…","map_stale":"Forecast last updated {d}, so it may be out of date.","nav_home":"Are iguanas falling?","embed_credit":"Live forecast by the Stroud Lab, Georgia Tech"},"es":{"q":"¿Se están cayendo las iguanas de los árboles en Florida?","yes":"SÍ.","notyet":"TODAVÍA NO.","no":"NO.","why_cold":"Se pronostica que <b>{c}<\/b> bajará a <b>{t}<\/b>. Cuidado con la cabeza debajo de los árboles.","why_chilly":"La noche más fría: <b>{t}<\/b> en <b>{c}<\/b>. Iguanas frías y lentas, pero deberían aguantar.","why_warm":"La noche más fría: <b>{t}<\/b> en <b>{c}<\/b>. Las iguanas están bien.","checking":"Consultando el pronóstico…","map_stale":"Pronóstico actualizado por última vez el {d}, así que puede estar desactualizado.","nav_home":"¿Se caen las iguanas?"}}}</script>
+<script>
+{
+/* Options from the address: ?lang=es  ?units=c  ?size=small (300x250, default) or ?size=wide (728x120) */
+const P=new URLSearchParams(location.search);
+const LANG=P.get("lang")==="es"?"es":"en";
+const UNIT=(P.get("units")||"").toLowerCase()==="c"?"C":"F";
+const SIZE=P.get("size")==="wide"?"wide":"small";
+document.documentElement.lang=LANG;document.documentElement.className=SIZE;
+
+const D=JSON.parse(document.getElementById("embed-data").textContent);
+const {FALL,CHILLY,STALE_MS}=D;
+const t=(k,v)=>{let s=(D.strings[LANG]||{})[k]||D.strings.en[k]||"";for(const x in v||{})s=s.split("{"+x+"}").join(v[x]);return s;};
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const deg=f=>Math.round(UNIT==="C"?(f-32)*5/9:f)+"°"+UNIT;
+const level=t=>t<=FALL?"cold":t<=CHILLY?"chilly":"warm";
+
+/* Like load() in assets/app.js, but with no third-party requests: the daily status.json, and if
+   it is more than a day old (a missed daily run), that same forecast with a warning. The home page
+   asks Open-Meteo directly in that case; the widget does not, so other sites' readers never
+   send requests to Open-Meteo (its free tier is for non-commercial use). */
+async function load(){
+  try{const r=await fetch("../status.json");if(!r.ok)throw 0;const j=await r.json();
+    const rows=j.cities.filter(c=>isFinite(c.min));if(!rows.length)throw 0;
+    return {rows,updated:Date.now()-Date.parse(j.updated)<STALE_MS?null:j.updated};}catch(e){}
+  return null;
+}
+
+/* The home page's default answer: the coldest of the forecast cities */
+function render(f){
+  $("q").textContent=t("q");$("cr").textContent=t("embed_credit");
+  const ans=$("ans");
+  if(!f){ans.hidden=true;$("why").textContent=t("nav_home");return;}
+  const c=f.rows.reduce((a,b)=>b.min<a.min?b:a),L=level(Math.round(c.min));
+  document.body.className=L;
+  ans.hidden=false;ans.textContent=t(L==="cold"?"yes":L==="chilly"?"notyet":"no");ans.classList.toggle("notyet",L==="chilly");
+  $("why").innerHTML=t("why_"+L,{c:esc(c.n),t:deg(c.min)});
+  $("stale").hidden=!f.updated;
+  if(f.updated)$("stale").textContent=t("map_stale",{d:new Date(f.updated).toLocaleString(LANG,{weekday:"short",hour:"numeric",minute:"2-digit"})});
+  fit();
+}
+/* keep the big answer on one line */
+function fit(){const a=$("ans");a.style.fontSize="";let fs=parseFloat(getComputedStyle(a).fontSize);
+  while(a.scrollWidth>a.clientWidth+1&&fs>24){fs-=2;a.style.fontSize=fs+"px";}}
+addEventListener("resize",fit);
+if(document.fonts)document.fonts.ready.then(fit);
+
+$("q").textContent=t("q");$("why").textContent=t("checking");$("cr").textContent=t("embed_credit");
+const go=async()=>render(await load());
+go();
+setInterval(go,30*60*1000); /* a page left open overnight keeps up with the daily update */
+}
+</script>
+</body>
+</html>

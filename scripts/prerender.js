@@ -124,6 +124,31 @@ for (const page of PAGES) {
   }
 }
 
+// The embeddable widget (embed/index.html) carries its own copy of the strings it needs and
+// of the forecast thresholds in assets/app.js, so it loads one small page and nothing else.
+{
+  const page = "embed/index.html", before = fs.readFileSync(page, "utf8");
+  const app = fs.readFileSync("assets/app.js", "utf8");
+  const grab = (re, what) => { const m = app.match(re); if (!m) throw new Error(`embed: could not find ${what} in assets/app.js`); return m; };
+  const [, FALL, CHILLY] = grab(/const FALL=(\d+), CHILLY=(\d+);/, "FALL/CHILLY");
+  const STALE_MS = vm.runInNewContext(grab(/const STALE_MS=([\d*]+);/, "STALE_MS")[1]);
+  const KEYS = ["q", "yes", "notyet", "no", "why_cold", "why_chilly", "why_warm", "checking", "map_stale", "nav_home", "embed_credit"];
+  const strings = {};
+  for (const lang of ["en", "es"]) {
+    strings[lang] = {};
+    for (const k of KEYS) if (base.I18N[lang][k] !== undefined) strings[lang][k] = base.I18N[lang][k];
+  }
+  for (const k of KEYS) if (EN[k] === undefined) throw new Error(`embed: i18n.js has no English "${k}"`);
+  const data = JSON.stringify({ FALL: +FALL, CHILLY: +CHILLY, STALE_MS, strings }).replace(/<\//g, "<\\/");
+  let html = before
+    .replace(/(<script id="embed-data" type="application\/json">)[\s\S]*?(<\/script>)/, (m, a, b) => a + data + b);
+  // English text for anyone whose browser does not run the script
+  html = html.replace(/(<p class="q" id="q">)[^<]*(<\/p>)/, `$1${EN.q}$2`)
+    .replace(/(<p class="why" id="why">)[^<]*(<\/p>)/, `$1${EN.checking}$2`)
+    .replace(/(id="cr">)[^<]*(<\/a>)/, `$1${EN.embed_credit}$2`);
+  if (html !== before) { stale.push(page); if (!check) fs.writeFileSync(page, html); }
+}
+
 if (skipped.size) console.log("Left to the page script (has {placeholders}):", [...skipped].join(", "));
 if (missing.size) console.log("WARNING: data-i18n keys missing from i18n.js:\n  " + [...missing].join("\n  "));
 if (check) {

@@ -443,7 +443,10 @@ window.I18N = {
     looks_h: "What a cold-stunned iguana looks like",
     looks_p: "Still and stiff on the ground under a tree, sometimes on its back. This one's body temperature was 6°C (43°F).",
     looks_alt: "A cold-stunned green iguana lying on its back in leaf litter, with a thermometer reading 6.5°C beside it",
-    looks_cr: "Photo: James Stroud"
+    looks_cr: "Photo: James Stroud",
+
+    /* Embeddable widget (embed/index.html). TODO(James): no Spanish yet, so the Spanish widget shows this in English */
+    embed_credit: "Live forecast by the Stroud Lab, Georgia Tech"
   },
 
   es: {
