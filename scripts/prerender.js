@@ -5,7 +5,8 @@
 //  1. Every element with data-i18n="key" gets the English text of that key from
 //     assets/i18n.js, exactly as the page's own script would put it there.
 //     Keys whose text has a {placeholder} are skipped (the page fills those in itself).
-//  2. The lists drawn by a page's own script (lab roster on who.html, "In the news" and
+//  2. alt and aria-label attributes set from data-i18n-alt / data-i18n-aria get their English text.
+//  3. The lists drawn by a page's own script (lab roster on who.html, "In the news" and
 //     downloads on press.html) are drawn once here, in English, by running that same
 //     script, and the result is written into the page.
 // When a visitor's browser runs the scripts, they replace this text with the same
@@ -94,6 +95,16 @@ for (const page of PAGES) {
     if (/\{\w+\}/.test(EN[key])) { skipped.add(key); return null; }
     return EN[key];
   });
+
+  // alt="" and aria-label="" set by i18n.js from data-i18n-alt / data-i18n-aria
+  html = html.split(/(<script\b[\s\S]*?<\/script>)/i).map((part, i) => i % 2 ? part :
+    part.replace(/<[a-zA-Z][\w-]*\b[^>]*\sdata-i18n-(alt|aria)="([^"]+)"[^>]*>/g, (tag, kind, key) => {
+      if (!(key in EN)) { missing.add(`${page}: ${key}`); return tag; }
+      const attr = kind === "alt" ? "alt" : "aria-label";
+      const val = EN[key].replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+      const re = new RegExp(`(\\s${attr}=")[^"]*(")`);
+      return re.test(tag) ? tag.replace(re, `$1${val}$2`) : tag.replace(/\s*\/?>$/, m => ` ${attr}="${val}"${m}`);
+    })).join("");
 
   if (SCRIPTED[page]) {
     const { ctx, els } = sandbox();
