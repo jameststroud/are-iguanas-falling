@@ -132,9 +132,21 @@ for (const page of PAGES) {
   const grab = (re, what) => { const m = app.match(re); if (!m) throw new Error(`embed: could not find ${what} in assets/app.js`); return m; };
   const [, FALL, CHILLY] = grab(/const FALL=(\d+), CHILLY=(\d+);/, "FALL/CHILLY");
   const STALE_MS = vm.runInNewContext(grab(/const STALE_MS=([\d*]+);/, "STALE_MS")[1]);
-  // the little cartoon iguana (map legend): its colours, outline and drawing function, verbatim
-  const iguana = ["MOOD", "IG_SIL", "SCARF_MINI"].map(n => grab(new RegExp(`const ${n}=.*;\\n`), n)[0]).join("")
-    + grab(/function miniIguana\(x,y,mood,sel\)\{[\s\S]*?\n\}/, "miniIguana()")[0];
+  // the cartoon iguana from the scene animation: its markup from index.html, the crest spikes
+  // that app.js draws into it, and its three colour sets from home.css
+  const index = fs.readFileSync("index.html", "utf8"), css = fs.readFileSync("assets/home.css", "utf8");
+  const igStart = index.indexOf('<g class="ig" id="ig">');
+  if (igStart < 0) throw new Error('embed: no <g class="ig" id="ig"> in index.html');
+  const crestCtx = {};
+  vm.runInNewContext(grab(/let d="";for\(.*?\}\n/, "the crest loop")[0] + ";out=d", crestCtx);
+  const iguana = index.slice(igStart, closeIndex(index, "g", igStart + 22) + 4)
+    .replace(/<path id="(crest|crestFrost)"/g, (m, id) => `<path id="${id}" d="${crestCtx.out}"`);
+  const pal = sel => {
+    const m = css.match(new RegExp("^" + sel.replace(/[.:]/g, "\\$&") + "\\{([^}]*)\\}", "m"));
+    if (!m) throw new Error(`embed: no ${sel} rule in home.css`);
+    return m[1].split(";").filter(d => /^\s*--(ig|ig2|belly):/.test(d)).map(d => d.trim()).join(";");
+  };
+  const palette = `.igsvg{${pal(":root")}}body.chilly .igsvg{${pal("body.chilly")}}body.cold .igsvg{${pal("body.cold")}}`;
   const KEYS = ["q", "yes", "notyet", "no", "why_cold", "why_chilly", "why_warm", "checking", "map_stale", "embed_credit"];
   const strings = {};
   for (const lang of ["en", "es"]) {
@@ -145,7 +157,8 @@ for (const page of PAGES) {
   const data = JSON.stringify({ FALL: +FALL, CHILLY: +CHILLY, STALE_MS, strings }).replace(/<\//g, "<\\/");
   let html = before
     .replace(/(<script id="embed-data" type="application\/json">)[\s\S]*?(<\/script>)/, (m, a, b) => a + data + b)
-    .replace(/(\/\*@shared-iguana\*\/)[\s\S]*?(\/\*@end\*\/)/, (m, a, b) => a + "\n" + iguana + "\n" + b);
+    .replace(/(<!--@shared-iguana-->)[\s\S]*?(<!--@end-->)/, (m, a, b) => a + iguana + b)
+    .replace(/(\/\*@shared-palette\*\/)[\s\S]*?(\/\*@end\*\/)/, (m, a, b) => a + palette + b);
   // English text for anyone whose browser does not run the script
   html = html.replace(/(<p class="q" id="q">)[^<]*(<\/p>)/, `$1${EN.q}$2`)
     .replace(/(<p class="why" id="why">)[^<]*(<\/p>)/, `$1${EN.checking}$2`)
