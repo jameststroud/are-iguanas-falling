@@ -246,6 +246,20 @@ def v06_bellyup_ice():
     return svg(inner)
 
 
+def v13_bellyup_ice_saw_one_fall(fs=112, r=404, cy=540, ig_x=515, ig_y=722, ground=848):
+    """#06 with the sticker's "I SAW ONE FALL!" wrapped along the top of the circle."""
+    c = COLD
+    ig = cartoon(c, tail(c, T_BELLY))
+    arc = f'<path id="arc" d="M{540 - r},{cy} A{r},{r} 0 0 1 {540 + r},{cy}"/>'
+    text = (f'<text font-family="Archivo Black" font-size="{fs}" fill="#2d6fa8" letter-spacing="0">'
+            f'<textPath href="#arc" startOffset="50%" text-anchor="middle">I SAW ONE FALL!</textPath></text>')
+    inner = (f'<rect width="{S}" height="{S}" fill="#e9f4fb"/>' + text
+             + flake(250, 560, 46, "#2f7fc0", 11) + flake(360, 470, 24, ICE, 7)
+             + f'<rect y="{ground}" width="{S}" height="400" fill="#2f7fc0"/>'
+             + place(flip(ig), *flip_at(ig_x, ig_y, 3.25), 3.25))
+    return svg(inner, arc)
+
+
 def v07_head_sleep():
     c = WARM
     ig = cartoon(c, tail(c, T_HANG))
@@ -318,6 +332,7 @@ VARIANTS = [
     ("10-fieldguide-branch", v10_fieldguide_branch),
     ("11-silhouette-sunset", v11_silhouette_sunset),
     ("12-word-no", v12_word_no),
+    ("13-bellyup-ice-saw-one-fall", v13_bellyup_ice_saw_one_fall),
 ]
 
 
