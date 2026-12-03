@@ -1,0 +1,5 @@
+# Are iguanas falling? All crawlers welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.areiguanasfallinginflorida.com/sitemap.xml
