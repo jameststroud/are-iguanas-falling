@@ -19,6 +19,8 @@ From the Stroud Lab at Georgia Tech.
 | `assets/stickers/` | Transparent Instagram Story stickers (made by `scripts/make_stickers.py`) |
 | `press.html` | Press & contact page for reporters: media contact and Georgia Tech press office, "In the news" coverage list, pitch, story angles, key facts with citations, bio, downloadable graphics. Linked as "Press & contact" in every footer |
 | `assets/press/` | Press-kit downloads: link cards, square logo, transparent iguana, YES/NO screenshots (and your headshot, once uploaded) |
+| `assets/press/cold-snap/` | Cold-snap graphics for reporters and social media, in English and Spanish: 1920×1080 (TV, X), 1080×1350 (Instagram feed), 1080×1920 (Stories). Listed under Graphics on `press.html` |
+| `scripts/make_graphics.js` | Redraws the cold-snap graphics (and the Instagram profile-picture options in `social/profile-pic/`) from the iguana scene in `index.html`, the site's colours and the fonts in `assets/fonts/`. Dev tool; needs Playwright: `node scripts/make_graphics.js` |
 | `scripts/press_screenshots.js` | Optional dev tool that re-takes the two press screenshots with Playwright |
 | `assets/people/` | Profile photos for "Who are we?": `james_profile.jpg`, `guillermo_profile.jpg`, `taylor_profile.jpg`, `emma_profile.jpg` (see the README in that folder) |
 | `assets/photos/` | Iguana photos for the home page slideshow. Captions, order and credits are in `assets/photos/slides.js`; web-sized copies are made automatically (see the README in that folder) |

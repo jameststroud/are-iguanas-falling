@@ -37,6 +37,7 @@ function sandbox() {
     document: {
       documentElement: {},
       getElementById: id => (els[id] = els[id] || el()),
+      createElement: () => el(),
       querySelectorAll: () => [],
       addEventListener() {}
     }
