@@ -34,6 +34,9 @@ From the Stroud Lab at Georgia Tech.
 | `falls.json` | This winter's fallen-iguana reports for the map: total count, number hidden for privacy, and public points (2-decimal coordinates, date, observation link) |
 | `scripts/prerender.js` | Copies the English text from `assets/i18n.js` (and the roster and news lists) into the HTML of the six pages, so search engines can read it without running JavaScript. Visitors see no difference: the page scripts write the same text over it, or Spanish |
 | `.github/workflows/prerender.yml` | Runs `prerender.js` and `make_sitemap.js` whenever `assets/i18n.js` or a page changes on `main`, and commits the result |
+| `embed/index.html` | The embeddable widget ("Are iguanas falling tonight?" for other sites, in an `<iframe>`): tonight's answer, one line of context and a credit. Its strings and forecast thresholds are copied in from `assets/i18n.js` and `assets/app.js` by `scripts/prerender.js` |
+| `assets/press/embed-snippets.html` | Copy-paste embed code, with live previews, for the press kit |
+| `assets/fonts/` | Archivo and Archivo Black, cut down to Latin letters (woff2), used only by the widget so it loads nothing from Google (SIL Open Font License) |
 | `robots.txt`, `sitemap.xml` | For search engines. `sitemap.xml` is written by `scripts/make_sitemap.js` (the six public pages, each with the date it last changed) |
 | `.github/workflows/update.yml` | Runs that script once a day, at 20:43 UTC (3:43 PM in Florida in winter, 4:43 PM in summer). Change the `cron` line to change the time; run it by hand any time from the Actions tab |
 | `inaturalist-description.md` | Text to paste into the iNaturalist project. Not used by the site |
@@ -52,6 +55,44 @@ Every page loads `assets/site.css`, `assets/i18n.js` and `assets/analytics.js` w
 ## Search engines
 
 The text on every page comes from `assets/i18n.js`, but it is also written into each page's HTML, so Google and Bing can read it without running JavaScript. After you edit `assets/i18n.js`, the roster in `who.html` or the news list in `press.html` on `main`, the "Prerender English text" workflow does this for you within a minute or two and commits it. On your own computer: `node scripts/prerender.js`, then `node scripts/make_sitemap.js`.
+
+## Embeddable widget
+
+TV stations, weather blogs and news sites can show tonight's answer on their own pages. The widget lives at `/embed/` and reads the same `status.json` as the home page, with the same rule (the coldest of the 11 cities; YES at 44°F and below, NOT YET up to 60°F). It sets no cookies, loads no analytics and makes no requests outside this site. If `status.json` is more than a day old it shows that forecast with the "may be out of date" note; unlike the home page, it does not ask Open-Meteo itself, so other sites' readers never send requests there.
+
+Options, added to the `src` address: `size=small` (300×250, the default) or `size=wide` (728×120); `lang=es`; `units=c`. The page has `noindex` and a canonical link to the home page, and is not in `sitemap.xml`, so search engines send people to the real site.
+
+The link under each `<iframe>` is part of the code on purpose: links inside an iframe don't count as links from the host site, but this one does. Live previews of all four are in `assets/press/embed-snippets.html`.
+
+English, 300×250:
+
+```html
+<iframe src="https://www.areiguanasfallinginflorida.com/embed/?size=small" width="300" height="250" style="display:block;border:0;max-width:100%" title="Are iguanas falling? Live forecast" loading="lazy"></iframe>
+<p style="margin:4px 0 0;font-size:14px"><a href="https://www.areiguanasfallinginflorida.com/">Are iguanas falling? Live forecast from the Stroud Lab</a></p>
+```
+
+English, 728×120:
+
+```html
+<iframe src="https://www.areiguanasfallinginflorida.com/embed/?size=wide" width="728" height="120" style="display:block;border:0;max-width:100%" title="Are iguanas falling? Live forecast" loading="lazy"></iframe>
+<p style="margin:4px 0 0;font-size:14px"><a href="https://www.areiguanasfallinginflorida.com/">Are iguanas falling? Live forecast from the Stroud Lab</a></p>
+```
+
+Español, 300×250:
+
+```html
+<iframe src="https://www.areiguanasfallinginflorida.com/embed/?size=small&amp;lang=es" width="300" height="250" style="display:block;border:0;max-width:100%" title="¿Se caen las iguanas?" loading="lazy"></iframe>
+<p style="margin:4px 0 0;font-size:14px"><a href="https://www.areiguanasfallinginflorida.com/">Are iguanas falling? Live forecast from the Stroud Lab</a></p>
+```
+
+Español, 728×120:
+
+```html
+<iframe src="https://www.areiguanasfallinginflorida.com/embed/?size=wide&amp;lang=es" width="728" height="120" style="display:block;border:0;max-width:100%" title="¿Se caen las iguanas?" loading="lazy"></iframe>
+<p style="margin:4px 0 0;font-size:14px"><a href="https://www.areiguanasfallinginflorida.com/">Are iguanas falling? Live forecast from the Stroud Lab</a></p>
+```
+
+The credit line inside the widget (`embed_credit` in `assets/i18n.js`) and the link text under it have no Spanish version yet, so the Spanish widget shows them in English.
 
 ## v1 launch (December 2026): what is switched off
 
