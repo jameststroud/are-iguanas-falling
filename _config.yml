@@ -1,0 +1,7 @@
+# GitHub Pages build settings. Keeps repository-only files off the public site
+# (they are not linked from any page, and a search engine could otherwise index them).
+exclude:
+  - README.md
+  - "**/README.md"
+  - inaturalist-description.md
+  - scripts/
