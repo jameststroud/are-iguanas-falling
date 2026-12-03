@@ -132,7 +132,7 @@ for (const page of PAGES) {
   const grab = (re, what) => { const m = app.match(re); if (!m) throw new Error(`embed: could not find ${what} in assets/app.js`); return m; };
   const [, FALL, CHILLY] = grab(/const FALL=(\d+), CHILLY=(\d+);/, "FALL/CHILLY");
   const STALE_MS = vm.runInNewContext(grab(/const STALE_MS=([\d*]+);/, "STALE_MS")[1]);
-  const KEYS = ["q", "yes", "notyet", "no", "why_cold", "why_chilly", "why_warm", "checking", "map_stale", "nav_home", "embed_credit"];
+  const KEYS = ["q", "yes", "notyet", "no", "why_cold", "why_chilly", "why_warm", "checking", "map_stale", "embed_credit"];
   const strings = {};
   for (const lang of ["en", "es"]) {
     strings[lang] = {};

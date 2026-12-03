@@ -61,7 +61,7 @@ html.small .ans{order:1}html.small .why{order:2}html.small .stale{order:3}
 </div>
 <!-- Strings and forecast settings, copied from assets/i18n.js and assets/app.js by
      scripts/prerender.js. Edit them there, not here. -->
-<script id="embed-data" type="application/json">{"FALL":44,"CHILLY":60,"STALE_MS":93600000,"strings":{"en":{"q":"Are iguanas falling out of the trees in Florida?","yes":"YES.","notyet":"NOT YET.","no":"NO.","why_cold":"<b>{c}<\/b> is forecast to drop to <b>{t}<\/b>. Watch your head under the trees.","why_chilly":"Coldest night ahead: <b>{t}<\/b> in <b>{c}<\/b>. Chilly, sluggish iguanas, but they should hang on.","why_warm":"Coldest night ahead: <b>{t}<\/b> in <b>{c}<\/b>. The iguanas are fine.","checking":"Checking the forecast…","map_stale":"Forecast last updated {d}, so it may be out of date.","nav_home":"Are iguanas falling?","embed_credit":"Live forecast by the Stroud Lab, Georgia Tech"},"es":{"q":"¿Se están cayendo las iguanas de los árboles en Florida?","yes":"SÍ.","notyet":"TODAVÍA NO.","no":"NO.","why_cold":"Se pronostica que <b>{c}<\/b> bajará a <b>{t}<\/b>. Cuidado con la cabeza debajo de los árboles.","why_chilly":"La noche más fría: <b>{t}<\/b> en <b>{c}<\/b>. Iguanas frías y lentas, pero deberían aguantar.","why_warm":"La noche más fría: <b>{t}<\/b> en <b>{c}<\/b>. Las iguanas están bien.","checking":"Consultando el pronóstico…","map_stale":"Pronóstico actualizado por última vez el {d}, así que puede estar desactualizado.","nav_home":"¿Se caen las iguanas?"}}}</script>
+<script id="embed-data" type="application/json">{"FALL":44,"CHILLY":60,"STALE_MS":93600000,"strings":{"en":{"q":"Are iguanas falling out of the trees in Florida?","yes":"YES.","notyet":"NOT YET.","no":"NO.","why_cold":"<b>{c}<\/b> is forecast to drop to <b>{t}<\/b>. Watch your head under the trees.","why_chilly":"Coldest night ahead: <b>{t}<\/b> in <b>{c}<\/b>. Chilly, sluggish iguanas, but they should hang on.","why_warm":"Coldest night ahead: <b>{t}<\/b> in <b>{c}<\/b>. The iguanas are fine.","checking":"Checking the forecast…","map_stale":"Forecast last updated {d}, so it may be out of date.","embed_credit":"Live forecast by the Stroud Lab, Georgia Tech"},"es":{"q":"¿Se están cayendo las iguanas de los árboles en Florida?","yes":"SÍ.","notyet":"TODAVÍA NO.","no":"NO.","why_cold":"Se pronostica que <b>{c}<\/b> bajará a <b>{t}<\/b>. Cuidado con la cabeza debajo de los árboles.","why_chilly":"La noche más fría: <b>{t}<\/b> en <b>{c}<\/b>. Iguanas frías y lentas, pero deberían aguantar.","why_warm":"La noche más fría: <b>{t}<\/b> en <b>{c}<\/b>. Las iguanas están bien.","checking":"Consultando el pronóstico…","map_stale":"Pronóstico actualizado por última vez el {d}, así que puede estar desactualizado."}}}</script>
 <script>
 {
 /* Options from the address: ?lang=es  ?units=c  ?size=small (300x250, default) or ?size=wide (728x120) */
@@ -94,7 +94,8 @@ async function load(){
 function render(f){
   $("q").textContent=t("q");$("cr").textContent=t("embed_credit");
   const ans=$("ans");
-  if(!f){ans.hidden=true;$("why").textContent=t("nav_home");return;}
+  if(!f){ans.hidden=true;$("why").hidden=true;return;} /* no forecast: just the question, linking to the site */
+  $("why").hidden=false;
   const c=f.rows.reduce((a,b)=>b.min<a.min?b:a),L=level(Math.round(c.min));
   document.body.className=L;
   ans.hidden=false;ans.textContent=t(L==="cold"?"yes":L==="chilly"?"notyet":"no");ans.classList.toggle("notyet",L==="chilly");
