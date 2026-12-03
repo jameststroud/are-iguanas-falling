@@ -41,7 +41,7 @@ function sceneInner(tag) {
     .replace(/url\(#([\w-]+)\)/g, `url(#$1-${tag})`);
 }
 const igStart = index.indexOf('<g class="ig" id="ig">');
-const iguanaInner = index.slice(igStart, index.indexOf("</g></g>", igStart) + 8)
+const iguanaInner = index.slice(igStart, index.indexOf("</g></g>", index.indexOf('<g class="scarf">', igStart)) + 8)
   .replace(/<path id="(crest|crestFrost)"/g, (m, id) => `<path d="${crestCtx.out}"`)
   .replace(/ id="ig"/, "");
 
@@ -149,16 +149,16 @@ function coldSnap(w, h, lang) {
 function iguanaSvg(cls, palette, transform, viewBox) {
   return `<svg class="${cls}" viewBox="${viewBox}" style="${pal(palette)}" aria-hidden="true"><g transform="${transform}">${iguanaInner}</g></svg>`;
 }
-const HEAD_VB = "28 -60 120 120"; // the head end of the iguana, centred
+const HEAD_VB = "30 -55 110 110"; // the head and dewlap, about 70% of the circle
 const PROFILE = {
   // 1: head and dewlap with the sunglasses, NO-night green on sunny sky blue (the favicon's colours)
-  "1-shades": { bg: "#8fd3ef", svg: iguanaSvg("warm", HOME, "", "26 -52 116 104") },
+  "1-shades": { bg: "#8fd3ef", svg: iguanaSvg("warm", HOME, "", HEAD_VB) },
   // 2: the icy-blue frozen iguana's head on the night sky
-  "2-frozen": { bg: HOME.sky2, svg: iguanaSvg("cold", COLD, "", "26 -52 116 104") },
+  "2-frozen": { bg: HOME.sky2, svg: iguanaSvg("cold", COLD, "", HEAD_VB) },
   // 3: head in the red NOT YET scarf, on the warm cream background
-  "3-scarf": { bg: C.bg, svg: iguanaSvg("chilly", CHILLY, "", "26 -52 116 104") },
-  // 4: the whole iguana, belly-up and frozen, curled into the circle by the night-scene sky
-  "4-whole": { bg: COLD.sky2, svg: iguanaSvg("cold", COLD, "rotate(-35 -60 0)", "-205 -150 290 290") },
+  "3-scarf": { bg: C.bg, svg: iguanaSvg("chilly", CHILLY, "", HEAD_VB) },
+  // 4: the frozen head flipped belly-up, as in the site's YES fall, on the night sky
+  "4-fallen": { bg: COLD.sky2, svg: iguanaSvg("cold", COLD, "rotate(180 85 0)", HEAD_VB) },
 };
 function profile(p, circle) {
   return `${HEAD}.wrap{position:absolute;inset:0;background:${p.bg};${circle ? "border-radius:50%" : ""}}
