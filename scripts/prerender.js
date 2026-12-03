@@ -117,6 +117,8 @@ for (const page of PAGES) {
   }
 
   if (html !== before) {
+    // The page's readable text changed: move the Article's dateModified (why.html) to today
+    html = html.replace(/("dateModified": ")[^"]*(")/, `$1${new Date().toISOString().slice(0, 10)}$2`);
     stale.push(page);
     if (!check) fs.writeFileSync(page, html);
   }
