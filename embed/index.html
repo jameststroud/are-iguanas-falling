@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="small">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are iguanas falling? Live forecast widget</title>
+<!-- The embeddable widget that other sites show in an <iframe>. Not a page of its own:
+     search engines should send people to the home page instead. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.areiguanasfallinginflorida.com/">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="../assets/fonts/ArchivoBlack-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Same fonts and colours as the site (assets/site.css, assets/home.css), self-hosted so the
+   widget makes no third-party requests. Fonts: Archivo, SIL Open Font License (assets/fonts/OFL.txt). */
+@font-face{font-family:"Archivo Black";src:url(../assets/fonts/ArchivoBlack-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(../assets/fonts/Archivo-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(../assets/fonts/Archivo-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#fff6e0;--ink:#13261d;--soft:#3d5246;--line:#e7dcc0;--leaf:#2f7d32;--ice:#5aa7d8;--notyet:#b86e00}
+body.cold{--bg:#e9f4fb;--line:#c9dfee}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:transparent;color:var(--ink);font:13px/1.35 Archivo,system-ui,sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}
+.w{height:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:11px 14px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.main{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0}
+.q,.ans{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}
+.q{font-size:15px;text-wrap:balance}
+.ans{font-size:64px;letter-spacing:-.02em;color:var(--leaf);white-space:nowrap;line-height:1}
+.ans.notyet{color:var(--notyet)}
+/* The cartoon iguana from the animation on the Live and Make it cold! tabs, in the final pose of each
+   answer (see "iguana motion" in assets/home.css): sunglasses for NO, scarf for NOT YET, icy blue,
+   frosty and belly-up for YES. Still, not animated. Its colours come from home.css via prerender.js. */
+.ansrow{display:flex;min-width:0}
+.ansrow .ans{flex:1 1 auto;min-width:0}
+.igsvg{flex:none;overflow:visible}
+html.small .igsvg{order:4;margin-top:2px}
+html.wide .igsvg{order:1}
+html.wide .ansrow{order:0}html.wide .txt{order:2}
+.igsvg .unflip,.igsvg .shades,.igsvg .spark,.igsvg .mouth,.igsvg .puff,.igsvg .scarf,.igsvg .frost,.igsvg .brow{opacity:0}
+.igsvg .ice{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
+body.warm .igsvg .shades{opacity:1}
+body.chilly .igsvg .scarf{opacity:1}body.chilly .igsvg .brow{opacity:.8}
+body.cold .igsvg .frost,body.cold .igsvg .brow{opacity:1}body.cold .igsvg .ice{transform:none}
+/*@shared-palette*/.igsvg{--ig:#6fb53a;--ig2:#3d7a22;--belly:#c4df82}body.chilly .igsvg{--ig:#7fae55;--ig2:#456f30;--belly:#cbdc9f}body.cold .igsvg{--ig:#86b8d8;--ig2:#3a6a8e;--belly:#e2f2fc}/*@end*/
+body.cold .ans{color:var(--ice)}
+.why{color:var(--soft)}
+/* nothing shrinks or gets cut off: fit() below makes room by shrinking the iguana instead */
+.main>*,.txt>*{flex-shrink:0}
+.why b{color:var(--ink)}
+.stale{font-size:11px;color:var(--soft);font-style:italic}
+.cr{font-size:11px;color:var(--soft);border-top:1px solid var(--line);padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr a{text-decoration:underline;text-underline-offset:2px}
+a.main:hover .q,.cr a:hover{color:var(--leaf)}
+/* ?size=wide: a 728x120 leaderboard. The answer sits left, the words right. */
+html.wide .w{padding:10px 16px;gap:4px}
+html.wide .main{flex-direction:row;align-items:center;gap:16px}
+html.wide .ans{font-size:58px}
+html.wide .ansrow{flex:none;max-width:36%}
+html.wide .txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+html.wide .txt{flex:1 1 0}
+html.small .txt{display:contents}
+html.small .main{justify-content:center;gap:4px}html.small .ans{font-size:54px}
+html.small .ansrow{order:1}html.small .why{order:2}html.small .stale{order:3}
+</style>
+</head>
+<body>
+<div class="w">
+  <a class="main" href="https://www.areiguanasfallinginflorida.com/" target="_blank" rel="noopener">
+    <div class="ansrow"><p class="ans" id="ans" aria-live="polite"></p></div>
+    <svg class="igsvg" id="igsvg" hidden viewBox="-250 -40 390 100" aria-hidden="true"><g id="igpose"><!--@shared-iguana--><g class="ig" id="ig"><g class="shake">
+            <g class="tail">
+              <path d="M-50,-12 C-110,-12 -170,-4 -235,22 C-240,26 -236,30 -230,28 C-170,10 -110,12 -50,14 Z" fill="var(--ig)"/>
+              <g stroke="var(--ig2)" stroke-width="5" stroke-linecap="round"><path d="M-82,-11 L-84,13"/><path d="M-112,-8 L-114,12"/><path d="M-142,-4 L-144,12"/><path d="M-172,3 L-174,14"/><path d="M-200,11 L-201,19"/></g>
+            </g>
+            <path d="M-30,18 C-36,26 -44,30 -54,30 M-30,18 C-30,28 -34,32 -40,34" stroke="var(--ig2)" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M40,16 C44,26 50,30 60,30 M40,16 C40,26 38,32 34,34" stroke="var(--ig2)" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <ellipse cx="0" cy="0" rx="66" ry="21" fill="var(--ig)"/>
+            <ellipse cx="2" cy="10" rx="56" ry="9" fill="var(--belly)"/>
+            <path id="crest" d="M-52,-12.413320285516885L-48,-21.913320285516885L-44,-12.413320285516885ZM-43,-14.941501197057988L-39,-25.56650119705799L-35,-14.941501197057988ZM-34,-16.70519439943518L-30,-28.45519439943518L-26,-16.70519439943518ZM-25,-17.908623904859017L-21,-30.783623904859017L-17,-17.908623904859017ZM-16,-18.649975486748303L-12,-32.6499754867483L-8,-18.649975486748303ZM-7,-18.978294567843367L-3,-34.10329456784336L1,-18.978294567843367ZM2,-18.913043104742705L6,-35.163043104742705L10,-18.913043104742705ZM11,-18.4504541362818L15,-35.8254541362818L19,-18.4504541362818ZM20,-17.562360553195596L24,-35.062360553195596L28,-17.562360553195596ZM29,-16.186533479473212L33,-32.56153347947321L37,-16.186533479473212ZM38,-14.199173532637271L42,-29.44917353263727L46,-14.199173532637271ZM47,-11.329501859961264L51,-25.454501859961262L55,-11.329501859961264ZM56,-6.748553599461152L60,-19.748553599461154L64,-6.748553599461152Z" fill="var(--ig2)"/>
+            <g class="frost"><path id="crestFrost" d="M-52,-12.413320285516885L-48,-21.913320285516885L-44,-12.413320285516885ZM-43,-14.941501197057988L-39,-25.56650119705799L-35,-14.941501197057988ZM-34,-16.70519439943518L-30,-28.45519439943518L-26,-16.70519439943518ZM-25,-17.908623904859017L-21,-30.783623904859017L-17,-17.908623904859017ZM-16,-18.649975486748303L-12,-32.6499754867483L-8,-18.649975486748303ZM-7,-18.978294567843367L-3,-34.10329456784336L1,-18.978294567843367ZM2,-18.913043104742705L6,-35.163043104742705L10,-18.913043104742705ZM11,-18.4504541362818L15,-35.8254541362818L19,-18.4504541362818ZM20,-17.562360553195596L24,-35.062360553195596L28,-17.562360553195596ZM29,-16.186533479473212L33,-32.56153347947321L37,-16.186533479473212ZM38,-14.199173532637271L42,-29.44917353263727L46,-14.199173532637271ZM47,-11.329501859961264L51,-25.454501859961262L55,-11.329501859961264ZM56,-6.748553599461152L60,-19.748553599461154L64,-6.748553599461152Z" fill="#fff" opacity=".85"/><path d="M-56,-10 C-30,-22 30,-24 60,-12" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5" fill="none"/><path d="M-60,-8 C-120,-10 -170,-2 -220,18" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6" fill="none"/></g>
+            <g class="ice" fill="#eef9ff" stroke="#8fbfdc" stroke-width=".8"><path d="M-28,19 L-25,31 L-22,19Z"/><path d="M-6,21 L-2,35 L2,21Z"/><path d="M20,20 L23,30 L26,20Z"/><path d="M47,15 L50,24 L53,14Z"/><path d="M-118,9 L-115,19 L-112,8Z"/><path d="M-170,9 L-167,17 L-164,8Z"/></g>
+            <g class="unflip"><text class="brrr" x="78" y="-46" font-family="'Archivo Black',Archivo,sans-serif" font-size="17" fill="#fff" stroke="#3a6a8e" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">BRRR!</text></g>
+            <g class="head">
+              <g class="zzz unflip"><text x="96" y="-38" font-size="15">z</text><text x="102" y="-58" font-size="19">z</text><text x="110" y="-82" font-size="24">Z</text></g>
+              <path class="dew" d="M64,10 C70,32 88,36 98,12 Z" fill="var(--belly)" stroke="var(--ig2)" stroke-width="1.5"/>
+              <path d="M50,-15 C76,-26 102,-22 114,-9 C121,-2 118,7 108,9 C90,12 70,14 50,14 Z" fill="var(--ig)"/>
+              <circle cx="72" cy="5" r="7" fill="var(--belly)" stroke="var(--ig2)" stroke-width="1.5"/>
+              <circle cx="93" cy="-10" r="4.5" fill="#2b1a0e"/><circle cx="94.5" cy="-11.5" r="1.4" fill="#fff"/>
+              <path class="lid" d="M88,-12 C90,-16 97,-16 99,-12 C97,-8 90,-8 88,-12Z" fill="var(--ig2)"/>
+              <path d="M112,-4 L117,-3" stroke="var(--ig2)" stroke-width="2" stroke-linecap="round"/>
+              <path class="brow" d="M86,-18 Q92,-23 100,-19" stroke="var(--ig2)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <g class="frost"><path d="M58,-17 C80,-25 100,-22 110,-12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4" fill="none"/></g>
+              <g class="ice" fill="#eef9ff" stroke="#8fbfdc" stroke-width=".8"><path d="M101,9 L104,19 L107,8Z"/></g>
+              <g class="mouth">
+                <path d="M98,4 L117,2 L117,9 L99,10 Z" fill="#5a1620"/>
+                <path d="M99,4 L117,2 L117,3 L115.5,6 L114,2.6 L112,6.2 L110,2.9 L108,6.4 L106,3.2 L104,6.6 L102,3.5 L100.5,6.6 Z" fill="#fff"/>
+                <g class="jaw"><path d="M99,10 L117,8.5 C116,12 110,13 100,13 Z" fill="var(--ig)"/>
+                  <path d="M100,10 L101.5,6.8 L103,9.8 L105,6.6 L107,9.6 L109,6.4 L111,9.3 L113,6.2 L115,9 L116.5,6 L117,8.6 Z" fill="#fff"/></g>
+              </g>
+              <g fill="#fff"><circle class="puff p1" cx="125" cy="-4" r="5"/><circle class="puff p2" cx="125" cy="-4" r="4"/><circle class="puff p3" cx="125" cy="-4" r="5"/></g>
+              <g class="shades"><g class="sh">
+                <path d="M64,-13 L81,-17" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+                <rect x="79" y="-20" width="41" height="4" rx="2" fill="#111"/>
+                <path d="M80,-17 H103 V-12 C103,-6 99,-3 93,-3 C86,-3 80,-7 80,-12 Z" fill="#141414"/>
+                <path d="M106,-17 H119 V-13 C119,-8 117,-5 113,-5 C109,-5 106,-8 106,-13 Z" fill="#141414"/>
+                <path d="M102,-15 Q104.5,-17 107,-15" stroke="#111" stroke-width="2.5" fill="none"/>
+                <path d="M85,-15 L90,-15 L85,-6 L82,-6 Z" fill="#fff" opacity=".35"/><path d="M109,-15 L112,-15 L109,-9 L107,-9 Z" fill="#fff" opacity=".35"/>
+              </g></g>
+              <path class="spark" d="M124,-28 L126,-23 L131,-21 L126,-19 L124,-14 L122,-19 L117,-21 L122,-23 Z" fill="#fff" stroke="#ffd54a" stroke-width="1"/>
+            </g>
+            <g class="scarf">
+              <g class="scarftails">
+                <path d="M50,10 C46,22 50,32 44,44 L54,46 C58,34 56,22 60,12 Z" fill="#c93a3a" stroke="#a12f2f" stroke-width="1"/>
+                <path d="M58,12 C62,24 67,31 66,43 L75,41 C74,29 70,20 64,10 Z" fill="#b53030" stroke="#8f2626" stroke-width="1"/>
+                <path d="M47,24 L57,25 M46,34 L56,36 M61,25 L70,23 M64,34 L73,32" stroke="#f4e6c8" stroke-width="3" fill="none"/>
+                <path d="M45,45 l-1,5 M48,46 l0,5 M51,46 l1,5 M54,47 l1,4 M67,43 l0,5 M70,43 l1,5 M73,42 l1,5" stroke="#c93a3a" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <path d="M43,-18 C50,-22 58,-22 65,-18 L67,15 C59,19 50,19 42,15 Z" fill="#d64545" stroke="#a12f2f" stroke-width="1.2"/>
+              <path d="M43,-7 C51,-9 58,-9 66,-7 M43,5 C51,7 58,7 66,5" stroke="#f4e6c8" stroke-width="3.4" fill="none"/>
+              <path d="M47,-14 l2,2 l2,-2 M55,-14 l2,2 l2,-2 M47,-1 l2,2 l2,-2 M55,-1 l2,2 l2,-2 M47,10 l2,2 l2,-2 M55,10 l2,2 l2,-2" stroke="#a12f2f" stroke-width="1" fill="none"/>
+              <ellipse cx="58" cy="13" rx="6.5" ry="5" fill="#c93a3a" stroke="#a12f2f" stroke-width="1.2"/>
+            </g>
+          </g></g><!--@end--></g></svg>
+    <div class="txt">
+      <p class="q" id="q">Are iguanas falling out of the trees in Florida?</p>
+      <p class="why" id="why">Checking the forecast…</p>
+      <p class="stale" id="stale" hidden></p>
+    </div>
+  </a>
+  <p class="cr"><a href="https://www.areiguanasfallinginflorida.com/" target="_blank" rel="noopener" id="cr">Live forecast by the Stroud Lab, Georgia Tech</a></p>
+</div>
+<!-- Strings and forecast settings, copied from assets/i18n.js and assets/app.js by
+     scripts/prerender.js. Edit them there, not here. -->
+<script id="embed-data" type="application/json">{"FALL":44,"CHILLY":60,"STALE_MS":93600000,"strings":{"en":{"q":"Are iguanas falling out of the trees in Florida?","yes":"YES.","notyet":"NOT YET.","no":"NO.","why_cold":"<b>{c}<\/b> is forecast to drop to <b>{t}<\/b>. Watch your head under the trees.","why_chilly":"Coldest night ahead: <b>{t}<\/b> in <b>{c}<\/b>. Chilly, sluggish iguanas, but they should hang on.","why_warm":"Coldest night ahead: <b>{t}<\/b> in <b>{c}<\/b>. The iguanas are fine.","checking":"Checking the forecast…","map_stale":"Forecast last updated {d}, so it may be out of date.","embed_credit":"Live forecast by the Stroud Lab, Georgia Tech"},"es":{"q":"¿Se están cayendo las iguanas de los árboles en Florida?","yes":"SÍ.","notyet":"TODAVÍA NO.","no":"NO.","why_cold":"Se pronostica que <b>{c}<\/b> bajará a <b>{t}<\/b>. Cuidado con la cabeza debajo de los árboles.","why_chilly":"La noche más fría: <b>{t}<\/b> en <b>{c}<\/b>. Iguanas frías y lentas, pero deberían aguantar.","why_warm":"La noche más fría: <b>{t}<\/b> en <b>{c}<\/b>. Las iguanas están bien.","checking":"Consultando el pronóstico…","map_stale":"Pronóstico actualizado por última vez el {d}, así que puede estar desactualizado."}}}</script>
+<script>
+{
+/* Options from the address: ?lang=es  ?units=c  ?size=small (300x250, default) or ?size=wide (728x120) */
+const P=new URLSearchParams(location.search);
+const LANG=P.get("lang")==="es"?"es":"en";
+const UNIT=(P.get("units")||"").toLowerCase()==="c"?"C":"F";
+const SIZE=P.get("size")==="wide"?"wide":"small";
+document.documentElement.lang=LANG;document.documentElement.className=SIZE;
+
+const D=JSON.parse(document.getElementById("embed-data").textContent);
+const {FALL,CHILLY,STALE_MS}=D;
+const t=(k,v)=>{let s=(D.strings[LANG]||{})[k]||D.strings.en[k]||"";for(const x in v||{})s=s.split("{"+x+"}").join(v[x]);return s;};
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const deg=f=>Math.round(UNIT==="C"?(f-32)*5/9:f)+"°"+UNIT;
+const level=t=>t<=FALL?"cold":t<=CHILLY?"chilly":"warm";
+
+/* Like load() in assets/app.js, but with no third-party requests: the daily status.json, and if
+   it is more than a day old (a missed daily run), that same forecast with a warning. The home page
+   asks Open-Meteo directly in that case; the widget does not, so other sites' readers never
+   send requests to Open-Meteo (its free tier is for non-commercial use). */
+async function load(){
+  try{const r=await fetch("../status.json");if(!r.ok)throw 0;const j=await r.json();
+    const rows=j.cities.filter(c=>isFinite(c.min));if(!rows.length)throw 0;
+    return {rows,updated:Date.now()-Date.parse(j.updated)<STALE_MS?null:j.updated};}catch(e){}
+  return null;
+}
+
+/* The home page's default answer: the coldest of the forecast cities */
+function render(f){
+  $("q").textContent=t("q");$("cr").textContent=t("embed_credit");
+  const ans=$("ans");
+  if(!f){shown=false;ans.hidden=true;$("igsvg").setAttribute("hidden","");$("why").hidden=true;return;} /* no forecast: just the question, linking to the site */
+  $("why").hidden=false;
+  const c=f.rows.reduce((a,b)=>b.min<a.min?b:a),L=level(Math.round(c.min));
+  document.body.className=L;
+  ans.hidden=false;ans.textContent=t(L==="cold"?"yes":L==="chilly"?"notyet":"no");ans.classList.toggle("notyet",L==="chilly");
+  shown=true;
+  $("igpose").setAttribute("transform",L==="cold"?"rotate(180 -55 10)":""); /* YES: belly-up */
+  $("why").innerHTML=t("why_"+L,{c:esc(c.n),t:deg(c.min)});
+  $("stale").hidden=!f.updated;
+  if(f.updated)$("stale").textContent=t("map_stale",{d:new Date(f.updated).toLocaleString(LANG,{weekday:"short",hour:"numeric",minute:"2-digit"})});
+  fit();
+}
+/* keep the big answer on one line, then shrink the iguana (never below 110px wide) until
+   everything fits in the box, e.g. when the "may be out of date" line is showing */
+const IGW={small:226,wide:180};let shown=false; /* the iguana shows once a forecast is in */
+function outside(){const m=document.querySelector(".main").getBoundingClientRect();
+  return [...document.querySelectorAll(".main .q,.main .ansrow,.main .why,.main .stale,.main .igsvg")].some(e=>{
+    if(!e.getClientRects().length)return false;const r=e.getBoundingClientRect();
+    return r.top<m.top-1||r.bottom>m.bottom+1||r.right>m.right+1;});}
+function fit(){const a=$("ans");a.style.fontSize="";let fs=parseFloat(getComputedStyle(a).fontSize);
+  while(a.scrollWidth>a.clientWidth+1&&fs>24){fs-=2;a.style.fontSize=fs+"px";}
+  const ig=$("igsvg");let w=IGW[SIZE];const set=()=>{ig.style.width=w+"px";ig.style.height=Math.round(w*100/390)+"px";};
+  if(!shown)return;ig.removeAttribute("hidden");set();while(outside()&&w>110){w-=8;set();}
+  if(outside())ig.setAttribute("hidden",""); /* last resort: the words matter more than the picture */
+}
+addEventListener("resize",fit);
+if(document.fonts)document.fonts.ready.then(fit);
+
+$("q").textContent=t("q");$("why").textContent=t("checking");$("cr").textContent=t("embed_credit");
+const go=async()=>render(await load());
+go();
+setInterval(go,30*60*1000); /* a page left open overnight keeps up with the daily update */
+}
+</script>
+</body>
+</html>
