@@ -83,15 +83,21 @@
 <link rel="stylesheet" href="assets/site.css?v=20261201g">
 <style>
 /* Same sign-painter voice as the home page; the people are the picture here. */
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 /* "Who are we?" stays on one line: its size follows the width of its column (cqi), up to 104px */
-.hero>div:first-child{container-type:inline-size}
+.whomain{container-type:inline-size}
 .hero h1{font-size:min(104px,13.6cqi);white-space:nowrap;color:var(--leaf);margin-bottom:18px}
 html[lang=es] .hero h1{font-size:min(104px,10cqi)}
 .hero .lede{font-size:clamp(19px,2vw,23px);line-height:1.45;margin:0 0 16px;max-width:52ch}
 .hero p{max-width:62ch;margin:0 0 14px}
 /* the cold-snap story under the header: one readable column */
-.story p{max-width:66ch;margin:0 0 14px}.story h2{margin-top:34px}.story h2:first-child{margin-top:0}
+.story{margin-top:40px}.story p{max-width:66ch;margin:0 0 14px}.story h2{margin-top:34px}.story h2:first-child{margin-top:0}
+/* right column: James's large photo with his roster entry under it, then the rest of the lab stacked */
+.whoside{display:flex;flex-direction:column;gap:18px;min-width:0}
+.jtsinfo{padding:0 16px 16px;border-top:1px solid var(--line);margin:0 0 0;padding-top:12px}
+.jtsinfo h3{margin:2px 0 2px;font-size:19px}.jtsinfo .role{font-weight:600;color:var(--soft);font-size:15px;margin:0 0 8px}
+.jtsinfo .bio{margin:0;font-size:15px;line-height:1.5}.jtsinfo .bio.more{margin-top:8px}.jtsinfo .bio.more a{font-weight:700;color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
+.labstack h2{margin:16px 0 14px}.whoside .people{grid-template-columns:minmax(0,1fr)}
 .jts{margin:0;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
 .jts img{display:block;width:100%;height:auto;aspect-ratio:1400/1085;object-fit:cover}
 .jts figcaption{padding:12px 16px 14px;font-size:16px;line-height:1.45}
@@ -116,7 +122,10 @@ html[lang=es] .hero h1{font-size:min(104px,10cqi)}
 .sub-h{font-family:"Archivo Black",sans-serif;font-size:20px;margin:34px 0 0}
 .alumni{margin:10px 0 0;color:var(--soft)}
 .links{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:820px){.hero,.themes{grid-template-columns:minmax(0,1fr)}.jts{max-width:560px}}
+@media(max-width:820px){.hero,.themes{grid-template-columns:minmax(0,1fr)}.jts{max-width:560px}
+  /* phones: intro, James's photo, the story, then the rest of the lab */
+  .hero{display:flex;flex-direction:column;gap:0}.whomain,.whoside{display:contents}
+  .intro{order:1}.jts{order:2;margin-top:8px}.story{order:3}.labstack{order:4;margin-top:34px}}
 </style>
 </head>
 <body>
@@ -137,19 +146,14 @@ html[lang=es] .hero h1{font-size:min(104px,10cqi)}
 </div></nav>
 
 <header class="band"><div class="wrap hero">
-  <div>
+  <div class="whomain">
+   <div class="intro">
     <a class="lablogo wholo" href="https://www.thestroudlab.com" data-i18n-aria="logo_link" aria-label="The Stroud Lab: Evolutionary Ecology and Global Change Biology at Georgia Tech. Visit the lab website"><img src="assets/stroud-lab-logo.png" alt="The Stroud Lab at Georgia Tech" width="1600" height="311"></a>
     <h1 data-i18n="who_title">Who are we?</h1>
     <p class="lede" data-i18n="who_lede">We are the <a href="https://www.thestroudlab.com/">Stroud Lab</a>, a group of evolutionary ecologists in the School of Biological Sciences at Georgia Tech. We study how lizards evolve in the wild. Our research on Florida's cold snaps has been featured in <a href="https://www.scientificamerican.com/article/its-so-cold-in-florida-that-iguanas-might-rain-from-the-skies/">Scientific American</a>, <a href="https://www.washingtonpost.com/weather/2022/01/28/florida-cold-temperatures-frost-iguanas/">The Washington Post</a>, and <a href="https://www.sciencenews.org/article/cold-lizards-falling-trees-cold-tolerance-climate-change">Science News</a>.</p>
     <p data-i18n="who_p1">Behavior and ecology are the processes; the staggering diversity of life across space and through time is the pattern. Our goal is to connect the two, by measuring ecological and evolutionary change as it happens in real populations.</p>
-  </div>
-  <figure class="jts">
-    <img src="assets/people/web/james_hero.jpg" width="1400" height="1085" data-i18n-alt="who_photo_alt" alt="James Stroud smiling and holding a large green iguana" onerror="this.onerror=null;this.src='assets/people/james_profile.jpg'">
-    <figcaption data-i18n="who_photo_cap"><b>Dr. James T. Stroud</b>, <a href="https://biosciences.gatech.edu/people/james-stroud">Assistant Professor at Georgia Tech</a>, studies the thermal biology of lizards.</figcaption>
-  </figure>
-</div></header>
-
-<section class="band story" style="padding-top:0"><div class="wrap">
+   </div>
+   <div class="story">
   <h2 data-i18n="who_why_h">Why iguanas?</h2>
   <p data-i18n="who_why_p1">If you've spent a winter in South Florida, you may have seen it yourself: the morning after one of those rare nights when the temperature dips below 44°F (7°C), a big green iguana lying stiff in a driveway or under a palm tree. It looks dead, but often it isn't. It's just colder than an iguana's body was ever built to be.</p>
   <p data-i18n="who_why_p2">Green iguanas are tropical lizards. They come from an area stretching from southern Mexico to Brazil, where it stays warm all year and there is no such thing as winter. For millions of years, iguanas there never had to survive a cold night… and then they arrived in Florida.</p>
@@ -160,18 +164,20 @@ html[lang=es] .hero h1{font-size:min(104px,10cqi)}
   <h2 data-i18n="who_hood_h">What does this mean for your neighborhood?</h2>
   <p data-i18n="who_hood_p1">Right now, cold is the main thing keeping green iguanas in the southern part of the state. <a href="index.html">Our homepage map</a> shows our best estimate of where that line sits today. If iguanas are adapting to colder nights, that line could creep north, bringing these non-native lizards to towns that have never had to deal with them. Knowing whether that can happen, and how fast, helps all of us plan for where iguanas will show up next.</p>
   <p data-i18n="who_hood_p2">So the next time you find a frozen iguana under your palm tree, take a closer look. You're seeing one of nature's experiments in progress, and the results will help us understand where iguanas will live in Florida's future.</p>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2 data-i18n="people_h">The lab</h2>
-  <div class="people" id="people">
-   <article class="person">
-     <div class="av">JT<img src="assets/people/web/james_profile.jpg" data-o="assets/people/james_profile.jpg" alt="James T. Stroud, Ph.D." onerror="if(this.dataset.o){this.src=this.dataset.o;this.dataset.o=''}else{this.remove()}"></div>
-     <div><h3>James T. Stroud, Ph.D.</h3>
+</div>
+  </div>
+  <aside class="whoside">
+  <figure class="jts">
+    <img src="assets/people/web/james_hero.jpg" width="1400" height="1085" data-i18n-alt="who_photo_alt" alt="James Stroud smiling and holding a large green iguana" onerror="this.onerror=null;this.src='assets/people/james_profile.jpg'">
+    <figcaption data-i18n="who_photo_cap"><b>Dr. James T. Stroud</b>, <a href="https://biosciences.gatech.edu/people/james-stroud">Assistant Professor at Georgia Tech</a>, studies the thermal biology of lizards.</figcaption>
+    <div class="jtsinfo" id="jamesInfo"><h3>James T. Stroud, Ph.D.</h3>
      <p class="role">Principal Investigator</p>
      <p class="bio">Evolutionary ecologist and Assistant Professor in the School of Biological Sciences at Georgia Tech. Founded the Lizard Island study in 2015, now one of the world's longest-running active studies of its kind!</p>
      <p class="bio more"><a href="https://www.thestroudlab.com/research/lizard-island/">Read more about Lizard Island →</a></p></div>
-   </article>
+  </figure>
+  <div class="labstack">
+  <h2 data-i18n="people_h">The lab</h2>
+  <div class="people" id="people">
    <article class="person">
      <div class="av">GG<img src="assets/people/web/guillermo_profile.jpg" data-o="assets/people/guillermo_profile.jpg" alt="Guillermo Garcia-Costoya, Ph.D." onerror="if(this.dataset.o){this.src=this.dataset.o;this.dataset.o=''}else{this.remove()}"></div>
      <div><h3>Guillermo Garcia-Costoya, Ph.D.</h3>
@@ -192,8 +198,18 @@ html[lang=es] .hero h1{font-size:min(104px,10cqi)}
      <p class="role">PhD Student<br>Biology · Simons Foundation Graduate Fellow</p>
      <p class="bio">Studies how Florida lizards respond physiologically to extreme cold stress.</p>
      </div>
+   </article>
+   <article class="person">
+     <div class="av">JS<img src="assets/people/web/jon_profile.jpg" data-o="assets/people/jon_profile.jpg" alt="Jon Suh" onerror="if(this.dataset.o){this.src=this.dataset.o;this.dataset.o=''}else{this.remove()}"></div>
+     <div><h3>Jon Suh</h3>
+     <p class="role">Research Technician</p>
+     
+     </div>
    </article></div>
-</div></section>
+</div>
+  </aside>
+</div></header>
+
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2 data-i18n="themes_h">What we study</h2>
@@ -261,7 +277,8 @@ const PEOPLE=[
        es:"Estudia cómo responden genéticamente los lagartos de Florida al estrés por frío extremo."}},
  {name:"Emma Glenn",role:"r_phd",photo:"assets/people/emma_profile.jpg",extra:"Biology · Simons Foundation Graduate Fellow",
   bio:{en:"Studies how Florida lizards respond physiologically to extreme cold stress.",
-       es:"Estudia cómo responden fisiológicamente los lagartos de Florida al estrés por frío extremo."}}
+       es:"Estudia cómo responden fisiológicamente los lagartos de Florida al estrés por frío extremo."}},
+ {name:"Jon Suh",role:"r_tech",photo:"assets/people/jon_profile.jpg"}
 ];
 /* ===== END OF ROSTER ===== */
 
@@ -269,7 +286,13 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const initials=n=>n.replace(/,.*$/,"").replace(/\(.*?\)/g,"").split(/\s+/).filter(Boolean).map(w=>w[0]).filter(c=>/[A-Z]/.test(c)).slice(0,2).join("");
 function render(){
   const L=window.getLang();
-  document.getElementById("people").innerHTML=PEOPLE.filter(p=>p.role!=="r_ug").map(p=>`
+  // the PI's entry goes under the large photo at the top of the page; everyone else is in the stack below it
+  const pi=PEOPLE.find(p=>p.role==="r_pi");
+  document.getElementById("jamesInfo").innerHTML=pi?`<h3>${esc(pi.name)}</h3>
+     <p class="role">${esc(window.t(pi.role))}${pi.extra?`<br>${esc(pi.extra)}`:""}</p>
+     ${pi.bio?`<p class="bio">${esc(pi.bio[L]||pi.bio.en)}</p>`:""}
+     ${pi.more?`<p class="bio more"><a href="${esc(pi.more.url)}">${esc(pi.more[L]||pi.more.en)} →</a></p>`:""}`:"";
+  document.getElementById("people").innerHTML=PEOPLE.filter(p=>p.role!=="r_ug"&&p!==pi).map(p=>`
    <article class="person">
      <div class="av">${esc(initials(p.name))}${p.photo?`<img src="${esc(p.photo.replace("assets/people/","assets/people/web/"))}" data-o="${esc(p.photo)}" alt="${esc(p.name)}" onerror="if(this.dataset.o){this.src=this.dataset.o;this.dataset.o=''}else{this.remove()}">`:""}</div>
      <div><h3>${esc(p.name)}</h3>

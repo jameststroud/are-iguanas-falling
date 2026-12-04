@@ -76,6 +76,7 @@ window.I18N = {
     r_manager: "Lab Manager",
     r_postdoc: "Postdoctoral Fellow",
     r_phd: "PhD Student",
+    r_tech: "Research Technician",
     r_ms: "Master's Researcher",
     r_ug: "Undergraduate Researcher",
     r_incoming: "Incoming PhD Student",
