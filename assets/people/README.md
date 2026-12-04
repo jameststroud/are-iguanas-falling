@@ -8,6 +8,7 @@ Upload each photo to this folder with exactly this name. It appears on the page 
 | Guillermo Garcia-Costoya | `guillermo_profile.jpg` |
 | Taylor Cooper | `taylor_profile.jpg` |
 | Emma Glenn | `emma_profile.jpg` |
+| Jon Suh | `jon_profile.jpg` |
 
 Tips: square crop, face centred, about 600 × 600 pixels, JPEG, under 300 KB. Names are case-sensitive (`james_profile.jpg`, not `James_Profile.JPG`).
 
