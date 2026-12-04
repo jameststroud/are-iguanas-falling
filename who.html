@@ -84,7 +84,10 @@
 <style>
 /* Same sign-painter voice as the home page; the people are the picture here. */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(48px,8vw,104px);color:var(--leaf);margin-bottom:18px}
+/* "Who are we?" stays on one line: its size follows the width of its column (cqi), up to 104px */
+.hero>div:first-child{container-type:inline-size}
+.hero h1{font-size:min(104px,13.6cqi);white-space:nowrap;color:var(--leaf);margin-bottom:18px}
+html[lang=es] .hero h1{font-size:min(104px,10cqi)}
 .hero .lede{font-size:clamp(19px,2vw,23px);line-height:1.45;margin:0 0 16px;max-width:52ch}
 .hero p{max-width:62ch;margin:0 0 14px}
 .jts{margin:0;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
@@ -135,13 +138,13 @@
   <div>
     <a class="lablogo wholo" href="https://www.thestroudlab.com" data-i18n-aria="logo_link" aria-label="The Stroud Lab: Evolutionary Ecology and Global Change Biology at Georgia Tech. Visit the lab website"><img src="assets/stroud-lab-logo.png" alt="The Stroud Lab at Georgia Tech" width="1600" height="311"></a>
     <h1 data-i18n="who_title">Who are we?</h1>
-    <p class="lede" data-i18n="who_lede">We are the Stroud Lab, a group of evolutionary ecologists in the School of Biological Sciences at Georgia Tech. We study how lizards evolve in the wild.</p>
+    <p class="lede" data-i18n="who_lede">We are <a href="https://www.thestroudlab.com/">the Stroud Lab</a>, a group of evolutionary ecologists in the School of Biological Sciences at Georgia Tech. We study how lizards evolve in the wild.</p>
     <p data-i18n="who_p1">Behavior and ecology are the processes; the staggering diversity of life across space and through time is the pattern. Our goal is to connect the two, by measuring ecological and evolutionary change as it happens in real populations.</p>
     <p data-i18n="who_p2">Why iguanas? Introduced species are natural experiments, letting us watch tropical animals meet environments they never evolved in, at temporal and spatial scales that would otherwise be impossible for us to establish experimentally. A Florida cold snap is one of those experiments, and it runs every winter.</p>
   </div>
   <figure class="jts">
     <img src="assets/people/web/james_hero.jpg" width="1400" height="1085" data-i18n-alt="who_photo_alt" alt="James Stroud smiling and holding a large green iguana" onerror="this.onerror=null;this.src='assets/people/james_profile.jpg'">
-    <figcaption data-i18n="who_photo_cap"><b>Dr. James T. Stroud</b>, Assistant Professor at Georgia Tech, studies the thermal biology of lizards.</figcaption>
+    <figcaption data-i18n="who_photo_cap"><b>Dr. James T. Stroud</b>, <a href="https://biosciences.gatech.edu/people/james-stroud">Assistant Professor at Georgia Tech</a>, studies the thermal biology of lizards.</figcaption>
   </figure>
 </div></header>
 
@@ -183,15 +186,15 @@
   <div class="themes">
     <div class="theme">
       <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 38 C14 10 34 10 42 38"/><path d="M24 14 V38"/><circle cx="24" cy="14" r="3"/></svg>
-      <h3 data-i18n="th1_h">Natural selection in the wild</h3><p data-i18n="th1_p">We measure selection directly in the field, mostly on Anolis lizards in the southeastern US, the Caribbean, and Central and South America. Our flagship is Lizard Island, a long-term, multi-species study in Miami running since 2015.</p>
+      <h3 data-i18n="th1_h">Natural selection in the wild</h3><p data-i18n="th1_p">We measure selection directly in the field, mostly on Anolis lizards in the southeastern US, the Caribbean, and Central and South America. Our flagship is <a href="https://www.thestroudlab.com/research/lizard-island/">Lizard Island</a>, a long-term, multi-species study in Miami running since 2015.</p>
     </div>
     <div class="theme">
       <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M20 30 V8 a4 4 0 0 1 8 0 V30"/><circle cx="24" cy="36" r="7"/><path d="M34 12 h6 M34 20 h6"/></svg>
-      <h3 data-i18n="th2_h">Thermal physiology and climate</h3><p data-i18n="th2_p">How do tropical lizards cope with cold they were never built for? From cold-stunned iguanas to green anoles spread from Cuba to Tennessee, we ask how thermal limits evolve, and how fast.</p>
+      <h3 data-i18n="th2_h">Thermal physiology and climate</h3><p data-i18n="th2_p">How do tropical lizards cope with cold they were never built for? From <a href="https://www.thestroudlab.com/research/cold-snaps/">cold-stunned iguanas</a> to green anoles spread from Cuba to Tennessee, we ask how thermal limits evolve, and how fast.</p>
     </div>
     <div class="theme">
       <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="12" y="16" width="24" height="16" rx="3"/><path d="M18 16 V10 M30 16 V10 M8 24 h4 M36 24 h4"/><circle cx="24" cy="24" r="3"/></svg>
-      <h3 data-i18n="th3_h">New tools for field biology</h3><p data-i18n="th3_p">With engineers and computer scientists at Georgia Tech we build wearable "lizard backpack" sensors that record behavior in the wild, and machine-learning tools for measuring lizards at scale.</p>
+      <h3 data-i18n="th3_h">New tools for field biology</h3><p data-i18n="th3_p">With engineers and computer scientists at Georgia Tech we build wearable <a href="https://www.thestroudlab.com/research/lizard-backpacks/">"lizard backpack" sensors</a> that record behavior in the wild, and machine-learning tools for measuring lizards at scale.</p>
     </div>
   </div>
 </div></section>
@@ -218,7 +221,7 @@
   <p data-i18n="foot_lab">Stroud Lab, School of Biological Sciences, Georgia Institute of Technology</p>
 </div></footer>
 
-<script src="assets/i18n.js?v=20261203a"></script>
+<script src="assets/i18n.js?v=20261204a"></script>
 <script src="assets/analytics.js?v=20261201g"></script>
 <script src="assets/nav.js?v=20261201g"></script>
 <script>

@@ -46,17 +46,17 @@ window.I18N = {
     foot2: "Not an official weather alert. For those, follow the National Weather Service in Miami.",
 
     who_title: "Who are we?",
-    who_lede: "We are the Stroud Lab, a group of evolutionary ecologists in the School of Biological Sciences at Georgia Tech. We study how lizards evolve in the wild.",
+    who_lede: "We are <a href=\"https://www.thestroudlab.com/\">the Stroud Lab</a>, a group of evolutionary ecologists in the School of Biological Sciences at Georgia Tech. We study how lizards evolve in the wild.",
     who_p1: "Behavior and ecology are the processes; the staggering diversity of life across space and through time is the pattern. Our goal is to connect the two, by measuring ecological and evolutionary change as it happens in real populations.",
     who_p2: "Why iguanas? Introduced species are natural experiments, letting us watch tropical animals meet environments they never evolved in, at temporal and spatial scales that would otherwise be impossible for us to establish experimentally. A Florida cold snap is one of those experiments, and it runs every winter.",
     themes_h: "What we study",
     th1_h: "Natural selection in the wild",
-    th1_p: "We measure selection directly in the field, mostly on Anolis lizards in the southeastern US, the Caribbean, and Central and South America. Our flagship is Lizard Island, a long-term, multi-species study in Miami running since 2015.",
+    th1_p: "We measure selection directly in the field, mostly on Anolis lizards in the southeastern US, the Caribbean, and Central and South America. Our flagship is <a href=\"https://www.thestroudlab.com/research/lizard-island/\">Lizard Island</a>, a long-term, multi-species study in Miami running since 2015.",
     th2_h: "Thermal physiology and climate",
     /* TODO(James): confirm the "Cuba to Tennessee" wording (Spanish th2_p too). */
-    th2_p: "How do tropical lizards cope with cold they were never built for? From cold-stunned iguanas to green anoles spread from Cuba to Tennessee, we ask how thermal limits evolve, and how fast.",
+    th2_p: "How do tropical lizards cope with cold they were never built for? From <a href=\"https://www.thestroudlab.com/research/cold-snaps/\">cold-stunned iguanas</a> to green anoles spread from Cuba to Tennessee, we ask how thermal limits evolve, and how fast.",
     th3_h: "New tools for field biology",
-    th3_p: "With engineers and computer scientists at Georgia Tech we build wearable \"lizard backpack\" sensors that record behavior in the wild, and machine-learning tools for measuring lizards at scale.",
+    th3_p: "With engineers and computer scientists at Georgia Tech we build wearable <a href=\"https://www.thestroudlab.com/research/lizard-backpacks/\">\"lizard backpack\" sensors</a> that record behavior in the wild, and machine-learning tools for measuring lizards at scale.",
     people_h: "The lab",
     alumni_h: "Lab alumni",
     links_h: "More from the lab",
@@ -365,7 +365,7 @@ window.I18N = {
     ss_thumbs: "All photos",
 
     /* Who page: photo of James */
-    who_photo_cap: "<b>Dr. James T. Stroud</b>, Assistant Professor at Georgia Tech, studies the thermal biology of lizards.",
+    who_photo_cap: "<b>Dr. James T. Stroud</b>, <a href=\"https://biosciences.gatech.edu/people/james-stroud\">Assistant Professor at Georgia Tech</a>, studies the thermal biology of lizards.",
     who_photo_alt: "James Stroud smiling and holding a large green iguana",
 
     /* Cold-snap simulator, tracker and the °F/°C switch (Dec 2026) */
@@ -500,16 +500,16 @@ window.I18N = {
     foot2: "No es una alerta oficial. Para eso, sigue al Servicio Meteorológico Nacional en Miami.",
 
     who_title: "¿Quiénes somos?",
-    who_lede: "Somos el Stroud Lab, un grupo de ecólogos evolutivos en la Escuela de Ciencias Biológicas de Georgia Tech. Estudiamos cómo evolucionan los lagartos en la naturaleza.",
+    who_lede: "Somos el <a href=\"https://www.thestroudlab.com/\">Stroud Lab</a>, un grupo de ecólogos evolutivos en la Escuela de Ciencias Biológicas de Georgia Tech. Estudiamos cómo evolucionan los lagartos en la naturaleza.",
     who_p1: "El comportamiento y la ecología son los procesos; la asombrosa diversidad de la vida a través del espacio y del tiempo es el patrón. Nuestra meta es conectar los dos, midiendo el cambio ecológico y evolutivo mientras ocurre en poblaciones reales.",
     who_p2: "¿Por qué iguanas? Las especies introducidas son experimentos naturales: nos dejan ver a animales tropicales enfrentarse a ambientes en los que nunca evolucionaron, a escalas de tiempo y espacio que nunca podríamos montar como experimento. Una ola de frío en Florida es uno de esos experimentos, y se repite cada invierno.",
     themes_h: "Qué estudiamos",
     th1_h: "Selección natural en la naturaleza",
-    th1_p: "Medimos la selección directamente en el campo, sobre todo en lagartos Anolis del sureste de EE. UU., el Caribe, y Centro y Sudamérica. Nuestro proyecto principal es Lizard Island, un estudio de largo plazo con varias especies en Miami, en marcha desde 2015.",
+    th1_p: "Medimos la selección directamente en el campo, sobre todo en lagartos Anolis del sureste de EE. UU., el Caribe, y Centro y Sudamérica. Nuestro proyecto principal es <a href=\"https://www.thestroudlab.com/research/lizard-island/\">Lizard Island</a>, un estudio de largo plazo con varias especies en Miami, en marcha desde 2015.",
     th2_h: "Fisiología térmica y clima",
-    th2_p: "¿Cómo enfrentan los lagartos tropicales un frío para el que nunca fueron hechos? Desde iguanas paralizadas por el frío hasta anolis verdes de Cuba a Tennessee, investigamos cómo evolucionan los límites térmicos, y qué tan rápido.",
+    th2_p: "¿Cómo enfrentan los lagartos tropicales un frío para el que nunca fueron hechos? Desde <a href=\"https://www.thestroudlab.com/research/cold-snaps/\">iguanas paralizadas por el frío</a> hasta anolis verdes de Cuba a Tennessee, investigamos cómo evolucionan los límites térmicos, y qué tan rápido.",
     th3_h: "Nuevas herramientas para la biología de campo",
-    th3_p: "Con ingenieros y científicos de la computación de Georgia Tech construimos sensores tipo \"mochila para lagartos\" que registran su comportamiento en la naturaleza, y herramientas de aprendizaje automático para medir lagartos a gran escala.",
+    th3_p: "Con ingenieros y científicos de la computación de Georgia Tech construimos <a href=\"https://www.thestroudlab.com/research/lizard-backpacks/\">sensores tipo \"mochila para lagartos\"</a> que registran su comportamiento en la naturaleza, y herramientas de aprendizaje automático para medir lagartos a gran escala.",
     people_h: "El laboratorio",
     alumni_h: "Exmiembros",
     links_h: "Más del laboratorio",
@@ -811,7 +811,7 @@ window.I18N = {
     ss_thumbs: "Todas las fotos",
 
     /* Who page: photo of James */
-    who_photo_cap: "<b>El Dr. James T. Stroud</b>, profesor asistente en Georgia Tech, estudia la biología térmica de los lagartos.",
+    who_photo_cap: "<b>El Dr. James T. Stroud</b>, <a href=\"https://biosciences.gatech.edu/people/james-stroud\">profesor asistente en Georgia Tech</a>, estudia la biología térmica de los lagartos.",
     who_photo_alt: "James Stroud sonriendo mientras sostiene una iguana verde grande",
 
     /* Cold-snap simulator, tracker and the °F/°C switch (Dec 2026) */
