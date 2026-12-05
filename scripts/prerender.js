@@ -22,7 +22,7 @@ const vm = require("vm");
 
 const PAGES = ["index.html", "cold.html", "why.html", "seen.html", "who.html", "press.html"];
 // Elements filled by a page's own inline script: page -> ids
-const SCRIPTED = { "who.html": ["people"], "press.html": ["newsCold", "newsEvo", "files"] };
+const SCRIPTED = { "who.html": ["people", "jamesInfo"], "press.html": ["newsCold", "newsEvo", "files"] };
 
 // A tiny stand-in for the browser, enough for i18n.js and the inline roster/news scripts.
 function sandbox() {

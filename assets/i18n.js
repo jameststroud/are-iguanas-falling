@@ -76,6 +76,7 @@ window.I18N = {
     r_manager: "Lab Manager",
     r_postdoc: "Postdoctoral Fellow",
     r_phd: "PhD Student",
+    r_tech: "Research Technician",
     r_ms: "Master's Researcher",
     r_ug: "Undergraduate Researcher",
     r_incoming: "Incoming PhD Student",
@@ -379,7 +380,6 @@ window.I18N = {
     ss_thumbs: "All photos",
 
     /* Who page: photo of James */
-    who_photo_cap: "<b>Dr. James T. Stroud</b>, <a href=\"https://biosciences.gatech.edu/people/james-stroud\">Assistant Professor at Georgia Tech</a>, studies the thermal biology of lizards.",
     who_photo_alt: "James Stroud smiling and holding a large green iguana",
 
     /* Cold-snap simulator, tracker and the °F/°C switch (Dec 2026) */
@@ -543,6 +543,7 @@ window.I18N = {
     r_manager: "Gerente del laboratorio",
     r_postdoc: "Investigador posdoctoral",
     r_phd: "Estudiante de doctorado",
+    r_tech: "Científico investigador",
     r_ms: "Investigador de maestría",
     r_ug: "Investigador de pregrado",
     r_incoming: "Futuro estudiante de doctorado",
@@ -839,7 +840,6 @@ window.I18N = {
     ss_thumbs: "Todas las fotos",
 
     /* Who page: photo of James */
-    who_photo_cap: "<b>El Dr. James T. Stroud</b>, <a href=\"https://biosciences.gatech.edu/people/james-stroud\">profesor asistente en Georgia Tech</a>, estudia la biología térmica de los lagartos.",
     who_photo_alt: "James Stroud sonriendo mientras sostiene una iguana verde grande",
 
     /* Cold-snap simulator, tracker and the °F/°C switch (Dec 2026) */
