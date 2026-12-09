@@ -20,6 +20,7 @@ window.I18N = {
     map_stale: "Forecast last updated {d}, so it may be out of date.",
     map_aria: "Map of Florida with forecast overnight lows",
     scene_title: "A green iguana on a tree branch",
+    scene_live: "Live scene!",
 
     whatif: "What if? Drag the thermometer",
     coldfront: "Send a cold front",
@@ -489,6 +490,7 @@ window.I18N = {
     map_stale: "Pronóstico actualizado por última vez el {d}, así que puede estar desactualizado.",
     map_aria: "Mapa de Florida con las temperaturas mínimas pronosticadas",
     scene_title: "Una iguana verde en la rama de un árbol",
+    scene_live: "¡Escena en vivo!",
 
     whatif: "¿Y si…? Mueve el termómetro",
     coldfront: "Envía un frente frío",

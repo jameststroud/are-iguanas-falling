@@ -56,6 +56,20 @@ function setScene(t,replay,quiet){
     lastAns=kind;}
   lastLevel=L;
 }
+/* Daylight or night sky in the cartoon, following the real sun over central Florida
+   (solar elevation above -0.833 degrees = sun is up). Checked every minute. */
+function sunUp(now){
+  const rad=Math.PI/180,lat=27.8,lon=-81.7,d=now/864e5-10957.5; /* days since J2000 */
+  const g=(357.529+0.98560028*d)*rad,q=280.459+0.98564736*d;
+  const L=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*rad,e=(23.439-0.00000036*d)*rad;
+  const dec=Math.asin(Math.sin(e)*Math.sin(L));
+  const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L));
+  const ha=((280.46061837+360.98564736629*d+lon)*rad)-ra;
+  const alt=Math.asin(Math.sin(lat*rad)*Math.sin(dec)+Math.cos(lat*rad)*Math.cos(dec)*Math.cos(ha));
+  return alt/rad>-0.833;
+}
+function setDaylight(){document.body.classList.toggle("day",sunUp(Date.now()));}
+setDaylight();setInterval(setDaylight,60000);
 /* ===== Temperature map =====
    Land is coloured by the forecast overnight low, interpolated (inverse-distance weighting
    in map space) between the daily job's forecast grid in status.json, or between the
@@ -337,9 +351,10 @@ async function load(){
 /* ===== Share tonight's answer =====
    Always shares the real forecast (live), never the what-if slider value. */
 const SITE="https://www.areiguanasfallinginflorida.com/";
-const PAL={warm:{"--sky1":"#33507a","--sky2":"#0b1a33","--ground":"#35553a","--ig":"#6fb53a","--ig2":"#3d7a22","--belly":"#c4df82"},
-           chilly:{"--sky1":"#33507a","--sky2":"#0b1a33","--ground":"#35553a","--ig":"#7fae55","--ig2":"#456f30","--belly":"#cbdc9f"},
-           cold:{"--sky1":"#4a6c96","--sky2":"#0f2340","--ground":"#6f8c86","--ig":"#86b8d8","--ig2":"#3a6a8e","--belly":"#e2f2fc"}};
+/* The shared picture is always the daytime scene (same colours as body.day in home.css) */
+const PAL={warm:{"--sky1":"#cdeefc","--sky2":"#4aa3df","--ground":"#5f9a45","--ig":"#6fb53a","--ig2":"#3d7a22","--belly":"#c4df82"},
+           chilly:{"--sky1":"#cdeefc","--sky2":"#4aa3df","--ground":"#5f9a45","--ig":"#7fae55","--ig2":"#456f30","--belly":"#cbdc9f"},
+           cold:{"--sky1":"#c4d3df","--sky2":"#7590ab","--ground":"#93ada6","--ig":"#86b8d8","--ig2":"#3a6a8e","--belly":"#e2f2fc"}};
 function realAnswer(){
   if(!live||liveNote==="map_sample")return null;
   const c=shownCity();const t=Math.round(c.min);
@@ -353,10 +368,15 @@ function sceneImage(yes,t){
   const ig=svg.querySelector("#ig");ig.removeAttribute("class");
   ig.setAttribute("transform",yes?`translate(-14,229) rotate(180 ${cx} ${cy})`:"");
   svg.querySelector(".lid").setAttribute("opacity",1);
-  svg.querySelector(".zzz").setAttribute("opacity",yes?0:1);
+  svg.querySelector(".zzz").setAttribute("opacity",0); /* daytime: the iguana on the branch is awake */
+  const gz=svg.querySelector(".groundz");gz.setAttribute("opacity",yes?1:0); /* a fallen one is cold-stunned, "asleep" */
+  gz.setAttribute("fill","#e8eefc");gz.setAttribute("font-family","'Archivo Black',sans-serif");
+  gz.querySelectorAll("text").forEach(e=>{e.setAttribute("stroke","#2a5d86");e.setAttribute("stroke-width",3);e.setAttribute("paint-order","stroke");});
   svg.querySelector(".flake").setAttribute("opacity",yes?1:0);
   svg.querySelector(".sun").setAttribute("opacity",1);
   svg.querySelector("#cam").removeAttribute("id");
+  svg.querySelectorAll(".moon,.stars").forEach(e=>e.remove()); /* daytime picture: sun, no moon or stars */
+
   const vis=(sel,on)=>svg.querySelectorAll(sel).forEach(e=>e.setAttribute("opacity",on?1:0));
   vis(".shades",mood==="warm");vis(".scarf",mood==="chilly");vis(".frost,.ice",yes);vis(".brow",mood!=="warm");vis(".mouth,.puff,.brrr,.spark",false);
   svg.setAttribute("width",600);svg.setAttribute("height",480);

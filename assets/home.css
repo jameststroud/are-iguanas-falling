@@ -136,6 +136,30 @@ body.cold .zzz{opacity:0}
 .zzz text:nth-child(2){animation-delay:.5s}.zzz text:nth-child(3){animation-delay:1s}
 @keyframes zz{0%,100%{opacity:.25;transform:translateY(4px)}50%{opacity:1;transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.zzz text{animation:none}}
+/* Daytime (body.day, set from the real sun over Florida): blue sky, sun instead of moon, no stars */
+.daysun{display:none}
+body.day.warm,body.day.chilly{--sky1:#cdeefc;--sky2:#4aa3df;--ground:#5f9a45}
+body.day.cold{--sky1:#c4d3df;--sky2:#7590ab;--ground:#93ada6}
+body.day .daysun{display:inline}
+body.day .moon,body.day .stars{display:none}
+body.day .zzz text{stroke:#2a5d86;stroke-width:3px;paint-order:stroke}
+/* By day the iguana on the branch is awake: no Zs */
+body.day .zzz{opacity:0}
+/* A fallen, cold-stunned iguana "sleeps" on the ground, day or night: Zs rise from its head once it lands */
+.groundz{font-family:"Archivo Black",sans-serif;fill:#e8eefc;opacity:0;transition:opacity .6s}
+.groundz text{stroke:#2a5d86;stroke-width:3px;paint-order:stroke;animation:zz 3s ease-in-out infinite}
+.groundz text:nth-child(2){animation-delay:.5s}.groundz text:nth-child(3){animation-delay:1s}
+body.cold .groundz{opacity:1}
+body.cold.seq-yes .groundz{animation:zzzIn .6s 7.7s both}
+@keyframes zzzIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.groundz text{animation:none}body.cold.seq-yes .groundz{animation:none}}
+/* "Live scene!" label across the top of the cartoon */
+#scenePanel{position:relative}
+.livetag{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,0,0,.55);color:#fff;font-weight:700;font-size:13px;line-height:1;padding:5px 10px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.livetag i{width:8px;height:8px;border-radius:50%;background:#ff4a3d;animation:livepulse 1.6s ease-in-out infinite}
+@keyframes livepulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.livetag i{animation:none}}
 .sun{transition:opacity 1s}.flake{opacity:0;transition:opacity 1s}
 .ig path,.ig ellipse{transition:fill 1.2s}
 #cam{transform-box:view-box;transform-origin:380px 180px}
