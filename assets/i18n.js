@@ -947,6 +947,7 @@ window.I18N = {
 
   function apply() {
     document.documentElement.lang = lang;
+    document.querySelectorAll("[data-lang-toggle]").forEach(function (b) { b.lang = lang === "en" ? "es" : "en"; });
     document.querySelectorAll("[data-i18n]").forEach(function (el) { el.innerHTML = window.t(el.getAttribute("data-i18n")); });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", window.t(el.getAttribute("data-i18n-aria"))); });
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) { el.setAttribute("alt", window.t(el.getAttribute("data-i18n-alt"))); });
