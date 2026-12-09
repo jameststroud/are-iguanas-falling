@@ -373,14 +373,8 @@ body .simctl.warm input[type=range]{accent-color:var(--hot)}
 .looks{position:relative;margin:0;padding:0;overflow:hidden;min-height:280px}
 .looks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 60%}
 .looks .cr{position:absolute;right:10px;bottom:10px;margin:0;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px}
-/* phones: the photo moves inside the to-do card, to the right of the steps (cold-5_cropped.jpg, portrait) */
-.todophoto{display:none}
-@media(max-width:820px){.looks{display:none}
-  .todobody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start}
-  .todobody .steps li{grid-template-columns:34px minmax(0,1fr);gap:10px}.todobody .steps .n{width:34px;height:34px;font-size:16px}
-  .todophoto{display:block;position:sticky;top:16px;margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
-  .todophoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .todophoto .cr{position:absolute;left:6px;right:6px;bottom:6px;margin:0;padding:2px 6px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;text-align:center}}
+/* phones: no photo, just the to-do list, Instagram, iNaturalist and stickers */
+@media(max-width:820px){.looks{display:none}}
 /* the animated cartoon in the simulator's side panel ("Make it cold!") */
 .simside .simscene{margin:0 0 10px;border-radius:16px;overflow:hidden}
 .simside .simscene .iykykrow{display:none}
