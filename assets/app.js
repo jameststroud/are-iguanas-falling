@@ -56,6 +56,20 @@ function setScene(t,replay,quiet){
     lastAns=kind;}
   lastLevel=L;
 }
+/* Daylight or night sky in the cartoon, following the real sun over central Florida
+   (solar elevation above -0.833 degrees = sun is up). Checked every minute. */
+function sunUp(now){
+  const rad=Math.PI/180,lat=27.8,lon=-81.7,d=now/864e5-10957.5; /* days since J2000 */
+  const g=(357.529+0.98560028*d)*rad,q=280.459+0.98564736*d;
+  const L=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*rad,e=(23.439-0.00000036*d)*rad;
+  const dec=Math.asin(Math.sin(e)*Math.sin(L));
+  const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L));
+  const ha=((280.46061837+360.98564736629*d+lon)*rad)-ra;
+  const alt=Math.asin(Math.sin(lat*rad)*Math.sin(dec)+Math.cos(lat*rad)*Math.cos(dec)*Math.cos(ha));
+  return alt/rad>-0.833;
+}
+function setDaylight(){document.body.classList.toggle("day",sunUp(Date.now()));}
+setDaylight();setInterval(setDaylight,60000);
 /* ===== Temperature map =====
    Land is coloured by the forecast overnight low, interpolated (inverse-distance weighting
    in map space) between the daily job's forecast grid in status.json, or between the
@@ -357,6 +371,7 @@ function sceneImage(yes,t){
   svg.querySelector(".flake").setAttribute("opacity",yes?1:0);
   svg.querySelector(".sun").setAttribute("opacity",1);
   svg.querySelector("#cam").removeAttribute("id");
+  svg.querySelectorAll(".daysun").forEach(e=>e.remove()); /* the shared picture is always tonight's */
   const vis=(sel,on)=>svg.querySelectorAll(sel).forEach(e=>e.setAttribute("opacity",on?1:0));
   vis(".shades",mood==="warm");vis(".scarf",mood==="chilly");vis(".frost,.ice",yes);vis(".brow",mood!=="warm");vis(".mouth,.puff,.brrr,.spark",false);
   svg.setAttribute("width",600);svg.setAttribute("height",480);
