@@ -143,6 +143,16 @@ body.day.cold{--sky1:#c4d3df;--sky2:#7590ab;--ground:#93ada6}
 body.day .daysun{display:inline}
 body.day .moon,body.day .stars{display:none}
 body.day .zzz text{stroke:#2a5d86;stroke-width:3px;paint-order:stroke}
+/* By day the iguana on the branch is awake: no Zs */
+body.day .zzz{opacity:0}
+/* A fallen, cold-stunned iguana "sleeps" on the ground, day or night: Zs rise from its head once it lands */
+.groundz{font-family:"Archivo Black",sans-serif;fill:#e8eefc;opacity:0;transition:opacity .6s}
+.groundz text{stroke:#2a5d86;stroke-width:3px;paint-order:stroke;animation:zz 3s ease-in-out infinite}
+.groundz text:nth-child(2){animation-delay:.5s}.groundz text:nth-child(3){animation-delay:1s}
+body.cold .groundz{opacity:1}
+body.cold.seq-yes .groundz{animation:zzzIn .6s 7.7s both}
+@keyframes zzzIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.groundz text{animation:none}body.cold.seq-yes .groundz{animation:none}}
 /* "Live scene!" label across the top of the cartoon */
 #scenePanel{position:relative}
 .livetag{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;
