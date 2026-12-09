@@ -27,6 +27,7 @@ From the Stroud Lab at Georgia Tech.
 | `who.html` | "Who are we?" page. Lab roster is near the bottom of the file (`PEOPLE` and `ALUMNI`) |
 | `assets/i18n.js` | Every piece of English and Spanish text on the site. Edit wording here |
 | `assets/analytics.js` | GoatCounter visit counter and event tracking. Your GoatCounter code goes at the top |
+| `stats/` | Private visitor dashboard (see Visitor counts below) |
 | `assets/fl-zips.json` | Florida ZIP codes (1,473) with latitude, longitude and place name, for the ZIP code forecast. From GeoNames, CC BY 4.0 |
 | `assets/stroud-lab-logo.png` | Stroud Lab @ Georgia Tech logo (1600 px wide, transparent). On the home page it replaces the site name at the top left of the menu bar; the other pages show it in the footer (on a white card, so it reads in dark mode), and bottom right of the share image |
 | `iykyk.html` | Retro "arepublixchickentendersubsonsale.com style" falling-iguana animation (photo cut-outs, embedded). Opens full screen from a button under the answer on the Live tab when the answer is YES, and from the Make it cold! tab whenever its slider is at 44°F or below |
@@ -176,6 +177,15 @@ GoatCounter counts visits without cookies or personal data. Until you add your c
 | `classroom-visit` | Someone opened the Classroom page |
 
 To count another button or link, add `data-track="some-name"` to it.
+
+**Private dashboard: `/stats/`**
+
+`www.areiguanasfallinginflorida.com/stats/` is a private visitor dashboard. It uses the same design as the lab site's dashboard, plus a US map, Florida and Spanish-language tiles, and the raw visit log. It is not linked from anywhere, search engines are told to skip it, and it shows only a lock screen until you paste a GoatCounter API key (make one under **User → API**, ticking **Read statistics** and **Export**). The key stays in your browser; it is never in this repository.
+
+- Click **Stop counting my visits** once on each device and browser you use, so your own testing stays out of the numbers.
+- Click any country, source, page, browser or system for a breakdown in a side panel.
+- Events show in plain words (for example `sim-40` reads "Simulator set to 40°F"). A new `data-track` name shows as it is until a label is added in `eventLabel()` in `stats/dashboard.js`.
+- Files: `stats/index.html`, `stats/dashboard.js`, `stats/dashboard.css`, and the map shapes in `stats/geo.json`.
 
 **Numbers for NSF Broader Impacts reports**
 
