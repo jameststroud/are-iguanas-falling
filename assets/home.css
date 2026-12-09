@@ -280,6 +280,8 @@ header.top .wrap.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
    below, the cold-snap simulator. Phones: answer, cartoon, map, then ZIP and share. ===== */
 header.top .wrap.hero2{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:0 clamp(20px,3vw,44px);align-items:start}
 .hero2>.left>*{max-width:600px}
+/* wide screens: the left column runs the full height of the map card, with any extra space shared out between its parts (the usual gaps are the minimum) */
+@media(min-width:821px){.hero2>.left{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}}
 .hero2>.mappanel{margin-top:4px}
 .ansrow{display:flex;align-items:center;gap:clamp(12px,2vw,22px)}
 .ansrow #answer{flex:0 1 auto;min-width:0;font-size:clamp(80px,9vw,170px)}
