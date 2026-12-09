@@ -368,13 +368,12 @@ body .simctl.warm input[type=range]{accent-color:var(--hot)}
 .seenleft{display:grid;gap:18px}
 .inatlogo{display:inline-block;background:#fff;border-radius:12px;padding:8px 12px;margin:0 0 10px}
 .inatlogo img{display:block;width:min(240px,60vw);height:auto}
-.looks{margin:0;padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
-.looks img{display:block;width:100%;height:100%;min-height:220px;max-height:340px;object-fit:cover;object-position:45% 40%}
-.looks figcaption{padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:6px}
-.looks figcaption b{font:400 21px/1.2 "Archivo Black",sans-serif}
-.looks figcaption span{color:var(--soft)}
-.looks .cr{font-size:13px}
-@media(max-width:480px){.looks{grid-template-columns:minmax(0,1fr)}.looks img{max-height:260px}}
+/* cold-5.jpg fills the space under the to-do list, cut to fit (mostly the sides on narrow screens) */
+.seenleft{align-self:stretch;grid-template-rows:auto minmax(0,1fr)}
+.looks{position:relative;margin:0;padding:0;overflow:hidden;min-height:280px}
+.looks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 60%}
+.looks .cr{position:absolute;right:10px;bottom:10px;margin:0;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px}
+@media(max-width:820px){.looks{min-height:0;aspect-ratio:4/3}}
 /* the animated cartoon in the simulator's side panel ("Make it cold!") */
 .simside .simscene{margin:0 0 10px;border-radius:16px;overflow:hidden}
 .simside .simscene .iykykrow{display:none}

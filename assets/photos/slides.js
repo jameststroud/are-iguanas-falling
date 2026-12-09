@@ -61,5 +61,13 @@ window.SLIDES = [
     es: "No solo las iguanas: un lagarto pequeño sobre una hoja en una noche fría.",
     alt_en: "A small, slender lizard lying on a large green leaf at night",
     alt_es: "Un lagarto pequeño y delgado sobre una hoja verde grande, de noche"
+  },
+  {
+    file: "lab-cold-snap-2026.jpg",
+    en: "The lab at 4 AM in the February 2026 cold snap in Miami, about to go out and measure cold-stunned lizards.",
+    es: "El laboratorio a las 4 de la mañana durante la ola de frío de febrero de 2026 en Miami, a punto de salir a medir lagartos paralizados por el frío.",
+    alt_en: "Seven members of the Stroud Lab in winter coats, hats and headlamps, smiling in a room beside coolers and field bags",
+    alt_es: "Siete miembros del Laboratorio Stroud con abrigos, gorros y linternas frontales, sonriendo en una sala junto a neveras y bolsas de campo",
+    credit: "Stroud Lab"
   }
 ];

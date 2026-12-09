@@ -382,6 +382,8 @@ window.I18N = {
 
     /* Who page: photo of James */
     who_photo_alt: "James Stroud smiling and holding a large green iguana",
+    lab_photo_alt: "Seven members of the Stroud Lab in winter coats, hats and headlamps, smiling in a room beside coolers and field bags",
+    lab_photo_cap: "The lab at 4 AM in the February 2026 cold snap in Miami, about to go out and measure cold-stunned lizards.",
 
     /* Cold-snap simulator, tracker and the °F/°C switch (Dec 2026) */
     unit_aria: "Temperature units",
@@ -462,9 +464,7 @@ window.I18N = {
     gal_view: "View this post on Instagram",
 
     /* Did you see one fall? photo card */
-    looks_h: "What a cold-stunned iguana looks like",
-    looks_p: "Still and stiff on the ground under a tree, sometimes on its back. This one's body temperature was 6°C (43°F).",
-    looks_alt: "A cold-stunned green iguana lying on its back in leaf litter, with a thermometer reading 6.5°C beside it",
+    looks_alt: "A cold-stunned green iguana lying still on the forest floor at night, its legs spread, beside ferns",
     looks_cr: "Photo: James Stroud",
 
     /* Embeddable widget (embed/index.html). TODO(James): no Spanish yet, so the Spanish widget shows this in English */
@@ -843,6 +843,8 @@ window.I18N = {
 
     /* Who page: photo of James */
     who_photo_alt: "James Stroud sonriendo mientras sostiene una iguana verde grande",
+    lab_photo_alt: "Siete miembros del Laboratorio Stroud con abrigos, gorros y linternas frontales, sonriendo en una sala junto a neveras y bolsas de campo",
+    lab_photo_cap: "El laboratorio a las 4 de la mañana durante la ola de frío de febrero de 2026 en Miami, a punto de salir a medir lagartos paralizados por el frío.",
 
     /* Cold-snap simulator, tracker and the °F/°C switch (Dec 2026) */
     unit_aria: "Unidades de temperatura",
@@ -923,9 +925,7 @@ window.I18N = {
     gal_view: "Ver esta publicación en Instagram",
 
     /* Did you see one fall? photo card */
-    looks_h: "Así se ve una iguana paralizada por el frío",
-    looks_p: "Quieta y tiesa en el suelo bajo un árbol, a veces boca arriba. La temperatura corporal de esta era de 6°C (43°F).",
-    looks_alt: "Una iguana verde paralizada por el frío, boca arriba sobre la hojarasca, con un termómetro que marca 6.5°C a su lado",
+    looks_alt: "Una iguana verde paralizada por el frío, inmóvil en el suelo del bosque de noche, con las patas abiertas, junto a unos helechos",
     looks_cr: "Foto: James Stroud"
   }
 };

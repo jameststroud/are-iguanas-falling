@@ -27,6 +27,7 @@ FOCUS = {
     "cold-4.jpg": (0.40, 0.55),
     "cold-5.jpg": (0.45, 0.50),
     "cold-6.jpg": (0.50, 0.55),
+    "lab-cold-snap-2026.jpg": (0.47, 0.45),
 }
 
 # People photos (assets/people/) become a 480 px square for the round frame on the
