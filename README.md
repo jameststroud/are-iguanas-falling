@@ -36,7 +36,7 @@ From the Stroud Lab at Georgia Tech.
 | `scripts/update_forecast.py` | Pulls overnight lows (Open-Meteo) and this winter's iNaturalist reports, writes `status.json` and `falls.json`, swaps the preview image, posts to Bluesky on a NO→YES flip |
 | `falls.json` | This winter's fallen-iguana reports for the map: total count, number hidden for privacy, and public points (2-decimal coordinates, date, observation link) |
 | `scripts/prerender.js` | Copies the English text from `assets/i18n.js` (and the roster and news lists) into the HTML of the six pages, so search engines can read it without running JavaScript. Visitors see no difference: the page scripts write the same text over it, or Spanish |
-| `es/index.html` | The Spanish home page (`/es/`), **generated** by `scripts/prerender.js` from `index.html`: same page, Spanish text written in, and a Spanish title, description and link-preview card (`og-image-es.png`), so a link shared from the Spanish site previews in Spanish in WhatsApp and the like. Edit `index.html`, never this file. Spanish visitors to `/` (Spanish chosen before, phone set to Spanish, or `?lang=es`) are sent here, and the Español/English button switches between the two |
+| `es/` | The Spanish copies of the six main pages (`/es/`, `/es/why.html` ...), **generated** by `scripts/prerender.js` from the English pages: same pages, Spanish text written in, and a Spanish title, description and link-preview card (`og-image-es.png`), so a link shared from the Spanish site previews in Spanish in WhatsApp and the like. Edit the English page, never these files; the Spanish titles and descriptions are in `ES_META` in `scripts/prerender.js`. Spanish visitors to an English page (Spanish chosen before, phone set to Spanish, or `?lang=es`) are sent to its Spanish copy, and the Español/English button switches between the two |
 | `.github/workflows/prerender.yml` | Runs `prerender.js` and `make_sitemap.js` whenever `assets/i18n.js` or a page changes on `main`, and commits the result |
 | `embed/index.html` | The embeddable widget ("Are iguanas falling tonight?" for other sites, in an `<iframe>`): tonight's answer, one line of context and a credit. Its strings and forecast thresholds are copied in from `assets/i18n.js` and `assets/app.js` by `scripts/prerender.js` |
 | `assets/press/embed-snippets.html` | Copy-paste embed code, with live previews, for the press kit |
@@ -46,7 +46,7 @@ From the Stroud Lab at Georgia Tech.
 | `inaturalist-description.md` | Text to paste into the iNaturalist project. Not used by the site |
 | `og-yes.png`, `og-no.png` | 1200×630 link-preview cards (what Bluesky, X, iMessage etc. show) |
 | `og-image.png` | The card the pages actually point to. The daily job copies the YES or NO card here whenever the answer changes |
-| `og-yes-es.png`, `og-no-es.png`, `og-image-es.png` | The same in Spanish, for `es/index.html`; the daily job swaps `og-image-es.png` alongside `og-image.png` |
+| `og-yes-es.png`, `og-no-es.png`, `og-image-es.png` | The same in Spanish, for the pages in `es/`; the daily job swaps `og-image-es.png` alongside `og-image.png` |
 | `favicon.svg`, `apple-touch-icon.png` | Browser-tab and phone home-screen icons |
 | `scripts/make_og.py` | Redraws the preview cards and icons. Only needed if you change the artwork or wording (see below) |
 | `scripts/fonts/` | Archivo and Archivo Black (SIL Open Font License), used by `make_og.py` |

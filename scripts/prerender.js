@@ -17,7 +17,7 @@
 //   node scripts/prerender.js          (rewrites the pages)
 //   node scripts/prerender.js --check  (changes nothing; exits 1 if a page is out of date)
 // The "Prerender English text" workflow runs it on every push to main.
-// It also writes es/index.html, the Spanish copy of the home page (see below).
+// It also writes es/, the Spanish copy of each page (see below).
 const fs = require("fs");
 const vm = require("vm");
 
@@ -26,13 +26,13 @@ const PAGES = ["index.html", "cold.html", "why.html", "seen.html", "who.html", "
 const SCRIPTED = { "who.html": ["people", "jamesInfo"], "press.html": ["newsCold", "newsEvo", "files"] };
 
 // A tiny stand-in for the browser, enough for i18n.js and the inline roster/news scripts.
-function sandbox() {
+function sandbox(lang = "en") {
   const els = {};
   const el = () => ({ innerHTML: "", textContent: "", hidden: false, dataset: {}, style: {},
     appendChild() {}, setAttribute() {}, addEventListener() {}, classList: { toggle() {}, add() {}, remove() {} } });
   const ctx = {
     console, Date, Intl, String, Array, Object, JSON, Math,
-    localStorage: { getItem: () => "en", setItem() {} },
+    localStorage: { getItem: () => lang, setItem() {} },
     navigator: { language: "en-US" },
     Image: function () { return el(); },
     document: {
@@ -110,20 +110,25 @@ function translate(html, page, D) {
     })).join("");
 }
 
+// The lists a page's own inline script draws (SCRIPTED), drawn once here in language `lang`
+function drawScripted(html, page, lang) {
+  if (!SCRIPTED[page]) return html;
+  const { ctx, els } = sandbox(lang);
+  const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  for (const code of inline) vm.runInContext(code, ctx, { filename: page });
+  for (const id of SCRIPTED[page]) {
+    if (!els[id] || !els[id].innerHTML) throw new Error(`${page}: the script drew nothing into #${id}`);
+    html = fill(html, new RegExp(`<([a-zA-Z][\\w-]*)\\b[^>]*?\\sid="(${id})"[^>]*>`, "g"), () => els[id].innerHTML);
+  }
+  return html;
+}
+
 const written = {};
 for (const page of PAGES) {
   const before = fs.readFileSync(page, "utf8");
   let html = translate(before, page, EN);
 
-  if (SCRIPTED[page]) {
-    const { ctx, els } = sandbox();
-    const inline = [...before.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
-    for (const code of inline) vm.runInContext(code, ctx, { filename: page });
-    for (const id of SCRIPTED[page]) {
-      if (!els[id] || !els[id].innerHTML) throw new Error(`${page}: the script drew nothing into #${id}`);
-      html = fill(html, new RegExp(`<([a-zA-Z][\\w-]*)\\b[^>]*?\\sid="(${id})"[^>]*>`, "g"), () => els[id].innerHTML);
-    }
-  }
+  html = drawScripted(html, page, "en");
 
   if (html !== before) {
     // The page's readable text changed: move the Article's dateModified (why.html) to today
@@ -134,44 +139,75 @@ for (const page of PAGES) {
   written[page] = html;
 }
 
-// The Spanish home page, es/index.html: a copy of index.html with the Spanish text written in,
+// The Spanish copies, es/index.html, es/cold.html ...: each page with the Spanish text written in,
 // and a Spanish title, description and link-preview image, because chat apps (WhatsApp, iMessage,
 // Facebook) build a link's preview from the page's HTML and never run its scripts.
-// Generated: edit index.html (and the Spanish strings in assets/i18n.js or below), never es/index.html.
-// <base href="../"> makes every relative address (assets/, status.json, why.html) mean the same as on the home page.
+// Generated: edit the English page (and the Spanish strings in assets/i18n.js or ES_META below), never es/.
+// <base href="../"> makes every relative address (assets/, status.json, og images) mean the same as on the English page;
+// links between the main pages are pointed at their Spanish copies.
 {
-  const page = "es/index.html";
   const ES_META = {
-    title: "¿Se están cayendo las iguanas en Florida esta noche? Pronóstico en vivo",
-    desc: "¿Hace suficiente frío esta noche para que las iguanas se caigan de los árboles en Florida? Un pronóstico en vivo de SÍ o NO del Stroud Lab de Georgia Tech.",
-    imgAlt: "La respuesta de esta noche a «¿Se caen las iguanas?» en letras grandes, junto a una iguana verde de caricatura dormida en la rama de un árbol de noche, o panza arriba en el suelo cuando hace frío."
+    "index.html": {
+      title: "¿Se están cayendo las iguanas en Florida esta noche? Pronóstico en vivo",
+      desc: "¿Hace suficiente frío esta noche para que las iguanas se caigan de los árboles en Florida? Un pronóstico en vivo de SÍ o NO del Stroud Lab de Georgia Tech."
+    },
+    "cold.html": {
+      title: "¡Haz que haga frío! Simulador de olas de frío para las iguanas de Florida",
+      desc: "Arrastra el termómetro y mira cómo las iguanas de Florida se caen de los árboles cuando llega una ola de frío."
+    },
+    "why.html": {
+      title: "¿Por qué se caen las iguanas de los árboles en Florida?",
+      desc: "Por qué las iguanas verdes se caen de los árboles en las noches frías de Florida, y cómo nuestro laboratorio estudia si se están adaptando."
+    },
+    "seen.html": {
+      title: "¿Viste una iguana paralizada por el frío en Florida? Qué hacer",
+      desc: "¿Encontraste una iguana paralizada por el frío en Florida? Qué hacer, y cómo compartir tu foto con los científicos en iNaturalist y con nosotros en Instagram."
+    },
+    "who.html": {
+      title: "Quiénes somos: el Stroud Lab de Georgia Tech",
+      desc: "El Stroud Lab de Georgia Tech: quiénes somos y qué estudiamos."
+    },
+    "press.html": {
+      title: "Kit de prensa: las iguanas que caen en Florida | Stroud Lab",
+      desc: "Contacto de prensa y medios de ¿Se caen las iguanas? y el Stroud Lab de Georgia Tech: contactos, cobertura, enfoques para reportajes, datos clave con citas, biografía y gráficos para descargar.",
+      ogDesc: "Enfoques para reportajes, datos clave, biografía y gráficos sobre las iguanas que caen y la ciencia de las olas de frío en Florida."
+    }
   };
+  const IMG_ALT = "La respuesta de esta noche a «¿Se caen las iguanas?» en letras grandes, junto a una iguana verde de caricatura dormida en la rama de un árbol de noche, o panza arriba en el suelo cuando hace frío.";
   const SITE = "https://www.areiguanasfallinginflorida.com/";
   const attr = v => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   // same ?v= as scripts/update_forecast.py gives og-image-es.png, so this script and the forecast job agree
   const v = require("crypto").createHash("sha1").update(fs.readFileSync("og-image-es.png")).digest("hex").slice(0, 8);
-  const set = (h, re, val, what) => { if (!re.test(h)) throw new Error(`es/index.html: no ${what} in index.html`); return h.replace(re, (m, a, b) => a + val + b); };
-  let html = translate(written["index.html"], page, base.I18N.es);
-  html = set(html, /(<html lang=")en(")/, "es", "<html lang=\"en\">");
-  html = set(html, /(<meta charset="utf-8">)()/, '\n<base href="../">', "<meta charset>");
-  html = html.replace(/^<!DOCTYPE html>\n/, "<!DOCTYPE html>\n<!-- Generated by scripts/prerender.js from index.html. Edit index.html, not this file. -->\n");
-  html = set(html, /(<title>)[^<]*(<\/title>)/, ES_META.title, "<title>");
-  html = set(html, /(<meta name="description" content=")[^"]*(")/, attr(ES_META.desc), "description");
-  html = set(html, /(<link rel="canonical" href=")[^"]*(")/, SITE + "es/", "canonical link");
-  html = set(html, /(<meta property="og:locale" content=")[^"]*(")/, "es_US", "og:locale");
-  html = set(html, /(<meta property="og:locale:alternate" content=")[^"]*(")/, "en_US", "og:locale:alternate");
-  html = set(html, /(<meta property="og:title" content=")[^"]*(")/, attr(ES_META.title), "og:title");
-  html = set(html, /(<meta property="og:description" content=")[^"]*(")/, attr(ES_META.desc), "og:description");
-  html = set(html, /(<meta property="og:url" content=")[^"]*(")/, SITE + "es/", "og:url");
-  html = set(html, /(<meta property="og:image" content=")[^"]*(")/, `${SITE}og-image-es.png?v=${v}`, "og:image");
-  html = set(html, /(<meta property="og:image:alt" content=")[^"]*(")/, attr(ES_META.imgAlt), "og:image:alt");
-  html = set(html, /(<meta name="twitter:title" content=")[^"]*(")/, attr(ES_META.title), "twitter:title");
-  html = set(html, /(<meta name="twitter:description" content=")[^"]*(")/, attr(ES_META.desc), "twitter:description");
-  html = set(html, /(<meta name="twitter:image" content=")[^"]*(")/, `${SITE}og-image-es.png?v=${v}`, "twitter:image");
-  // links back to the home page go to the Spanish one
-  html = html.replace(/(<a\b[^>]*\shref=")index\.html(")/g, "$1es/$2");
-  const before = fs.existsSync(page) ? fs.readFileSync(page, "utf8") : "";
-  if (html !== before) { stale.push(page); if (!check) { fs.mkdirSync("es", { recursive: true }); fs.writeFileSync(page, html); } }
+  const twin = p => (p === "index.html" ? "es/" : "es/" + p);
+  for (const src of PAGES) {
+    const page = "es/" + src, M = ES_META[src];
+    if (!M) throw new Error(`es: no Spanish title and description for ${src} in ES_META (scripts/prerender.js)`);
+    const set = (h, re, val, what) => { if (!re.test(h)) throw new Error(`${page}: no ${what} in ${src}`); return h.replace(re, (m, a, b) => a + val + b); };
+    let html = drawScripted(translate(written[src], page, base.I18N.es), src, "es");
+    html = set(html, /(<html lang=")en(")/, "es", "<html lang=\"en\">");
+    html = set(html, /(<meta charset="utf-8">)()/, '\n<base href="../">', "<meta charset>");
+    html = html.replace(/^<!DOCTYPE html>\n/, `<!DOCTYPE html>\n<!-- Generated by scripts/prerender.js from ${src}. Edit ${src}, not this file. -->\n`);
+    html = set(html, /(<title>)[^<]*(<\/title>)/, M.title, "<title>");
+    html = set(html, /(<meta name="description" content=")[^"]*(")/, attr(M.desc), "description");
+    html = set(html, /(<link rel="canonical" href=")[^"]*(")/, SITE + twin(src), "canonical link");
+    html = set(html, /(<meta property="og:locale" content=")[^"]*(")/, "es_US", "og:locale");
+    html = set(html, /(<meta property="og:locale:alternate" content=")[^"]*(")/, "en_US", "og:locale:alternate");
+    html = set(html, /(<meta property="og:title" content=")[^"]*(")/, attr(M.title), "og:title");
+    html = set(html, /(<meta property="og:description" content=")[^"]*(")/, attr(M.ogDesc || M.desc), "og:description");
+    html = set(html, /(<meta property="og:url" content=")[^"]*(")/, SITE + twin(src), "og:url");
+    html = set(html, /(<meta property="og:image" content=")[^"]*(")/, `${SITE}og-image-es.png?v=${v}`, "og:image");
+    html = set(html, /(<meta property="og:image:alt" content=")[^"]*(")/, attr(IMG_ALT), "og:image:alt");
+    html = set(html, /(<meta name="twitter:title" content=")[^"]*(")/, attr(M.title), "twitter:title");
+    html = set(html, /(<meta name="twitter:description" content=")[^"]*(")/, attr(M.ogDesc || M.desc), "twitter:description");
+    html = set(html, /(<meta name="twitter:image" content=")[^"]*(")/, `${SITE}og-image-es.png?v=${v}`, "twitter:image");
+    // links between the main pages go to their Spanish copies (an #anchor is kept)
+    const names = PAGES.map(p => p.replace(".", "\\.")).join("|");
+    html = html.replace(new RegExp(`(<a\\b[^>]*\\shref=")(${names})(#[^"]*)?(")`, "g"), (m, a, p, h, b) => a + twin(p) + (h || "") + b);
+    // and same-page links (#contact) must name this page, or <base> would send them to the English home page
+    html = html.replace(/(<a\b[^>]*\shref=")(#[^"]*)(")/g, (m, a, h, b) => a + twin(src) + h + b);
+    const before = fs.existsSync(page) ? fs.readFileSync(page, "utf8") : "";
+    if (html !== before) { stale.push(page); if (!check) { fs.mkdirSync("es", { recursive: true }); fs.writeFileSync(page, html); } }
+  }
 }
 
 // The embeddable widget (embed/index.html) carries its own copy of the strings it needs and

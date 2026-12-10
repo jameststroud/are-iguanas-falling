@@ -933,11 +933,11 @@ window.I18N = {
 (function () {
   var KEY = "iguana-lang";
   var lang = "en";
-  /* The home page comes in two copies, index.html and es/index.html (<html data-home>): there the
+  /* The main pages come in two copies, page.html and es/page.html (<html data-twin>): there the
      address itself says the language, and each copy has a link preview in its own language.
-     (index.html's head script has already sent Spanish visitors to es/.) */
+     (The English page's head script has already sent Spanish visitors to es/.) */
   var root = document.documentElement;
-  var HOME = !!(root && root.hasAttribute && root.hasAttribute("data-home"));
+  var HOME = !!(root && root.hasAttribute && root.hasAttribute("data-twin"));
   /* Elsewhere a shared link can carry the language (?lang=es): it wins over the visitor's own setting, and is remembered */
   var fromURL = "";
   try { fromURL = (new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e) {}
@@ -985,9 +985,11 @@ window.I18N = {
     lang = lang === "en" ? "es" : "en";
     try { localStorage.setItem(KEY, lang); } catch (err) {}
     if (HOME) {
-      /* go to the other copy of the home page, keeping ?zip= and #anchors */
+      /* go to the other copy of this page, keeping ?zip= and #anchors */
       try {
-        var u = new URL(lang === "es" ? "es/" : "./", document.baseURI);
+        var f = location.pathname.split("/").pop();
+        if (f === "index.html") f = "";
+        var u = new URL(lang === "es" ? "es/" + f : (f || "./"), document.baseURI);
         u.search = location.search; u.searchParams.delete("lang"); u.hash = location.hash;
         location.assign(u.href);
         return;

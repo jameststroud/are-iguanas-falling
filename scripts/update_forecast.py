@@ -259,7 +259,8 @@ def update_preview_image(answer):
     stamp_preview_url()
 
 
-PREVIEW_PAGES = ("index.html", "cold.html", "why.html", "seen.html", "who.html", "press.html", "es/index.html")
+PREVIEW_PAGES = ("index.html", "cold.html", "why.html", "seen.html", "who.html", "press.html")
+PREVIEW_PAGES += tuple("es/" + p for p in PREVIEW_PAGES)  # the Spanish copies (made by scripts/prerender.js)
 
 
 def stamp_preview_url():
