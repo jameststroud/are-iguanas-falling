@@ -288,6 +288,13 @@ header.top .wrap.hero2{display:grid;grid-template-columns:minmax(0,.85fr) minmax
 .ansrow #scenePanel{flex:0 0 clamp(140px,16vw,230px);margin:0;border-radius:18px;overflow:hidden}
 /* NOT YET. is twice as long as YES./NO.: stack it on two lines (NOT / YET.) beside the cartoon, at the same size */
 .ansrow #answer.notyet{flex:1 1 0;white-space:normal;line-height:.92}
+/* Spanish TODAVÍA NO.: one long word won't fit beside the cartoon, so TODAVÍA runs across the full width
+   and NO. sits beside the cartoon underneath (switched on by fitAnswer in app.js) */
+.ansrow.split{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:2px;align-items:center}
+.ansrow.split #answer{display:contents}
+.ansrow.split #answer>span{display:block;min-width:0;white-space:nowrap;line-height:.92}
+.ansrow.split #answer>span:first-child{grid-column:1/-1}
+.ansrow.split #scenePanel{grid-column:2;grid-row:2;width:clamp(140px,16vw,230px)}
 .tracker{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
 .tracker .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 .tracker .chip i{width:10px;height:10px;border-radius:50%;background:var(--leaf);flex:none}

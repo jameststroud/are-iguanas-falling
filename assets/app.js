@@ -244,12 +244,20 @@ function drawMap(rows){
 }
 /* The big answer: YES (44°F and below), orange NOT YET. (45-55°F), NO (above 55°F) */
 function setAnswer(L){const el=$("answer");
-  el.textContent=window.t(L==="cold"?"yes":L==="chilly"?"notyet":"no");
+  /* one span per word, so a long first word (TODAVÍA) can be laid out on its own line */
+  el.innerHTML=window.t(L==="cold"?"yes":L==="chilly"?"notyet":"no").split(" ").map(w=>"<span>"+esc2(w)+"</span>").join(" ");
   el.classList.toggle("notyet",L==="chilly");fitAnswer();}
-/* keep the big answer on one line: shrink it until it fits its column */
-function fitAnswer(){const el=$("answer");el.style.fontSize="";
-  let fs=parseFloat(getComputedStyle(el).fontSize);
-  while(el.scrollWidth>el.clientWidth+1&&fs>36){fs-=4;el.style.fontSize=fs+"px";}}
+/* keep the big answer inside its column: shrink it until it fits. If a two-word answer would end up
+   much smaller than YES/NO beside the cartoon (Spanish TODAVÍA NO.), switch to the split layout:
+   first word across the full width, the rest beside the cartoon underneath */
+function fitAnswer(){const el=$("answer");if(!el)return;const row=el.parentElement;
+  row.classList.remove("split");el.style.fontSize="";
+  const base=parseFloat(getComputedStyle(el).fontSize);let fs=base;
+  const over=()=>row.classList.contains("split")?[...el.children].some(s=>s.scrollWidth>s.clientWidth+1):el.scrollWidth>el.clientWidth+1;
+  const fit=()=>{while(over()&&fs>36){fs-=4;el.style.fontSize=fs+"px";}};
+  fit();
+  if(el.classList.contains("notyet")&&el.children.length>1&&fs<base*.75){
+    row.classList.add("split");fs=base;el.style.fontSize="";fit();}}
 addEventListener("resize",()=>fitAnswer());
 if(document.fonts)document.fonts.ready.then(()=>fitAnswer());
 function words(){
