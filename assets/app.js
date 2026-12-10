@@ -250,7 +250,7 @@ function setAnswer(L){const el=$("answer");
 /* keep the big answer inside its column: shrink it until it fits. If a two-word answer would end up
    much smaller than YES/NO beside the cartoon (Spanish TODAVÍA NO.), switch to the split layout:
    first word across the full width, the rest beside the cartoon underneath */
-function fitAnswer(){const el=$("answer");if(!el)return;const row=el.parentElement;
+function fitAnswer(){const el=$("answer"),row=el.parentElement;if(!row)return; /* pages without the big answer get a detached placeholder from $() */
   row.classList.remove("split");el.style.fontSize="";
   const base=parseFloat(getComputedStyle(el).fontSize);let fs=base;
   const over=()=>row.classList.contains("split")?[...el.children].some(s=>s.scrollWidth>s.clientWidth+1):el.scrollWidth>el.clientWidth+1;
@@ -447,7 +447,7 @@ async function makeShareImage(a){
     g.drawImage(logo,W-M-lw,lTop+((lBot-lTop)-lh)/2,lw,lh);}catch(e){}
   return new Promise(ok=>cv.toBlob(b=>ok(b),"image/png"));
 }
-function shareText(a){return window.t(a.yes?"share_text_yes":a.city?"share_text_no_city":"share_text_no",{c:a.c,t:deg(a.t),u:SITE});}
+function shareText(a){return window.t(a.yes?"share_text_yes":a.city?"share_text_no_city":"share_text_no",{c:a.c,t:deg(a.t),u:SITE+(window.getLang&&window.getLang()==="es"?"?lang=es":"")});}
 let shareURL=null;
 async function openPanel(a,blob,keepFocus){
   if(shareURL)URL.revokeObjectURL(shareURL);

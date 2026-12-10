@@ -933,8 +933,26 @@ window.I18N = {
 (function () {
   var KEY = "iguana-lang";
   var lang = "en";
-  try { lang = localStorage.getItem(KEY) || ""; } catch (e) {}
-  if (!lang) lang = (navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en";
+  /* A shared link can carry the language (?lang=es): it wins over the visitor's own setting, and is remembered */
+  var fromURL = "";
+  try { fromURL = (new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e) {}
+  if (fromURL === "es" || fromURL === "en") {
+    lang = fromURL;
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  } else {
+    try { lang = localStorage.getItem(KEY) || ""; } catch (e) {}
+    if (!lang) lang = (navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en";
+  }
+  /* Keep the address bar in step, so a link copied or shared from a Spanish page opens in Spanish.
+     English is the default, so it drops the parameter; other parameters (?zip=) and #anchors are kept. */
+  function syncURL() {
+    try {
+      var u = new URL(location.href);
+      if (lang === "es") u.searchParams.set("lang", "es"); else u.searchParams.delete("lang");
+      if (u.href !== location.href) history.replaceState(history.state, "", u.href);
+    } catch (e) {}
+  }
+  syncURL();
   var listeners = [];
 
   window.t = function (key, vars) {
@@ -960,6 +978,7 @@ window.I18N = {
     if (!b) return;
     lang = lang === "en" ? "es" : "en";
     try { localStorage.setItem(KEY, lang); } catch (err) {}
+    syncURL();
     apply();
   });
 })();
