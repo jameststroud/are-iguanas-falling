@@ -8,7 +8,7 @@ const { execFileSync } = require("child_process");
 
 // Every public page. Not listed on purpose: iykyk.html (full-screen animation opened
 // from the Live tab), animations/ (unlinked reserve pages), stats/ (private, noindex).
-const PAGES = ["index.html", "cold.html", "why.html", "seen.html", "who.html", "press.html"];
+const PAGES = ["index.html", "es/index.html", "cold.html", "why.html", "seen.html", "who.html", "press.html"];
 
 const git = (...a) => execFileSync("git", a, { encoding: "utf8" }).trim();
 const today = new Date().toISOString().slice(0, 10);

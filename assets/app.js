@@ -447,7 +447,7 @@ async function makeShareImage(a){
     g.drawImage(logo,W-M-lw,lTop+((lBot-lTop)-lh)/2,lw,lh);}catch(e){}
   return new Promise(ok=>cv.toBlob(b=>ok(b),"image/png"));
 }
-function shareText(a){return window.t(a.yes?"share_text_yes":a.city?"share_text_no_city":"share_text_no",{c:a.c,t:deg(a.t),u:SITE+(window.getLang&&window.getLang()==="es"?"?lang=es":"")});}
+function shareText(a){return window.t(a.yes?"share_text_yes":a.city?"share_text_no_city":"share_text_no",{c:a.c,t:deg(a.t),u:SITE+(window.getLang&&window.getLang()==="es"?"es/":"")});}
 let shareURL=null;
 async function openPanel(a,blob,keepFocus){
   if(shareURL)URL.revokeObjectURL(shareURL);

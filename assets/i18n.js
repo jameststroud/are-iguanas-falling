@@ -933,9 +933,15 @@ window.I18N = {
 (function () {
   var KEY = "iguana-lang";
   var lang = "en";
-  /* A shared link can carry the language (?lang=es): it wins over the visitor's own setting, and is remembered */
+  /* The home page comes in two copies, index.html and es/index.html (<html data-home>): there the
+     address itself says the language, and each copy has a link preview in its own language.
+     (index.html's head script has already sent Spanish visitors to es/.) */
+  var root = document.documentElement;
+  var HOME = !!(root && root.hasAttribute && root.hasAttribute("data-home"));
+  /* Elsewhere a shared link can carry the language (?lang=es): it wins over the visitor's own setting, and is remembered */
   var fromURL = "";
   try { fromURL = (new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e) {}
+  if (HOME) fromURL = root.lang === "es" ? "es" : "en";
   if (fromURL === "es" || fromURL === "en") {
     lang = fromURL;
     try { localStorage.setItem(KEY, lang); } catch (e) {}
@@ -948,7 +954,7 @@ window.I18N = {
   function syncURL() {
     try {
       var u = new URL(location.href);
-      if (lang === "es") u.searchParams.set("lang", "es"); else u.searchParams.delete("lang");
+      if (lang === "es" && !HOME) u.searchParams.set("lang", "es"); else u.searchParams.delete("lang");
       if (u.href !== location.href) history.replaceState(history.state, "", u.href);
     } catch (e) {}
   }
@@ -978,6 +984,15 @@ window.I18N = {
     if (!b) return;
     lang = lang === "en" ? "es" : "en";
     try { localStorage.setItem(KEY, lang); } catch (err) {}
+    if (HOME) {
+      /* go to the other copy of the home page, keeping ?zip= and #anchors */
+      try {
+        var u = new URL(lang === "es" ? "es/" : "./", document.baseURI);
+        u.search = location.search; u.searchParams.delete("lang"); u.hash = location.hash;
+        location.assign(u.href);
+        return;
+      } catch (err) {}
+    }
     syncURL();
     apply();
   });

@@ -245,16 +245,21 @@ def read_previous():
 
 
 def update_preview_image(answer):
-    """Copy og-yes.png or og-no.png to og-image.png when the answer changes."""
-    src = ROOT / f"og-{answer}.png"
-    dst = ROOT / "og-image.png"
-    if not dst.exists() or dst.read_bytes() != src.read_bytes():
-        shutil.copyfile(src, dst)
-        print(f"Preview image is now og-{answer}.png")
+    """Copy og-yes.png or og-no.png to og-image.png when the answer changes (and the
+    Spanish og-yes-es.png or og-no-es.png to og-image-es.png, for es/index.html)."""
+    for suffix in ("", "-es"):
+        src = ROOT / f"og-{answer}{suffix}.png"
+        dst = ROOT / f"og-image{suffix}.png"
+        if not src.exists():
+            warn(f"missing {src.name}")
+            continue
+        if not dst.exists() or dst.read_bytes() != src.read_bytes():
+            shutil.copyfile(src, dst)
+            print(f"Preview image is now og-{answer}{suffix}.png")
     stamp_preview_url()
 
 
-PREVIEW_PAGES = ("index.html", "cold.html", "why.html", "seen.html", "who.html", "press.html")
+PREVIEW_PAGES = ("index.html", "cold.html", "why.html", "seen.html", "who.html", "press.html", "es/index.html")
 
 
 def stamp_preview_url():
@@ -264,14 +269,20 @@ def stamp_preview_url():
     keyed by its address. Changing the address makes them fetch the new one.
     """
     try:
-        v = hashlib.sha1((ROOT / "og-image.png").read_bytes()).hexdigest()[:8]
-        for name in PREVIEW_PAGES:
-            page = ROOT / name
-            html = page.read_text()
-            new = re.sub(r'og-image\.png(\?v=[0-9a-f]*)?"', f'og-image.png?v={v}"', html)
-            if new != html:
-                page.write_text(new)
-                print(f"{name}: preview image address now ?v={v}")
+        for suffix in ("", "-es"):
+            img = ROOT / f"og-image{suffix}.png"
+            if not img.exists():
+                continue
+            v = hashlib.sha1(img.read_bytes()).hexdigest()[:8]
+            for name in PREVIEW_PAGES:
+                page = ROOT / name
+                if not page.exists():
+                    continue
+                html = page.read_text()
+                new = re.sub(rf'og-image{suffix}\.png(\?v=[0-9a-f]*)?"', f'og-image{suffix}.png?v={v}"', html)
+                if new != html:
+                    page.write_text(new)
+                    print(f"{name}: preview image address now og-image{suffix}.png?v={v}")
     except Exception as e:  # never let this stop the forecast
         warn(f"could not stamp preview image address: {e}")
 
@@ -286,7 +297,7 @@ def post_texts(city, low):
           f"Tonight's map: {SITE_URL}")
     es = (f"\U0001F98E\U0001F976 ¿Se caen las iguanas? SÍ. La mínima pronosticada para {city} es {t}°F, "
           f"suficiente frío para que las iguanas se suelten. ¿Viste una caer? Repórtala en iNaturalist. "
-          f"Mapa de esta noche: {SITE_URL}")
+          f"Mapa de esta noche: {SITE_URL}es/")
     return en, es
 
 
@@ -321,7 +332,7 @@ def build_posts(city, low, now, blob=None):
         root["embed"] = {"$type": "app.bsky.embed.images", "images": [
             {"alt": IMAGE_ALT, "image": blob, "aspectRatio": {"width": 1200, "height": 630}}]}
     reply = {"$type": "app.bsky.feed.post", "text": es, "createdAt": stamp, "langs": ["es"],
-             "facets": [link_facet(es, SITE_URL)]}
+             "facets": [link_facet(es, SITE_URL + "es/")]}
     return root, reply
 
 

@@ -6,6 +6,8 @@
 Writes (all committed to the repo, so the site never needs this script to run):
     og-yes.png, og-no.png         1200x630 link-preview cards
     og-image.png                  copy of og-no.png (the hourly job swaps it)
+    og-yes-es.png, og-no-es.png,  the same in Spanish, for the Spanish home page (es/index.html)
+    og-image-es.png
     favicon.svg                   browser-tab icon
     apple-touch-icon.png          180x180 home-screen icon
     assets/press/og-yes.png, og-no.png   copies for the press kit
@@ -118,20 +120,29 @@ def lab_logo(x, y, w, pad=10):
             f'<image href="{lab_logo_href()}" x="{x + pad}" y="{y + pad}" width="{w}" height="{h:.1f}"/>')
 
 
-def og_card(yes):
+def og_card(yes, lang="en"):
+    """lang="es": the Spanish card for /es/, with the English line underneath instead."""
     bg = "#e9f4fb" if yes else "#fff6e0"
     big = "#2f7fc0" if yes else "#2f7d32"
     ink, soft = "#13261d", "#3d5246"
-    answer = "YES." if yes else "NO."
-    es = "¿Se caen las iguanas? SÍ." if yes else "¿Se caen las iguanas? NO."
+    if lang == "es":
+        title, answer = "¿Se caen las iguanas?", ("SÍ." if yes else "NO.")
+        es = "Are iguanas falling? YES." if yes else "Are iguanas falling? NO."
+        tonight, url = "Pronóstico de esta noche para Florida", URL_TEXT + "/es"
+        tsize = 42  # the Spanish question is longer: keep it clear of the cartoon
+    else:
+        title, answer = "Are iguanas falling?", ("YES." if yes else "NO.")
+        es = "¿Se caen las iguanas? SÍ." if yes else "¿Se caen las iguanas? NO."
+        tonight, url = "Tonight's forecast for Florida", URL_TEXT
+        tsize = 46
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
  <rect width="1200" height="630" fill="{bg}"/>
- <text x="64" y="128" font-family="Archivo Black" font-size="46" fill="{ink}">Are iguanas falling?</text>
+ <text x="64" y="128" font-family="Archivo Black" font-size="{tsize}" fill="{ink}">{title}</text>
  <text x="56" y="352" font-family="Archivo Black" font-size="210" letter-spacing="-4" fill="{big}">{answer}</text>
  <text x="66" y="424" font-family="Archivo" font-weight="700" font-size="32" fill="{soft}">{es}</text>
  <rect x="64" y="510" width="8" height="52" rx="4" fill="#ff7a2f"/>
- <text x="88" y="533" font-family="Archivo" font-weight="700" font-size="24" fill="{ink}">Tonight's forecast for Florida</text>
- <text x="88" y="562" font-family="Archivo" font-weight="400" font-size="24" fill="{soft}">{URL_TEXT}</text>
+ <text x="88" y="533" font-family="Archivo" font-weight="700" font-size="24" fill="{ink}">{tonight}</text>
+ <text x="88" y="562" font-family="Archivo" font-weight="400" font-size="24" fill="{soft}">{url}</text>
  <clipPath id="card"><rect x="620" y="99" width="540" height="432" rx="28"/></clipPath>
  <g clip-path="url(#card)"><g transform="translate(620,99) scale(.9)">{scene(yes)}</g></g>
  <rect x="620" y="99" width="540" height="432" rx="28" fill="none" stroke="#13261d" stroke-opacity=".12" stroke-width="2"/>
@@ -184,10 +195,11 @@ def render(svg, out, **kw):
 
 
 def main():
-    render(og_card(True), ROOT / "og-yes.png")
-    render(og_card(False), ROOT / "og-no.png")
-    if not (ROOT / "og-image.png").exists() or "--reset" in sys.argv:
-        shutil.copyfile(ROOT / "og-no.png", ROOT / "og-image.png")
+    for suffix, lang in (("", "en"), ("-es", "es")):
+        render(og_card(True, lang), ROOT / f"og-yes{suffix}.png")
+        render(og_card(False, lang), ROOT / f"og-no{suffix}.png")
+        if not (ROOT / f"og-image{suffix}.png").exists() or "--reset" in sys.argv:
+            shutil.copyfile(ROOT / f"og-no{suffix}.png", ROOT / f"og-image{suffix}.png")
     fav = favicon_svg()
     (ROOT / "favicon.svg").write_text(fav)
     render(fav, ROOT / "apple-touch-icon.png", width=180, height=180)
