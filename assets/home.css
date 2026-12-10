@@ -286,6 +286,8 @@ header.top .wrap.hero2{display:grid;grid-template-columns:minmax(0,.85fr) minmax
 .ansrow{display:flex;align-items:center;gap:clamp(12px,2vw,22px)}
 .ansrow #answer{flex:0 1 auto;min-width:0;font-size:clamp(80px,9vw,170px)}
 .ansrow #scenePanel{flex:0 0 clamp(140px,16vw,230px);margin:0;border-radius:18px;overflow:hidden}
+/* NOT YET. is twice as long as YES./NO.: stack it on two lines (NOT / YET.) beside the cartoon, at the same size */
+.ansrow #answer.notyet{flex:1 1 0;white-space:normal;line-height:.92}
 .tracker{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
 .tracker .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 .tracker .chip i{width:10px;height:10px;border-radius:50%;background:var(--leaf);flex:none}
@@ -318,8 +320,6 @@ body .simctl.warm input[type=range]{accent-color:var(--hot)}
   .hero2>.mappanel{order:2;margin:10px 0 6px;width:100%}
   /* keep the answer + cartoon row inside the screen, so the cartoon never slides off to the right */
   .hero2 .ansrow{align-self:stretch}
-  /* NOT YET. is twice as long as YES./NO.: stack it on two lines (NOT / YET.) beside the cartoon, at the same size */
-  .ansrow #answer.notyet{flex:1 1 0;white-space:normal;line-height:.92}
   .hero2 .left>.pressline,.hero2 .left>.zipform,.hero2 .left>.sharerow,.hero2 .left>.sharepanel{order:3}
   .simgrid{grid-template-columns:minmax(0,1fr)}
   .simctl{grid-template-columns:minmax(0,1fr) auto}.simctl label{grid-column:1/-1}.simctl .ticks{grid-column:1}
