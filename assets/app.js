@@ -553,7 +553,9 @@ $("iykyk").addEventListener("close",()=>{$("iykykFrame").src="about:blank";if(iy
   const fallback=im=>{im.onerror=()=>{im.onerror=null;im.src=orig(im.dataset.f);};};
   const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let cur=0,timer=null,paused=rm,hover=false;
-  const imgs=S.map((x,i)=>{const im=new Image();im.dataset.f=x.file;fallback(im);im.decoding="async";if(i>1)im.loading="lazy";im.src=web(x.file);frame.appendChild(im);return im;});
+  const imgs=S.map(x=>{const im=new Image();im.dataset.f=x.file;fallback(im);im.decoding="async";frame.appendChild(im);return im;});
+  /* Each photo is 200-560 KB, so load one only when it is shown or next in line, not all of them at once */
+  const need=i=>{const im=imgs[(i+S.length)%S.length];if(!im.getAttribute("src"))im.src=web(im.dataset.f);};
   const tb=S.map((x,i)=>{const b=document.createElement("button");b.type="button";const im=new Image();im.dataset.f=x.file;fallback(im);im.loading="lazy";im.alt="";im.src=thumb(x.file);b.appendChild(im);b.onclick=()=>show(i);thumbs.appendChild(b);return b;});
   function label(){
     imgs.forEach((im,i)=>{im.alt=alt(S[i]);im.setAttribute("aria-hidden",i===cur?"false":"true");});
@@ -564,7 +566,7 @@ $("iykyk").addEventListener("close",()=>{$("iykykFrame").src="about:blank";if(iy
     play.firstElementChild.innerHTML=paused?"&#9654;":"&#10074;&#10074;";
     if(lb.open)lbDraw();
   }
-  function show(i){cur=(i+S.length)%S.length;imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));
+  function show(i){cur=(i+S.length)%S.length;need(cur);need(cur+1);imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));
     tb.forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"));
     const b=tb[cur];const r=thumbs;if(b.offsetLeft<r.scrollLeft||b.offsetLeft+b.offsetWidth>r.scrollLeft+r.clientWidth)r.scrollLeft=b.offsetLeft-r.clientWidth/2+b.offsetWidth/2;
     label();arm();}
