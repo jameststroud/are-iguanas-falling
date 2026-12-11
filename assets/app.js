@@ -78,9 +78,12 @@ setDaylight();setInterval(setDaylight,60000);
 const COLD_STOPS=[[30,"#163f78"],[37,"#2563ab"],[44,"#3f86d1"]];
 const WARM_STOPS=[[45,"#f4eedf"],[50,"#f6dfb0"],[55,"#f4c77c"],[60,"#f1aa58"],[65,"#ea8a3f"],[72,"#d96a2c"],[80,"#b44a1c"]];
 const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-function ramp(st,t){if(t<=st[0][0])return hex2(st[0][1]);
-  for(let i=1;i<st.length;i++)if(t<=st[i][0]){const[a,ca]=st[i-1],[b,cb]=st[i],f=(t-a)/(b-a),A=hex2(ca),B=hex2(cb);return A.map((v,k)=>Math.round(v+(B[k]-v)*f));}
-  return hex2(st[st.length-1][1]);}
+/* the stop colours as numbers, worked out once (the map paints close to a million pixels) */
+const RGB=new Map([...COLD_STOPS,...WARM_STOPS].map(([,h])=>[h,hex2(h)]));
+function ramp(st,t){if(t<=st[0][0])return RGB.get(st[0][1]);
+  for(let i=1;i<st.length;i++)if(t<=st[i][0]){const[a,ca]=st[i-1],[b,cb]=st[i],f=(t-a)/(b-a),A=RGB.get(ca),B=RGB.get(cb);
+    return [Math.round(A[0]+(B[0]-A[0])*f),Math.round(A[1]+(B[1]-A[1])*f),Math.round(A[2]+(B[2]-A[2])*f)];}
+  return RGB.get(st[st.length-1][1]);}
 const tcol=t=>Math.round(t)<=FALL?ramp(COLD_STOPS,t):ramp(WARM_STOPS,Math.max(45,t));
 function idw(pts,x,y){let n=0,d=0;for(const p of pts){const dx=x-p.x,dy=y-p.y,r2=dx*dx+dy*dy;if(r2<1e-6)return p.t;const w=1/(r2*r2/400+r2);n+=w*p.t;d+=w;}return n/d;}
 /* Approximate northern limit of green iguanas, traced on iNaturalist observations (lat, lon) */
