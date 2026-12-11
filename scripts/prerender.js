@@ -142,7 +142,7 @@ function translate(html, page, D) {
   });
 
   // alt="" and aria-label="" set by i18n.js from data-i18n-alt / data-i18n-aria
-  return html.split(/(<script\b[\s\S]*?<\/script>)/i).map((part, i) => i % 2 ? part :
+  html = html.split(/(<script\b[\s\S]*?<\/script>)/i).map((part, i) => i % 2 ? part :
     part.replace(/<[a-zA-Z][\w-]*\b[^>]*\sdata-i18n-(alt|aria)="([^"]+)"[^>]*>/g, (tag, kind, key) => {
       if (!(key in EN)) { missing.add(`${page}: ${key}`); return tag; }
       const attr = kind === "alt" ? "alt" : "aria-label";
@@ -150,6 +150,26 @@ function translate(html, page, D) {
       const re = new RegExp(`(\\s${attr}=")[^"]*(")`);
       return re.test(tag) ? tag.replace(re, `$1${val}$2`) : tag.replace(/\s*\/?>$/, m => ` ${attr}="${val}"${m}`);
     })).join("");
+  return faqLd(html, page, txt);
+}
+
+// The quick answers on why.html as FAQPage JSON-LD, in the page's language, built from the same
+// faq_q1/faq_a1 ... keys as the visible questions and answers, so the two always match.
+// Fills <script type="application/ld+json" id="faq-ld"> on any page that has one.
+function faqLd(html, page, txt) {
+  const re = /(<script type="application\/ld\+json" id="faq-ld">)[\s\S]*?(<\/script>)/;
+  if (!re.test(html)) return html;
+  const plain = x => x.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const qa = [];
+  for (let i = 1; `faq_q${i}` in EN; i++) {
+    if (!html.includes(`data-i18n="faq_q${i}"`)) continue; // only the questions the page shows
+    qa.push({ "@type": "Question", "name": plain(txt(`faq_q${i}`)),
+      "acceptedAnswer": { "@type": "Answer", "text": plain(txt(`faq_a${i}`)) } });
+  }
+  const url = "https://www.areiguanasfallinginflorida.com/" + page;
+  const ld = { "@context": "https://schema.org", "@type": "FAQPage", "@id": url + "#faq", "url": url,
+    "inLanguage": page.startsWith("es/") ? "es" : "en", "mainEntity": qa };
+  return html.replace(re, (m, a, b) => a + "\n" + JSON.stringify(ld, null, 1).replace(/<\//g, "<\\/") + "\n" + b);
 }
 
 // The lists a page's own inline script draws (SCRIPTED), drawn once here in language `lang`
@@ -200,11 +220,11 @@ for (const page of PAGES) {
     },
     "why.html": {
       title: "¿Por qué se caen las iguanas de los árboles en Florida?",
-      desc: "Por qué las iguanas verdes se caen de los árboles en las noches frías de Florida, y cómo nuestro laboratorio estudia si se están adaptando."
+      desc: "Por qué las iguanas verdes se caen de los árboles en las noches frías de Florida (nuestra regla: 44°F o menos), y cómo nuestro laboratorio estudia si se están adaptando."
     },
     "seen.html": {
-      title: "¿Viste una iguana paralizada por el frío en Florida? Qué hacer",
-      desc: "¿Encontraste una iguana paralizada por el frío en Florida? Qué hacer, y cómo compartir tu foto con los científicos en iNaturalist y con nosotros en Instagram."
+      title: "¿Encontraste una iguana congelada en Florida? Qué hacer", // CHECK (James): new Spanish title, with "congelada"
+      desc: "¿Encontraste una iguana congelada o paralizada por el frío en Florida? Qué hacer, y cómo compartir tu foto con los científicos en iNaturalist y con nosotros en Instagram."
     },
     "who.html": {
       title: "Quiénes somos: el Stroud Lab de Georgia Tech",

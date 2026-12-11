@@ -36,9 +36,20 @@ window.I18N = {
     count_many: "fallen iguanas reported this winter",
 
     sci_h: "Why do iguanas fall out of trees?",
-    sci_p1: "Green iguanas come from Central and South America, where it is warm all year, and their bodies were never built for a Florida winter. Like all lizards, iguanas can't make their own body heat, so their body temperature rises and falls with the air around them. On a cold enough night, their muscles stop working, they lose their grip, and down they come.",
+    sci_p1: "Green iguanas come from Central and South America, where it is warm all year, and their bodies were never built for a Florida winter. Like all lizards, iguanas can't make their own body heat, so their body temperature rises and falls with the air around them. On a cold enough night, their muscles stop working, they lose their grip, and down they come. Our rule of thumb: an overnight low of 44°F (7°C) or below means falling iguanas.", /* CHECK (James): added the 44°F rule-of-thumb sentence */
     /* TODO(James): "Most are not dead" needs a source, or softer wording (Spanish sci_p2 too). */
     sci_p2: "Usually they aren't dead, just very, very cold. Leave them where they land. (A warmed-up, annoyed iguana in your car is a whole new problem.)",
+    /* Quick answers on why.html (also written as FAQPage JSON-LD by scripts/prerender.js).
+       CHECK (James): new text, built only from facts already on the site (foot1, sim_why_chilly, do1-do4, press_pitch). */
+    faq_h: "Quick answers",
+    faq_q1: "What temperature do iguanas fall out of trees?",
+    faq_a1: "Our rule of thumb is an overnight low of 44°F (7°C) or below. Just above that, iguanas get sluggish and wait for the sun, but they hang on. It's a rule of thumb, not an official alert.",
+    faq_q2: "Are frozen iguanas dead?",
+    faq_a2: "Usually not. A cold-stunned iguana may look dead, but it may just be too cold to move. Leave it where it lands.",
+    faq_q3: "What should I do if I find a frozen iguana?",
+    faq_a3: "Leave it where it is, don't bring it inside or into your car, and keep kids and pets back. Take a photo from a safe distance and share it with scientists on iNaturalist. <a href=\"seen.html\">More on what to do</a>.",
+    faq_q4: "Are iguanas falling tonight?",
+    faq_a4: "Check the <a href=\"index.html\">live forecast</a>. Every night it answers YES or NO, using the forecast overnight low for 11 Florida cities.",
     sci_p3: "For us, every cold snap is a natural experiment. Does selection act on cold tolerance, and how fast can tropical lizards respond to an environment they were never built for?",
     paper_blurb: "After Miami's coldest night in a decade (22 January 2020, 4.4°C), we re-measured cold tolerance in six lizard species. All six had converged on the same new, lower limit, revealing that a single extreme night can reshape physiology across an entire community.",
     paper_link: "Read the paper",
@@ -418,8 +429,8 @@ window.I18N = {
     cold_lead: "Drag the thermometer and watch what a cold snap does to Florida's iguanas. Every iguana on the map reacts to the temperature where it lives.",
     ig_follow_aria: "Follow @iguanasarefalling on Instagram",
     seen_h: "Did you see one fall?",
-    seen_lead: "What to do if you find a cold-stunned iguana, and how your photo can help science.",
-    do_h: "Found a fallen iguana? Here's what to do",
+    seen_lead: "What to do if you find a frozen (cold-stunned) iguana, and how your photo can help science.", /* CHECK (James): added "frozen" */
+    do_h: "Found a frozen or fallen iguana? Here's what to do", /* CHECK (James): added "frozen" */
     do1_h: "Leave it where it is",
     do1_p: "It may look dead, but it may just be too cold to move.",
     do2_h: "Don't bring it inside or into your car",
@@ -506,8 +517,18 @@ window.I18N = {
     count_many: "iguanas caídas reportadas este invierno",
 
     sci_h: "¿Por qué se caen las iguanas de los árboles?",
-    sci_p1: "Las iguanas verdes vienen de Centro y Sudamérica, donde hace calor todo el año, y su cuerpo nunca estuvo preparado para un invierno en la Florida. Como todos los lagartos, las iguanas no pueden producir su propio calor corporal, así que su temperatura sube y baja con la del aire que las rodea. En una noche lo bastante fría, sus músculos dejan de funcionar, pierden el agarre y se vienen abajo.",
+    sci_p1: "Las iguanas verdes vienen de Centro y Sudamérica, donde hace calor todo el año, y su cuerpo nunca estuvo preparado para un invierno en la Florida. Como todos los lagartos, las iguanas no pueden producir su propio calor corporal, así que su temperatura sube y baja con la del aire que las rodea. En una noche lo bastante fría, sus músculos dejan de funcionar, pierden el agarre y se vienen abajo. Nuestra regla: una mínima de 44°F (7°C) o menos significa iguanas cayendo.", /* CHECK (James) */
     sci_p2: "Por lo general no están muertas, solo muy, muy frías. Déjalas donde caigan. (Una iguana ya calentita y de mal humor dentro de tu carro es un problema completamente nuevo.)",
+    /* CHECK (James): new Spanish text for the quick answers on why.html */
+    faq_h: "Respuestas rápidas",
+    faq_q1: "¿A qué temperatura se caen las iguanas de los árboles?",
+    faq_a1: "Nuestra regla práctica es una mínima nocturna de 44°F (7°C) o menos. Un poco por encima de eso, las iguanas se ponen lentas y esperan el sol, pero aguantan. Es una regla práctica, no una alerta oficial.",
+    faq_q2: "¿Están muertas las iguanas congeladas?",
+    faq_a2: "Por lo general, no. Una iguana paralizada por el frío puede parecer muerta, pero quizás solo tiene demasiado frío para moverse. Déjala donde cayó.",
+    faq_q3: "¿Qué hago si encuentro una iguana congelada?",
+    faq_a3: "Déjala donde está, no la metas a la casa ni al carro, y mantén lejos a los niños y a las mascotas. Toma una foto desde una distancia segura y compártela con científicos en iNaturalist. <a href=\"seen.html\">Más sobre qué hacer</a>.",
+    faq_q4: "¿Se están cayendo las iguanas esta noche?",
+    faq_a4: "Mira el <a href=\"index.html\">pronóstico en vivo</a>. Cada noche responde SÍ o NO, según la mínima nocturna pronosticada en 11 ciudades de Florida.",
     sci_p3: "Para nosotros, cada ola de frío es un experimento natural. ¿Actúa la selección sobre la tolerancia al frío, y qué tan rápido pueden responder los lagartos tropicales a un ambiente para el que nunca fueron hechos?",
     paper_blurb: "Después de la noche más fría en una década en Miami (22 de enero de 2020, 4.4°C), volvimos a medir la tolerancia al frío de seis especies de lagartos. Las seis habían convergido en el mismo límite nuevo y más bajo, lo que revela que una sola noche extrema puede transformar la fisiología de toda una comunidad.",
     paper_link: "Leer el artículo (en inglés)",
@@ -879,8 +900,8 @@ window.I18N = {
     cold_lead: "Mueve el termómetro y mira lo que una ola de frío les hace a las iguanas de Florida. Cada iguana del mapa reacciona a la temperatura donde vive.",
     ig_follow_aria: "Sigue a @iguanasarefalling en Instagram",
     seen_h: "¿Viste una caer?",
-    seen_lead: "Qué hacer si encuentras una iguana paralizada por el frío, y cómo tu foto puede ayudar a la ciencia.",
-    do_h: "¿Encontraste una iguana caída? Esto es lo que debes hacer",
+    seen_lead: "Qué hacer si encuentras una iguana congelada (paralizada por el frío), y cómo tu foto puede ayudar a la ciencia.", /* CHECK (James) */
+    do_h: "¿Encontraste una iguana congelada o caída? Esto es lo que debes hacer", /* CHECK (James) */
     do1_h: "Déjala donde está",
     do1_p: "Puede parecer muerta, pero quizás solo tiene demasiado frío para moverse.",
     do2_h: "No la metas a la casa ni al carro",
