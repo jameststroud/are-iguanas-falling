@@ -36,7 +36,7 @@ window.I18N = {
     count_many: "fallen iguanas reported this winter",
 
     sci_h: "Why do iguanas fall out of trees?",
-    sci_p1: "Green iguanas come from Central and South America, where it is warm all year, and their bodies were never built for a Florida winter. Like all lizards, iguanas can't make their own body heat, so their body temperature rises and falls with the air around them. On a cold enough night, their muscles stop working, they lose their grip, and down they come.",
+    sci_p1: "Green iguanas come from Central and South America, where it is warm all year, and their bodies were never built for a Florida winter. Like all lizards, iguanas can't make their own body heat, so their body temperature rises and falls with the air around them. On a cold enough night, their muscles stop working, they lose their grip, and down they come. Our rule of thumb: an overnight low of 44°F (7°C) or below means falling iguanas.", /* CHECK (James): added the 44°F rule-of-thumb sentence */
     /* TODO(James): "Most are not dead" needs a source, or softer wording (Spanish sci_p2 too). */
     sci_p2: "Usually they aren't dead, just very, very cold. Leave them where they land. (A warmed-up, annoyed iguana in your car is a whole new problem.)",
     sci_p3: "For us, every cold snap is a natural experiment. Does selection act on cold tolerance, and how fast can tropical lizards respond to an environment they were never built for?",
@@ -506,7 +506,7 @@ window.I18N = {
     count_many: "iguanas caídas reportadas este invierno",
 
     sci_h: "¿Por qué se caen las iguanas de los árboles?",
-    sci_p1: "Las iguanas verdes vienen de Centro y Sudamérica, donde hace calor todo el año, y su cuerpo nunca estuvo preparado para un invierno en la Florida. Como todos los lagartos, las iguanas no pueden producir su propio calor corporal, así que su temperatura sube y baja con la del aire que las rodea. En una noche lo bastante fría, sus músculos dejan de funcionar, pierden el agarre y se vienen abajo.",
+    sci_p1: "Las iguanas verdes vienen de Centro y Sudamérica, donde hace calor todo el año, y su cuerpo nunca estuvo preparado para un invierno en la Florida. Como todos los lagartos, las iguanas no pueden producir su propio calor corporal, así que su temperatura sube y baja con la del aire que las rodea. En una noche lo bastante fría, sus músculos dejan de funcionar, pierden el agarre y se vienen abajo. Nuestra regla: una mínima de 44°F (7°C) o menos significa iguanas cayendo.", /* CHECK (James) */
     sci_p2: "Por lo general no están muertas, solo muy, muy frías. Déjalas donde caigan. (Una iguana ya calentita y de mal humor dentro de tu carro es un problema completamente nuevo.)",
     sci_p3: "Para nosotros, cada ola de frío es un experimento natural. ¿Actúa la selección sobre la tolerancia al frío, y qué tan rápido pueden responder los lagartos tropicales a un ambiente para el que nunca fueron hechos?",
     paper_blurb: "Después de la noche más fría en una década en Miami (22 de enero de 2020, 4.4°C), volvimos a medir la tolerancia al frío de seis especies de lagartos. Las seis habían convergido en el mismo límite nuevo y más bajo, lo que revela que una sola noche extrema puede transformar la fisiología de toda una comunidad.",
