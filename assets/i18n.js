@@ -414,6 +414,8 @@ window.I18N = {
     next_why: "Next: why do iguanas fall?",
     next_seen: "Next: did you see one fall?",
     next_live: "Check tonight's iguana-cast",
+    nf_h: "Page not found", /* 404.html */
+    nf_p: "This page doesn't exist, or it has moved. Every page of the site is in the tabs above.",
     cold_h: "Make it cold!",
     cold_lead: "Drag the thermometer and watch what a cold snap does to Florida's iguanas. Every iguana on the map reacts to the temperature where it lives.",
     ig_follow_aria: "Follow @iguanasarefalling on Instagram",
@@ -875,6 +877,8 @@ window.I18N = {
     next_why: "Sigue: ¿por qué caen las iguanas?",
     next_seen: "Sigue: ¿viste una caer?",
     next_live: "Mira el iguana-pronóstico de esta noche",
+    nf_h: "Página no encontrada", /* 404.html. CHECK (James) */
+    nf_p: "Esta página no existe o se movió. Todas las páginas del sitio están en las pestañas de arriba.",
     cold_h: "¡Haz que haga frío!",
     cold_lead: "Mueve el termómetro y mira lo que una ola de frío les hace a las iguanas de Florida. Cada iguana del mapa reacciona a la temperatura donde vive.",
     ig_follow_aria: "Sigue a @iguanasarefalling en Instagram",
