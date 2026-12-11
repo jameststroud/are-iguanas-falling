@@ -418,8 +418,8 @@ window.I18N = {
     cold_lead: "Drag the thermometer and watch what a cold snap does to Florida's iguanas. Every iguana on the map reacts to the temperature where it lives.",
     ig_follow_aria: "Follow @iguanasarefalling on Instagram",
     seen_h: "Did you see one fall?",
-    seen_lead: "What to do if you find a cold-stunned iguana, and how your photo can help science.",
-    do_h: "Found a fallen iguana? Here's what to do",
+    seen_lead: "What to do if you find a frozen (cold-stunned) iguana, and how your photo can help science.", /* CHECK (James): added "frozen" */
+    do_h: "Found a frozen or fallen iguana? Here's what to do", /* CHECK (James): added "frozen" */
     do1_h: "Leave it where it is",
     do1_p: "It may look dead, but it may just be too cold to move.",
     do2_h: "Don't bring it inside or into your car",
@@ -879,8 +879,8 @@ window.I18N = {
     cold_lead: "Mueve el termómetro y mira lo que una ola de frío les hace a las iguanas de Florida. Cada iguana del mapa reacciona a la temperatura donde vive.",
     ig_follow_aria: "Sigue a @iguanasarefalling en Instagram",
     seen_h: "¿Viste una caer?",
-    seen_lead: "Qué hacer si encuentras una iguana paralizada por el frío, y cómo tu foto puede ayudar a la ciencia.",
-    do_h: "¿Encontraste una iguana caída? Esto es lo que debes hacer",
+    seen_lead: "Qué hacer si encuentras una iguana congelada (paralizada por el frío), y cómo tu foto puede ayudar a la ciencia.", /* CHECK (James) */
+    do_h: "¿Encontraste una iguana congelada o caída? Esto es lo que debes hacer", /* CHECK (James) */
     do1_h: "Déjala donde está",
     do1_p: "Puede parecer muerta, pero quizás solo tiene demasiado frío para moverse.",
     do2_h: "No la metas a la casa ni al carro",

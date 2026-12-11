@@ -160,8 +160,8 @@ for (const page of PAGES) {
       desc: "Por qué las iguanas verdes se caen de los árboles en las noches frías de Florida (nuestra regla: 44°F o menos), y cómo nuestro laboratorio estudia si se están adaptando."
     },
     "seen.html": {
-      title: "¿Viste una iguana paralizada por el frío en Florida? Qué hacer",
-      desc: "¿Encontraste una iguana paralizada por el frío en Florida? Qué hacer, y cómo compartir tu foto con los científicos en iNaturalist y con nosotros en Instagram."
+      title: "¿Encontraste una iguana congelada en Florida? Qué hacer", // CHECK (James): new Spanish title, with "congelada"
+      desc: "¿Encontraste una iguana congelada o paralizada por el frío en Florida? Qué hacer, y cómo compartir tu foto con los científicos en iNaturalist y con nosotros en Instagram."
     },
     "who.html": {
       title: "Quiénes somos: el Stroud Lab de Georgia Tech",
