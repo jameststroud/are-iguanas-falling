@@ -49,3 +49,6 @@ jobs:
             sleep 5
           done
           exit 1
+      # Ask Bing (and the other IndexNow search engines) to recrawl the pages this push changed.
+      - name: Ping IndexNow
+        run: node scripts/indexnow.js "${{ github.event.before }}" || true
