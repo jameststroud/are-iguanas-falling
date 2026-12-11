@@ -53,6 +53,28 @@ location.replace("es/"+f+(r?"?"+r:"")+location.hash);}catch(e){}})();</script>
    }
   },
   {
+   "@type": "WebPage",
+   "@id": "https://www.areiguanasfallinginflorida.com/#webpage",
+   "url": "https://www.areiguanasfallinginflorida.com/",
+   "name": "Are Iguanas Falling in Florida Tonight? Live Forecast",
+   "description": "Is it cold enough tonight for iguanas to fall out of the trees in Florida? A live YES or NO forecast from the Stroud Lab at Georgia Tech.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://www.areiguanasfallinginflorida.com/#website"
+   },
+   "publisher": {
+    "@id": "https://www.areiguanasfallinginflorida.com/#stroudlab"
+   },
+   "about": [
+    {
+     "@id": "https://www.areiguanasfallinginflorida.com/#status"
+    },
+    {
+     "@id": "https://www.areiguanasfallinginflorida.com/#falls"
+    }
+   ]
+  },
+  {
    "@type": "ResearchOrganization",
    "@id": "https://www.areiguanasfallinginflorida.com/#stroudlab",
    "name": "Stroud Lab",
@@ -84,7 +106,52 @@ location.replace("es/"+f+(r?"?"+r:"")+location.hash);}catch(e){}})();</script>
    "affiliation": {
     "@id": "https://www.areiguanasfallinginflorida.com/#stroudlab"
    },
-   "url": "https://www.areiguanasfallinginflorida.com/who.html"
+   "url": "https://www.areiguanasfallinginflorida.com/who.html",
+   "sameAs": [
+    "https://biosciences.gatech.edu/people/james-stroud"
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://www.areiguanasfallinginflorida.com/#status",
+   "name": "Are iguanas falling? Tonight's Florida overnight lows",
+   "description": "Forecast overnight lows for 11 Florida cities (the coldest hour of the next two nights, 6 pm to 10 am Florida time) and a grid of points across the state, used for the site's nightly YES or NO. Written once a day from the Open-Meteo forecast.",
+   "url": "https://www.areiguanasfallinginflorida.com/",
+   "creator": {
+    "@id": "https://www.areiguanasfallinginflorida.com/#stroudlab"
+   },
+   "isAccessibleForFree": true,
+   "isBasedOn": "https://open-meteo.com/",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Florida, United States"
+   },
+   "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "application/json",
+    "contentUrl": "https://www.areiguanasfallinginflorida.com/status.json"
+   }
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://www.areiguanasfallinginflorida.com/#falls",
+   "name": "Are iguanas falling? Reported falls this winter",
+   "description": "Fallen and cold-stunned iguanas reported to the Are Iguanas Falling? project on iNaturalist since 1 November of the current winter: the total count, and the date, rounded location and link of each public record. Obscured and private records are counted but not mapped. Updated once a day.",
+   "url": "https://www.areiguanasfallinginflorida.com/",
+   "creator": {
+    "@id": "https://www.areiguanasfallinginflorida.com/#stroudlab"
+   },
+   "isAccessibleForFree": true,
+   "isBasedOn": "https://www.inaturalist.org/projects/are-iguanas-falling",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Florida, United States"
+   },
+   "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "application/json",
+    "contentUrl": "https://www.areiguanasfallinginflorida.com/falls.json"
+   }
   }
  ]
 }

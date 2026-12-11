@@ -264,6 +264,7 @@ for (const page of PAGES) {
     html = set(html, /(<meta name="twitter:title" content=")[^"]*(")/, attr(M.title), "twitter:title");
     html = set(html, /(<meta name="twitter:description" content=")[^"]*(")/, attr(M.ogDesc || M.desc), "twitter:description");
     html = set(html, /(<meta name="twitter:image" content=")[^"]*(")/, `${SITE}og-image-es.png?v=${v}`, "twitter:image");
+    html = syncLd(html, page);
     // links between the main pages go to their Spanish copies (an #anchor is kept)
     const names = PAGES.map(p => p.replace(".", "\\.")).join("|");
     html = html.replace(new RegExp(`(<a\\b[^>]*\\shref=")(${names})(#[^"]*)?(")`, "g"), (m, a, p, h, b) => a + twin(p) + (h || "") + b);
@@ -272,6 +273,35 @@ for (const page of PAGES) {
     const before = fs.existsSync(page) ? fs.readFileSync(page, "utf8") : "";
     if (html !== before) { stale.push(page); if (!check) { fs.mkdirSync("es", { recursive: true }); fs.writeFileSync(page, html); } }
   }
+}
+
+// Keep each page's JSON-LD in step with the page itself: the WebPage (or AboutPage) and the Article
+// take their address, name, description, language and image from the page's own canonical link,
+// <title>, description and og:image. So the Spanish copies say Spanish, and a new title or
+// description never leaves an old one behind in the JSON-LD.
+function syncLd(html, page) {
+  const re = /(<script type="application\/ld\+json">\n)([\s\S]*?)(\n<\/script>)/;
+  const m = html.match(re);
+  if (!m) return html;
+  const un = x => x.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const head = (r, what) => { const x = html.match(r); if (!x) throw new Error(`json-ld: ${page} has no ${what}`); return un(x[1]); };
+  const url = head(/<link rel="canonical" href="([^"]*)"/, "canonical link"), title = head(/<title>([^<]*)<\/title>/, "<title>");
+  const desc = head(/<meta name="description" content="([^"]*)"/, "description"), lang = head(/<html lang="([^"]*)"/, "<html lang>");
+  const img = head(/<meta property="og:image" content="([^"]*)"/, "og:image");
+  const ld = JSON.parse(m[2]);
+  for (const n of ld["@graph"] || []) {
+    if (n["@type"] === "WebPage" || n["@type"] === "AboutPage") {
+      Object.assign(n, { "@id": url + "#webpage", url, name: title, description: desc, inLanguage: lang });
+      if (n.mainEntity) n.mainEntity = { "@id": url + "#article" };
+    } else if (n["@type"] === "Article") {
+      Object.assign(n, { "@id": url + "#article", mainEntityOfPage: url, headline: title, description: desc, inLanguage: lang, image: img });
+    }
+  }
+  return html.replace(re, (all, a, b, c) => a + JSON.stringify(ld, null, 1).replace(/<\//g, "<\\/") + c);
+}
+for (const page of PAGES) {
+  const html = syncLd(written[page], page), disk = fs.readFileSync(page, "utf8");
+  if (html !== disk) { if (!stale.includes(page)) stale.push(page); if (!check) fs.writeFileSync(page, html); }
 }
 
 // The embeddable widget (embed/index.html) carries its own copy of the strings it needs and
