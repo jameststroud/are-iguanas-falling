@@ -78,9 +78,12 @@ setDaylight();setInterval(setDaylight,60000);
 const COLD_STOPS=[[30,"#163f78"],[37,"#2563ab"],[44,"#3f86d1"]];
 const WARM_STOPS=[[45,"#f4eedf"],[50,"#f6dfb0"],[55,"#f4c77c"],[60,"#f1aa58"],[65,"#ea8a3f"],[72,"#d96a2c"],[80,"#b44a1c"]];
 const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-function ramp(st,t){if(t<=st[0][0])return hex2(st[0][1]);
-  for(let i=1;i<st.length;i++)if(t<=st[i][0]){const[a,ca]=st[i-1],[b,cb]=st[i],f=(t-a)/(b-a),A=hex2(ca),B=hex2(cb);return A.map((v,k)=>Math.round(v+(B[k]-v)*f));}
-  return hex2(st[st.length-1][1]);}
+/* the stop colours as numbers, worked out once (the map paints close to a million pixels) */
+const RGB=new Map([...COLD_STOPS,...WARM_STOPS].map(([,h])=>[h,hex2(h)]));
+function ramp(st,t){if(t<=st[0][0])return RGB.get(st[0][1]);
+  for(let i=1;i<st.length;i++)if(t<=st[i][0]){const[a,ca]=st[i-1],[b,cb]=st[i],f=(t-a)/(b-a),A=RGB.get(ca),B=RGB.get(cb);
+    return [Math.round(A[0]+(B[0]-A[0])*f),Math.round(A[1]+(B[1]-A[1])*f),Math.round(A[2]+(B[2]-A[2])*f)];}
+  return RGB.get(st[st.length-1][1]);}
 const tcol=t=>Math.round(t)<=FALL?ramp(COLD_STOPS,t):ramp(WARM_STOPS,Math.max(45,t));
 function idw(pts,x,y){let n=0,d=0;for(const p of pts){const dx=x-p.x,dy=y-p.y,r2=dx*dx+dy*dy;if(r2<1e-6)return p.t;const w=1/(r2*r2/400+r2);n+=w*p.t;d+=w;}return n/d;}
 /* Approximate northern limit of green iguanas, traced on iNaturalist observations (lat, lon) */
@@ -550,7 +553,9 @@ $("iykyk").addEventListener("close",()=>{$("iykykFrame").src="about:blank";if(iy
   const fallback=im=>{im.onerror=()=>{im.onerror=null;im.src=orig(im.dataset.f);};};
   const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let cur=0,timer=null,paused=rm,hover=false;
-  const imgs=S.map((x,i)=>{const im=new Image();im.dataset.f=x.file;fallback(im);im.decoding="async";if(i>1)im.loading="lazy";im.src=web(x.file);frame.appendChild(im);return im;});
+  const imgs=S.map(x=>{const im=new Image();im.dataset.f=x.file;fallback(im);im.decoding="async";frame.appendChild(im);return im;});
+  /* Each photo is 200-560 KB, so load one only when it is shown or next in line, not all of them at once */
+  const need=i=>{const im=imgs[(i+S.length)%S.length];if(!im.getAttribute("src"))im.src=web(im.dataset.f);};
   const tb=S.map((x,i)=>{const b=document.createElement("button");b.type="button";const im=new Image();im.dataset.f=x.file;fallback(im);im.loading="lazy";im.alt="";im.src=thumb(x.file);b.appendChild(im);b.onclick=()=>show(i);thumbs.appendChild(b);return b;});
   function label(){
     imgs.forEach((im,i)=>{im.alt=alt(S[i]);im.setAttribute("aria-hidden",i===cur?"false":"true");});
@@ -561,7 +566,7 @@ $("iykyk").addEventListener("close",()=>{$("iykykFrame").src="about:blank";if(iy
     play.firstElementChild.innerHTML=paused?"&#9654;":"&#10074;&#10074;";
     if(lb.open)lbDraw();
   }
-  function show(i){cur=(i+S.length)%S.length;imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));
+  function show(i){cur=(i+S.length)%S.length;need(cur);need(cur+1);imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));
     tb.forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"));
     const b=tb[cur];const r=thumbs;if(b.offsetLeft<r.scrollLeft||b.offsetLeft+b.offsetWidth>r.scrollLeft+r.clientWidth)r.scrollLeft=b.offsetLeft-r.clientWidth/2+b.offsetWidth/2;
     label();arm();}
