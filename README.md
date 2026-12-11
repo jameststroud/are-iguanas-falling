@@ -65,7 +65,7 @@ The text on every page comes from `assets/i18n.js`, but it is also written into 
 
 TV stations, weather blogs and news sites can show tonight's answer on their own pages. The widget lives at `/embed/` and reads the same `status.json` as the home page, with the same rule (the coldest of the 11 cities; YES at 44°F and below, NOT YET up to 60°F). It sets no cookies, loads no analytics and makes no requests outside this site. If `status.json` is more than a day old it shows that forecast with the "may be out of date" note; unlike the home page, it does not ask Open-Meteo itself, so other sites' readers never send requests there.
 
-Options, added to the `src` address: `size=small` (300×250, the default) or `size=wide` (728×120); `lang=es`; `units=c`. The page has `noindex` and a canonical link to the home page, and is not in `sitemap.xml`, so search engines send people to the real site.
+Options, added to the `src` address: `size=small` (300×250, the default) or `size=wide` (728×120); `lang=es`; `units=c`. The page has `noindex` and is not in `sitemap.xml`, so search engines send people to the real site.
 
 The link under each `<iframe>` is part of the code on purpose: links inside an iframe don't count as links from the host site, but this one does. Live previews of all four are in `assets/press/embed-snippets.html`.
 
