@@ -157,7 +157,7 @@ for (const page of PAGES) {
     },
     "why.html": {
       title: "¿Por qué se caen las iguanas de los árboles en Florida?",
-      desc: "Por qué las iguanas verdes se caen de los árboles en las noches frías de Florida, y cómo nuestro laboratorio estudia si se están adaptando."
+      desc: "Por qué las iguanas verdes se caen de los árboles en las noches frías de Florida (nuestra regla: 44°F o menos), y cómo nuestro laboratorio estudia si se están adaptando."
     },
     "seen.html": {
       title: "¿Viste una iguana paralizada por el frío en Florida? Qué hacer",
