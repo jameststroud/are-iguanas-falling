@@ -204,6 +204,14 @@ location.replace("es/"+f+(r?"?"+r:"")+location.hash);}catch(e){}})();</script>
   <p data-i18n="press_news_p">Medios que han entrevistado a James Stroud o han cubierto la investigación del laboratorio.</p>
   <h3 data-i18n="press_news_cold">Iguanas que caen y olas de frío</h3>
   <ul id="newsCold">
+   <li><span class="src">The Palm Beach Post</span> <span class="meta">· 17 de diciembre de 2026 · Cubre este sitio</span><br>
+     <a href="https://www.palmbeachpost.com/story/weather/2026/12/17/floridas-falling-iguanas-getting-own-weather-report/93250120007/" data-track="press-news-click" hreflang="en">Florida’s infamous falling iguanas now have their own online ‘iguana-cast’</a> <span class="meta">(en inglés)</span></li>
+   <li><span class="src">Yahoo News</span> <span class="meta">· diciembre de 2026 · Cubre este sitio</span><br>
+     <a href="https://www.yahoo.com/news/science/articles/florida-forecast-falling-iguanas-yes-204100924.html" data-track="press-news-click" hreflang="en">Florida has a new forecast for falling iguanas. Yes, really</a> <span class="meta">(en inglés)</span></li>
+   <li><span class="src">Miami Herald</span> <span class="meta">· diciembre de 2026 · Citado</span><br>
+     <a href="https://www.miamiherald.com/news/local/environment/article318508688.html" data-track="press-news-click" hreflang="en">Falling iguanas in South Florida? New forecast for cold snaps</a> <span class="meta">(en inglés)</span></li>
+   <li><span class="src">Tampa Bay Times</span> <span class="meta">· 12 de diciembre de 2026 · Citado</span><br>
+     <a href="https://www.tampabay.com/news/environment/2026/12/12/florida-cold-iguanas-tracker/" data-track="press-news-click" hreflang="en">For this Florida cold snap, a brand-new ‘Iguana Cast’ helps predict falling reptiles</a> <span class="meta">(en inglés)</span></li>
    <li><span class="src">Gulf Coast News (WBBH)</span> <span class="meta">· 5 de febrero de 2026 · Entrevista</span><br>
      <a href="https://www.gulfcoastnewsnow.com/article/florida-iguana-cold-temperature-weather-invasive/70259209" data-track="press-news-click" hreflang="en">After the cold snap: How iguanas keep coming back in Florida</a> <span class="meta">(en inglés)</span></li>
    <li><span class="src">Scientific American</span> <span class="meta">· 16 de enero de 2026 · Citado</span><br>
@@ -383,9 +391,14 @@ const FILES=[
    Each item was checked on Nov 16 2026: the article itself was opened and mentions or quotes
    James Stroud, or (marked "GT") it is listed on Georgia Tech's School of Biological Sciences
    "Experts in the News" page (biosciences.gatech.edu/in-the-news) with Stroud named.
-   note: news_interview, news_quoted, news_tv, news_cnn, news_by, news_covers, news_feature */
+   note: news_interview, news_quoted, news_tv, news_cnn, news_by, news_covers, news_covers_site, news_feature
+   date: "YYYY-MM-DD", or "YYYY-MM" when only the month is known */
 const NEWS={
  newsCold:[
+  {src:"The Palm Beach Post",date:"2026-12-17",note:"news_covers_site",title:"Florida’s infamous falling iguanas now have their own online ‘iguana-cast’",url:"https://www.palmbeachpost.com/story/weather/2026/12/17/floridas-falling-iguanas-getting-own-weather-report/93250120007/"}, // not opened; headline from James, date from URL
+  {src:"Yahoo News",date:"2026-12",note:"news_covers_site",title:"Florida has a new forecast for falling iguanas. Yes, really",url:"https://www.yahoo.com/news/science/articles/florida-forecast-falling-iguanas-yes-204100924.html"}, // not opened; headline from James, exact date unconfirmed
+  {src:"Miami Herald",date:"2026-12",note:"news_quoted",title:"Falling iguanas in South Florida? New forecast for cold snaps",url:"https://www.miamiherald.com/news/local/environment/article318508688.html"}, // not opened; headline from James, exact date and "Quoted" unconfirmed
+  {src:"Tampa Bay Times",date:"2026-12-12",note:"news_quoted",title:"For this Florida cold snap, a brand-new ‘Iguana Cast’ helps predict falling reptiles",url:"https://www.tampabay.com/news/environment/2026/12/12/florida-cold-iguanas-tracker/"}, // not opened; headline from James, date from URL
   {src:"Gulf Coast News (WBBH)",date:"2026-02-05",note:"news_interview",title:"After the cold snap: How iguanas keep coming back in Florida",url:"https://www.gulfcoastnewsnow.com/article/florida-iguana-cold-temperature-weather-invasive/70259209"},
   {src:"Scientific American",date:"2026-01-16",note:"news_quoted",title:"It’s so cold in Florida that iguanas might rain from the skies",url:"https://www.scientificamerican.com/article/its-so-cold-in-florida-that-iguanas-might-rain-from-the-skies/"},
   {src:"NBC 6 South Florida",date:"2025-11-10",note:"news_covers",title:"Iguanas paralyzed by the cold in South Florida: What is causing this?",url:"https://www.nbcmiami.com/news/local/iguanas-paralyzed-by-the-cold-in-south-florida-what-is-causing-this/3718999/"},
@@ -401,7 +414,7 @@ const NEWS={
   {src:"Quanta Magazine",date:"2024-01-02",note:"news_feature",title:"Evolution: Fast or Slow? Lizards Help Resolve a Paradox.",url:"https://www.quantamagazine.org/evolution-fast-or-slow-lizards-help-resolve-a-paradox-20240102/"}]}; // GT
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function renderNews(){
-  const L=window.getLang(),fmt=d=>new Date(d+"T12:00:00").toLocaleDateString(L==="es"?"es-US":"en-US",{year:"numeric",month:"long",day:"numeric"});
+  const L=window.getLang(),fmt=d=>new Date((d.length===7?d+"-01":d)+"T12:00:00").toLocaleDateString(L==="es"?"es-US":"en-US",d.length===7?{year:"numeric",month:"long"}:{year:"numeric",month:"long",day:"numeric"});
   for(const id in NEWS)document.getElementById(id).innerHTML=NEWS[id].map(n=>`
    <li><span class="src">${esc(n.src)}</span> <span class="meta">· ${fmt(n.date)} · ${window.t(n.note)}</span><br>
      <a href="${esc(n.url)}" data-track="press-news-click"${L==="es"?' hreflang="en"':""}>${esc(n.title)}</a>${L==="es"?` <span class="meta">${window.t("news_en")}</span>`:""}</li>`).join("");

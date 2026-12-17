@@ -291,6 +291,7 @@ window.I18N = {
     news_cnn: "Interview with CNN, republished by ABC7",
     news_by: "Article by James Stroud",
     news_covers: "Covers the 2020 study",
+    news_covers_site: "Covers this site",
     news_feature: "Feature",
     news_en: "(in English)",
 
@@ -764,6 +765,7 @@ window.I18N = {
     news_cnn: "Entrevista con CNN, republicada por ABC7",
     news_by: "Artículo de James Stroud",
     news_covers: "Cubre el estudio de 2020",
+    news_covers_site: "Cubre este sitio",
     news_feature: "Reportaje",
     news_en: "(en inglés)",
 
